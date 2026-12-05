@@ -49,7 +49,7 @@ def _alarm(seconds: int) -> None:
 
 
 def orient(key: str, A: np.ndarray) -> np.ndarray:
-    return np.abs(orientation.orient_prediction(key, A, orientation.ADDITIVE_GARDNER, target_regulator=False))
+    return np.abs(orientation.orient_prediction(key, A, orientation.screen_data_model(key), target_regulator=False))
 
 
 def run_one(key: str, mode: str, X: np.ndarray, U: np.ndarray, budget: int) -> Dict[str, Any]:

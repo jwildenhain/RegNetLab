@@ -17,7 +17,7 @@ min 1/2M ||(I - W) X + U||^2 + lambda |W|_1 with an augmented Lagrangian. Cannot
 
 ## Measured here
 
-Near chance: 0.03 / 0.10 at 30 perturbed, 0.013 / 0.007 at 100.
+Partial (native, 500 genes): 0.33 / 0.23 at 30 perturbed, 0.37 / 0.34 at 100; at 100 and 250 genes flat at 0.33-0.42 balanced from 6% to 75% perturbed, level with NIR (it was first reported as near chance and as falling with more perturbed genes because it was scored transposed, results/notears_partial_diagnosis.md). Full screens, 50 / 100 genes, mechanistic: 0.55 / 0.36.
 
 Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](../INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](../results/).
 

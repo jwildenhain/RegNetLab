@@ -9,14 +9,14 @@ raw rows `paper_algorithms.json`.
 
 | generator | genes | llc_mean | dcdfg_lite | cellbox | ridge_cv | s2g | inspre | mean_difference | nir | notears |
 |---|---|---|---|---|---|---|---|---|---|---|
-| mechanistic | 50 | 0.66 ± 0.01 | 0.21 ± 0.11 | 0.67 ± 0.03 | 0.63 ± 0.22 | 0.62 ± 0.12 | 0.62 ± 0.04 | 0.43 ± 0.06 | 0.53 ± 0.03 | 0.16 ± 0.02 |
-| mechanistic | 100 | 0.68 ± 0.04 | 0.14 ± 0.02 | 0.61 ± 0.05 | 0.39 ± 0.17 | 0.50 ± 0.02 | 0.42 ± 0.13 | 0.29 ± 0.12 | 0.35 ± 0.05 | 0.09 ± 0.01 |
-| linear_sem | 50 | 0.49 ± 0.02 | 0.25 ± 0.01 | 0.50 ± 0.03 | 0.52 ± 0.03 | 0.51 ± 0.02 | 0.51 ± 0.02 | 0.47 ± 0.01 | 0.49 ± 0.02 | 0.16 ± 0.01 |
-| linear_sem | 100 | 0.45 ± 0.01 | 0.12 ± 0.01 | 0.43 ± 0.02 | 0.47 ± 0.02 | 0.45 ± 0.02 | 0.40 ± 0.02 | 0.44 ± 0.02 | 0.37 ± 0.02 | 0.07 ± 0.02 |
-| nb_copula | 50 | 0.48 ± 0.01 | 0.25 ± 0.01 | 0.50 ± 0.02 | 0.52 ± 0.04 | 0.50 ± 0.02 | 0.50 ± 0.01 | 0.47 ± 0.02 | 0.47 ± 0.00 | 0.20 ± 0.03 |
-| nb_copula | 100 | 0.46 ± 0.01 | 0.13 ± 0.01 | 0.44 ± 0.01 | 0.48 ± 0.02 | 0.46 ± 0.02 | 0.41 ± 0.01 | 0.44 ± 0.02 | 0.39 ± 0.01 | 0.07 ± 0.02 |
-| nonlinear_scm | 50 | 0.42 ± 0.02 | 0.14 ± 0.03 | 0.43 ± 0.02 | 0.45 ± 0.02 | 0.43 ± 0.03 | 0.43 ± 0.02 | 0.41 ± 0.02 | 0.42 ± 0.03 | 0.13 ± 0.02 |
-| nonlinear_scm | 100 | 0.35 ± 0.04 | 0.06 ± 0.01 | 0.34 ± 0.02 | 0.39 ± 0.04 | 0.36 ± 0.03 | 0.31 ± 0.02 | 0.35 ± 0.04 | 0.29 ± 0.03 | 0.05 ± 0.02 |
+| mechanistic | 50 | 0.66 ± 0.01 | 0.21 ± 0.11 | 0.67 ± 0.03 | 0.63 ± 0.22 | 0.62 ± 0.12 | 0.62 ± 0.04 | 0.43 ± 0.06 | 0.53 ± 0.03 | 0.55 ± 0.06 |
+| mechanistic | 100 | 0.68 ± 0.04 | 0.14 ± 0.02 | 0.61 ± 0.05 | 0.39 ± 0.17 | 0.50 ± 0.02 | 0.42 ± 0.13 | 0.29 ± 0.12 | 0.35 ± 0.05 | 0.36 ± 0.12 |
+| linear_sem | 50 | 0.49 ± 0.02 | 0.25 ± 0.01 | 0.50 ± 0.03 | 0.52 ± 0.03 | 0.51 ± 0.02 | 0.51 ± 0.02 | 0.47 ± 0.01 | 0.49 ± 0.02 | 0.38 ± 0.14 |
+| linear_sem | 100 | 0.45 ± 0.01 | 0.12 ± 0.01 | 0.43 ± 0.02 | 0.47 ± 0.02 | 0.45 ± 0.02 | 0.40 ± 0.02 | 0.44 ± 0.02 | 0.37 ± 0.02 | 0.29 ± 0.09 |
+| nb_copula | 50 | 0.48 ± 0.01 | 0.25 ± 0.01 | 0.50 ± 0.02 | 0.52 ± 0.04 | 0.50 ± 0.02 | 0.50 ± 0.01 | 0.47 ± 0.02 | 0.47 ± 0.00 | 0.37 ± 0.12 |
+| nb_copula | 100 | 0.46 ± 0.01 | 0.13 ± 0.01 | 0.44 ± 0.01 | 0.48 ± 0.02 | 0.46 ± 0.02 | 0.41 ± 0.01 | 0.44 ± 0.02 | 0.39 ± 0.01 | 0.28 ± 0.09 |
+| nonlinear_scm | 50 | 0.42 ± 0.02 | 0.14 ± 0.03 | 0.43 ± 0.02 | 0.45 ± 0.02 | 0.43 ± 0.03 | 0.43 ± 0.02 | 0.41 ± 0.02 | 0.42 ± 0.03 | 0.43 ± 0.01 |
+| nonlinear_scm | 100 | 0.35 ± 0.04 | 0.06 ± 0.01 | 0.34 ± 0.02 | 0.39 ± 0.04 | 0.36 ± 0.03 | 0.31 ± 0.02 | 0.35 ± 0.04 | 0.29 ± 0.03 | 0.21 ± 0.05 |
 
 Chance level is about 0.02-0.05 at these sizes. Mean fit time: llc_mean 0.1 s, ridge_cv < 0.1 s, s2g 0.4 s, nir 0.4 s,
 notears 0.8 s, **dcdfg_lite 31 s** (full-batch Adam, dense matrix exponential).
@@ -38,7 +38,7 @@ notears 0.8 s, **dcdfg_lite 31 s** (full-batch Adam, dense matrix exponential).
      at 50 / 100 genes (AUPR 0.29 / 0.20) against NIR 0.43 / 0.37 (0.35 / 0.25) and inspre 0.39 / 0.35 (0.42 / 0.28); on the 100-gene audit
      network it ranks 21st of 25 by F1 (`audit_100_250.md`). The calibrated-screen lead therefore does not carry over to every data model,
      and the ridge strength (0.01 to 1) does not change that. It is registered as one more method, not as a new best.
-2. **DCD-FG-lite does not beat anything**: 0.06-0.25, between NOTEARS (0.05-0.20) and the rest, and about 300 times slower than
+2. **DCD-FG-lite does not beat anything**: 0.06-0.25, below NOTEARS (0.21-0.55) and the rest, and about 300 times slower than
    LLC. The low-rank factorisation and interventional likelihood did not help on these simulated screens; the paper's negative-binomial
    model and low-rank acyclicity trick were not implemented, so this is a test of the linear-Gaussian simplification only.
 3. **SCEPTRE-style conditional resampling** (`test="sceptre"`) matches the calibrated Welch test within noise: inspre on

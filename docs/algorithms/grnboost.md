@@ -17,7 +17,7 @@ Not the Dask implementation of GRNBoost2. Many candidate genes and few condition
 
 ## Measured here
 
-100-gene screens: direct AUPR 0.06. Partial: 0.011 / 0.036 at 30 perturbed.
+100-gene screens: direct AUPR 0.06. Partial (native, 500 genes): 0.07 / 0.03 at 30 perturbed, 0.04 / 0.07 at 100.
 
 Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](../INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](../results/).
 

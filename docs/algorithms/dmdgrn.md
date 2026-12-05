@@ -17,7 +17,7 @@ Delta X ~ -A^-1 U; best-fit operator A = -U W S^-1 V^T, off-diagonal entries dis
 
 ## Measured here
 
-Partial (native): 0.02 / 0.43 at 30 perturbed, 0.13 / 0.49 at 100 (strong on edges to unperturbed genes, weak among perturbed ones).
+Partial (native): 0.02 / 0.43 at 30 perturbed, 0.13 / 0.49 at 100 (strong on edges to unperturbed genes, weak among perturbed ones); on partial screens its output is T[regulator, target] as it is (adapted, on the square sub-problem, the Gardner table applies).
 
 Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](../INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](../results/).
 

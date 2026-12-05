@@ -45,6 +45,22 @@ TARGET_REGULATOR_OUTPUT: Dict[str, FrozenSet[str]] = {
     ADDITIVE_PHYSICAL: _ADDITIVE_TARGET_REGULATOR,
 }
 
+# ACE screens (the (X, U) pair of ``grn_sim.perturbseq.ace.ACEEstimate.to_xu``, where U carries each perturbed gene's own response, so
+# X and U have the same sign at the own entry) are not the Gardner data the table above was measured on. Measured on 100-gene screens
+# (2026-11-23, docs/results/notears_partial_diagnosis.md) these four return T[regulator, target] as they are, while the table would
+# transpose them: NOTEARS AUPR 0.38 as is against 0.12 transposed, GENIE3 0.34 / 0.29, DMD-GRN 0.30 / 0.12, GRNBoost-lite 0.19 / 0.13.
+# Scoring them transposed made NOTEARS look as if it got worse as more genes are perturbed (the Q -> P half of the credit came from
+# the wrong direction); the Tab 4 benchmark has always scored NOTEARS as is. Not used by ``PartialAdapter``: it fits the square sub-problem,
+# where DMD-GRN does follow the Gardner table (the adapted rows were worse with the screen rule).
+SCREEN_AS_IS = frozenset({"notears", "genie3", "dmdgrn", "grnboost"})
+
+
+def screen_data_model(algorithm: str) -> str:
+    """The data model whose orientation rule applies to ``algorithm`` on an ACE screen: the Gardner table, except SCREEN_AS_IS (read
+    through the Hill rule, which leaves them as T[regulator, target])."""
+    return HILL if algorithm in SCREEN_AS_IS else ADDITIVE_GARDNER
+
+
 # Random baselines: either orientation scores the same in expectation, so they are left as returned.
 ORIENTATION_FREE = frozenset({"by_chance"})
 

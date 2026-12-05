@@ -16,7 +16,7 @@ x_j = sum_i W[i, j] x_i + noise with W = U V^T (zero diagonal); a cell whose gen
 
 ## Measured here
 
-100-gene screens: direct AUPR 0.06-0.25, between NOTEARS and the other methods; about 31 s per fit at 100 genes (dense matrix exponential), so it was not run above 150. results/paper_algorithms.md.
+100-gene screens: direct AUPR 0.06-0.25, below NOTEARS (0.21-0.55) and the other methods; about 31 s per fit at 100 genes (dense matrix exponential), so it was not run above 150. results/paper_algorithms.md.
 
 Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](../INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](../results/).
 

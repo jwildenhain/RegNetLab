@@ -9,6 +9,19 @@ Evidence: the scale run (`replogle_like`, seed 7, 500 / 1000 / 2000 genes; archi
 `iorn-846813`) and `scripts/audit_algorithms.py` (every algorithm in its own process: time, peak memory, accuracy; run
 at 200 genes, 2026-11-12). Results of runs made before these fixes stay in the archive as they were; re-run to compare.
 
+### Fixed (2026-11-23: NOTEARS "gets worse with more perturbed genes")
+- [x] **It did not; it was scored transposed.** On ACE screens `U` equals the perturbed gene's own response (same sign as `X`), and NOTEARS returns
+  `T[regulator, target]` as it is; the partial-screen, paper-algorithm and imputation scripts applied the Gardner orientation table, which
+  transposes it. Correctly scored it is flat from 6% to 75% perturbed (balanced AUPR 0.41, 0.39, 0.42, 0.33 at 100 genes; 0.38, 0.36, 0.37, 0.33 at 250;
+  NIR 0.29-0.44), 0.28 / 0.36 at 500 genes (was 0.06 / 0.01) and 0.55 / 0.36 on full mechanistic screens at 50 / 100 genes (was 0.16 / 0.09). GENIE3,
+  DMD-GRN (native) and GRNBoost-lite were mis-scored the same way. New `orientation.screen_data_model` / `SCREEN_AS_IS` used by the screen scripts
+  (not by `PartialAdapter`, where DMD-GRN follows the table; not by the studio, whose table was measured on studio data; Tab 4 already scored NOTEARS as it is).
+  The grid, the 500-gene table and the paper-algorithm table were re-run for these four methods and re-rendered. `docs/results/notears_partial_diagnosis.md`,
+  `scripts/diagnose_notears_screens.py`, `tests/test_screen_orientation.py`.
+- [ ] Candidate: NOTEARS fed `-U` and read transposed scores higher at 6% and 20% perturbed (0.51 / 0.58 against 0.44 / 0.39 P-to-P at 100 genes, inside the seed spread at
+  50% and 75%); not adopted because the orientation would then depend on the data's sign convention.
+- [ ] Open: with a fixed penalty (0.2 x lambda_max) the sparse fits do lose accuracy as more genes are perturbed; the penalty path hides this by taking the smallest sane penalty.
+
 ### Fixed (2026-11-21, release 1.0.5: review of all 25 algorithms)
 - [x] **FAST ranked low because of the identity in its first estimate.** `A_0 = (x - u) X^+ = I + A`, so each row's top-K spent a slot on the
   diagonal (a self-edge the truth does not have; the scorer counts it as a false positive). The studio now ranks by `|A_0 - I|` without the
@@ -30,8 +43,7 @@ at 200 genes, 2026-11-12). Results of runs made before these fixes stay in the a
     distribution) lets 19 pairs through, and K per gene cannot be filled. Without the cut the DPI reduces the dense MI graph to a tree-like
     skeleton (about N - 1 edges, recall at most 1/K), and F1 hardly moves (0.16 -> 0.14 at 50 genes, 0.10 -> 0.12 at 100, 4 seeds), so the
     code was left alone.
-  - **G2S** is the weakest regression variant by design (leave-one-out shortcut, documented); **NOTEARS** decline with more perturbed genes is
-    still unexplained; **CellBox** stays well below NIR at 100 genes (a nonlinear fit of a mostly linear response).
+  - **G2S** is the weakest regression variant by design (leave-one-out shortcut, documented); **CellBox** stays well below NIR at 100 genes (a nonlinear fit of a mostly linear response).
 
 ### Fixed (2026-11-12)
 - [x] **inspre returned an empty graph on Hill-simulator data** (F1 0.00, AUPR 0.005 at 500 genes): in the regulator-input
@@ -114,7 +126,7 @@ at 200 genes, 2026-11-12). Results of runs made before these fixes stay in the a
   the 500-gene G2S job (with the guard messages at zero after a false alarm in the first version of the exit wait was fixed).
 - [x] Time and memory of every algorithm at 500 genes with the 1.0.4 code (2026-11-20): `docs/results/timings_500/` (modular audit and the three statistical generators; all 24 algorithms finish, slowest grnboost about 64 s, peak 2.0 GB). Tab 4 whole-run totals re-measured, limits unchanged. Still open: a per-algorithm memory estimate that skips or warns before a run.
 - [x] Incomplete archived runs: none left (516 of 516 runs have all 25 algorithms after the 1.0.5 rerun, `scripts/clean_archive.py --verify`; it was 512 of 512 with 24).
-- [x] **Partial screens across sizes and fractions (2026-11-20):** 100 and 250 genes at 6/20/50/75% perturbed, with imputation of the missing perturbations from source contexts (`docs/results/partial_screen_grid.md`). 500 genes not run. Open: NOTEARS falls as more genes are perturbed (cause unknown); the imputation experiment covers six methods and synthetic sources only.
+- [x] **Partial screens across sizes and fractions (2026-11-20):** 100 and 250 genes at 6/20/50/75% perturbed, with imputation of the missing perturbations from source contexts (`docs/results/partial_screen_grid.md`). 500 genes not run. NOTEARS's fall with more perturbed genes was a scoring error, see 2026-11-23 below; open: the imputation experiment covers six methods and synthetic sources only.
 
 ## 2. Scale run (in progress)
 

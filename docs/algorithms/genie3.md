@@ -17,7 +17,7 @@ Extra-trees per target gene; the sign comes from the correlation. Winner of DREA
 
 ## Measured here
 
-Norman 16 TFs: AUPR 0.27 (random 0.11, the highest there). Partial (native): 0.007 / 0.24 at 30 perturbed.
+Norman 16 TFs: AUPR 0.27 (random 0.11, the highest there). Partial (native, 500 genes): 0.13 / 0.13 at 30 perturbed, 0.10 / 0.19 at 100; at 100 genes balanced 0.24 to 0.41 from 6% to 75% perturbed.
 
 Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](../INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](../results/).
 

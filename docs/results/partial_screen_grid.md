@@ -61,7 +61,7 @@ six methods, not all 24. The source contexts are synthetic (same network, differ
 | 50% (50) | 2 | consensus(bicycle_lite+dotears_lite+inspre+mean_difference) (native) | 0.54 | 0.40 | 0.47 ± 0.10 |
 | 50% (50) | 3 | nir (native) | 0.47 | 0.41 | 0.44 ± 0.08 |
 | 50% (50) | 4 | ridge_cv (adapted) | 0.44 | 0.40 | 0.42 ± 0.09 |
-| 50% (50) | 5 | causalgrn (native) | 0.23 | 0.60 | 0.42 ± 0.08 |
+| 50% (50) | 5 | notears (native) | 0.37 | 0.47 | 0.42 ± 0.08 |
 | 75% (75) | 1 | consensus(bicycle_lite+dotears_lite+inspre+mean_difference) (native) | 0.63 | 0.48 | 0.55 ± 0.13 |
 | 75% (75) | 2 | cellbox (native) | 0.65 | 0.43 | 0.54 ± 0.08 |
 | 75% (75) | 3 | s2g (adapted) | 0.49 | 0.60 | 0.54 ± 0.11 |
@@ -80,26 +80,26 @@ six methods, not all 24. The source contexts are synthetic (same network, differ
 | mean_difference (native) | 0.44 | 0.47 | 0.35 | 0.37 |
 | nir (adapted) | 0.35 | 0.48 | 0.36 | 0.40 |
 | nir (native) | 0.29 | 0.43 | 0.44 | 0.40 |
+| notears (native) | 0.41 | 0.39 | 0.42 | 0.33 |
 | dotears_lite (native) | 0.39 | 0.36 | 0.30 | 0.40 |
 | score_vote (adapted) | 0.43 | 0.50 | 0.24 | 0.28 |
 | bicycle_lite (native) | 0.38 | 0.44 | 0.27 | 0.33 |
 | causalgrn (native) | 0.24 | 0.36 | 0.42 | 0.40 |
 | sfinn (native) | 0.39 | 0.43 | 0.27 | 0.30 |
 | g2s (adapted) | 0.42 | 0.47 | 0.22 | 0.25 |
+| dmdgrn (native) | 0.32 | 0.33 | 0.33 | 0.32 |
 | vote (adapted) | 0.44 | 0.46 | 0.18 | 0.20 |
 | pearson (native) | 0.23 | 0.39 | 0.35 | 0.32 |
 | atlasshift (native) | 0.37 | 0.39 | 0.24 | 0.27 |
+| genie3 (native) | 0.24 | 0.28 | 0.35 | 0.41 |
 | ridge_cv (native) | 0.22 | 0.31 | 0.33 | 0.33 |
 | arachne (native) | 0.27 | 0.29 | 0.31 | 0.29 |
 | cellbox (adapted) | 0.24 | 0.27 | 0.27 | 0.32 |
-| genie3 (native) | 0.20 | 0.28 | 0.30 | 0.31 |
 | fast (native) | 0.29 | 0.22 | 0.22 | 0.25 |
 | deeprig (native) | 0.18 | 0.20 | 0.17 | 0.19 |
 | dmdgrn (adapted) | 0.23 | 0.16 | 0.15 | 0.18 |
 | fast (adapted) | 0.13 | 0.14 | 0.17 | 0.24 |
-| notears (native) | 0.20 | 0.19 | 0.14 | 0.10 |
-| dmdgrn (native) | 0.14 | 0.14 | 0.12 | 0.15 |
-| grnboost (native) | 0.15 | 0.08 | 0.09 | 0.11 |
+| grnboost (native) | 0.10 | 0.17 | 0.19 | 0.22 |
 | netdeconv (adapted) | 0.05 | 0.10 | 0.13 | 0.13 |
 | gene_features (native) | 0.16 | 0.08 | 0.06 | 0.06 |
 | cpa_lite (native) | 0.15 | 0.07 | 0.05 | 0.04 |
@@ -148,21 +148,21 @@ six methods, not all 24. The source contexts are synthetic (same network, differ
 | bicycle_lite (native) | 0.50 | 0.37 | 0.29 | 0.34 |
 | ridge_cv (adapted) | 0.36 | 0.35 | 0.40 | 0.37 |
 | dotears_lite (native) | 0.39 | 0.30 | 0.35 | 0.40 |
+| notears (native) | 0.38 | 0.36 | 0.37 | 0.33 |
 | arachne (native) | 0.37 | 0.35 | 0.38 | 0.29 |
 | atlasshift (native) | 0.40 | 0.35 | 0.33 | 0.29 |
 | score_vote (adapted) | 0.39 | 0.32 | 0.34 | 0.30 |
+| dmdgrn (native) | 0.29 | 0.33 | 0.34 | 0.31 |
 | vote (adapted) | 0.40 | 0.24 | 0.28 | 0.26 |
 | ridge_cv (native) | 0.15 | 0.28 | 0.33 | 0.34 |
+| genie3 (native) | 0.16 | 0.24 | 0.32 | 0.37 |
 | cellbox (adapted) | 0.16 | 0.28 | 0.30 | 0.34 |
-| genie3 (native) | 0.19 | 0.28 | 0.30 | 0.28 |
 | fast (native) | 0.17 | 0.19 | 0.17 | 0.21 |
 | deeprig (native) | 0.26 | 0.18 | 0.17 | 0.10 |
 | netdeconv (adapted) | 0.11 | 0.13 | 0.13 | 0.11 |
 | dmdgrn (adapted) | 0.06 | 0.11 | 0.14 | 0.17 |
 | fast (adapted) | 0.07 | 0.09 | 0.12 | 0.14 |
-| notears (native) | 0.13 | 0.12 | 0.09 | 0.06 |
-| dmdgrn (native) | 0.03 | 0.06 | 0.12 | 0.15 |
-| grnboost (native) | 0.03 | 0.06 | 0.09 | 0.11 |
+| grnboost (native) | 0.04 | 0.06 | 0.10 | 0.14 |
 | cpa_lite (native) | 0.10 | 0.04 | 0.01 | 0.02 |
 | gene_features (native) | 0.07 | 0.03 | 0.02 | 0.02 |
 | by_chance (native) | 0.01 | 0.01 | 0.01 | 0.01 |

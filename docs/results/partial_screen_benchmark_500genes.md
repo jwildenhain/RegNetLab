@@ -1,3 +1,7 @@
+> **Corrected 2026-11-23.** The rows of NOTEARS, GENIE3, DMD-GRN and GRNBoost-lite were scored transposed in the original run (see
+> [`notears_partial_diagnosis.md`](notears_partial_diagnosis.md)) and were re-run with the screen orientation rule (3 seeds, same screens);
+> NOTEARS balanced AUPR was 0.06 / 0.01 and is 0.28 / 0.36 at 30 / 100 perturbed. The other rows are from the original run.
+
 ### 500 genes, 30 perturbed, 3 seeds  (random: A 0.003, B 0.0056)
 | method | mode | AUPR A (P->P) | AUPR B (P->unperturbed) | balanced | scores B? | s | status |
 |---|---|---|---|---|---|---|---|
@@ -9,6 +13,7 @@
 | consensus(bicycle_lite+dotears_lite+inspre+mean_difference) | native | 0.363 ± 0.120 | 0.228 ± 0.172 | 0.295 ± 0.144 | yes | 0.0 | 3/3 ok |
 | ridge_cv | adapted | 0.364 ± 0.121 | 0.198 ± 0.073 | 0.281 ± 0.043 | yes | 28.1 | 3/3 ok |
 | nir | native | 0.265 ± 0.062 | 0.292 ± 0.071 | 0.278 ± 0.058 | yes | 1.2 | 3/3 ok |
+| notears | native | 0.330 ± 0.029 | 0.225 ± 0.122 | 0.277 ± 0.075 | yes | 43.0 | 3/3 ok |
 | arachne | native | 0.012 ± 0.002 | 0.453 ± 0.237 | 0.232 ± 0.119 | yes | 2.8 | 3/3 ok |
 | sfinn | native | 0.266 ± 0.153 | 0.194 ± 0.202 | 0.230 ± 0.156 | yes | 0.0 | 3/3 ok |
 | bicycle_lite | native | 0.335 ± 0.220 | 0.122 ± 0.125 | 0.229 ± 0.145 | yes | 0.2 | 3/3 ok |
@@ -22,15 +27,14 @@
 | s2g | adapted | 0.208 ± 0.191 | 0.140 ± 0.108 | 0.174 ± 0.149 | yes | 1.6 | 3/3 ok |
 | fast | native | 0.303 ± 0.274 | 0.006 ± 0.002 | 0.154 ± 0.138 | no | 0.1 | 3/3 ok |
 | atlasshift | native | 0.176 ± 0.142 | 0.123 ± 0.121 | 0.150 ± 0.083 | yes | 0.0 | 3/3 ok |
+| dmdgrn | adapted | 0.258 ± 0.224 | 0.009 ± 0.003 | 0.134 ± 0.112 | yes | 0.0 | 3/3 ok |
 | ridge_cv | native | 0.260 ± 0.171 | 0.006 ± 0.002 | 0.133 ± 0.086 | no | 4.8 | 3/3 ok |
-| genie3 | native | 0.007 ± 0.002 | 0.235 ± 0.104 | 0.121 ± 0.051 | yes | 2.7 | 3/3 ok |
+| genie3 | native | 0.130 ± 0.013 | 0.131 ± 0.031 | 0.130 ± 0.010 | yes | 4.2 | 3/3 ok |
 | deeprig | native | 0.022 ± 0.021 | 0.164 ± 0.113 | 0.093 ± 0.061 | yes | 0.7 | 3/3 ok |
 | netdeconv | adapted | 0.142 ± 0.143 | 0.007 ± 0.001 | 0.074 ± 0.072 | yes | 0.0 | 3/3 ok |
-| notears | native | 0.026 ± 0.021 | 0.095 ± 0.044 | 0.061 ± 0.015 | yes | 9.6 | 3/3 ok |
 | fast | adapted | 0.072 ± 0.046 | 0.045 ± 0.046 | 0.058 ± 0.046 | yes | 0.0 | 3/3 ok |
+| grnboost | native | 0.070 ± 0.050 | 0.028 ± 0.006 | 0.049 ± 0.023 | yes | 6.7 | 3/3 ok |
 | gene_features | native | 0.042 ± 0.030 | 0.018 ± 0.009 | 0.030 ± 0.014 | yes | 0.0 | 3/3 ok |
-| grnboost | native | 0.011 ± 0.010 | 0.036 ± 0.011 | 0.024 ± 0.010 | yes | 3.3 | 3/3 ok |
-| dmdgrn | adapted | 0.035 ± 0.039 | 0.006 ± 0.001 | 0.021 ± 0.019 | yes | 0.0 | 3/3 ok |
 | by_chance | native | 0.011 ± 0.002 | 0.006 ± 0.002 | 0.008 ± 0.001 | yes | 0.0 | 3/3 ok |
 | cpa_lite | native | 0.009 ± 0.006 | 0.008 ± 0.003 | 0.008 ± 0.004 | yes | 0.0 | 3/3 ok |
 | s2g | native | - | - | - | - | - | error: ValueError('matmul: Input operand 1 has a mismatch in its core dimensi |
@@ -43,6 +47,7 @@
 | method | mode | AUPR A (P->P) | AUPR B (P->unperturbed) | balanced | scores B? | s | status |
 |---|---|---|---|---|---|---|---|
 | consensus(bicycle_lite+dotears_lite+inspre+mean_difference) | native | 0.480 ± 0.107 | 0.268 ± 0.160 | 0.374 ± 0.125 | yes | 0.0 | 3/3 ok |
+| notears | native | 0.374 ± 0.154 | 0.343 ± 0.231 | 0.358 ± 0.191 | yes | 33.8 | 3/3 ok |
 | nir | native | 0.366 ± 0.088 | 0.327 ± 0.093 | 0.347 ± 0.083 | yes | 2.2 | 3/3 ok |
 | mean_difference | native | 0.334 ± 0.179 | 0.303 ± 0.190 | 0.319 ± 0.177 | yes | 0.0 | 3/3 ok |
 | causalgrn | native | 0.182 ± 0.013 | 0.453 ± 0.181 | 0.317 ± 0.093 | yes | 0.5 | 3/3 ok |
@@ -59,18 +64,17 @@
 | dotears_lite | native | 0.210 ± 0.030 | 0.156 ± 0.135 | 0.183 ± 0.082 | yes | 3.2 | 3/3 ok |
 | score_vote | adapted | 0.183 ± 0.135 | 0.178 ± 0.190 | 0.181 ± 0.163 | yes | 0.8 | 3/3 ok |
 | atlasshift | native | 0.195 ± 0.209 | 0.158 ± 0.139 | 0.177 ± 0.173 | yes | 0.0 | 3/3 ok |
-| genie3 | native | 0.036 ± 0.007 | 0.309 ± 0.175 | 0.173 ± 0.091 | yes | 3.3 | 3/3 ok |
 | vote | adapted | 0.111 ± 0.100 | 0.183 ± 0.181 | 0.147 ± 0.140 | yes | 0.6 | 3/3 ok |
 | bicycle_lite | native | 0.226 ± 0.063 | 0.067 ± 0.033 | 0.147 ± 0.048 | yes | 2.2 | 3/3 ok |
+| genie3 | native | 0.099 ± 0.009 | 0.185 ± 0.050 | 0.142 ± 0.021 | yes | 5.7 | 3/3 ok |
+| dmdgrn | adapted | 0.261 ± 0.063 | 0.012 ± 0.006 | 0.137 ± 0.031 | yes | 0.0 | 3/3 ok |
 | fast | native | 0.261 ± 0.050 | 0.005 ± 0.001 | 0.133 ± 0.025 | no | 0.1 | 3/3 ok |
 | g2s | adapted | 0.077 ± 0.078 | 0.144 ± 0.077 | 0.110 ± 0.071 | yes | 33.7 | 3/3 ok |
 | cellbox | native | 0.147 ± 0.096 | 0.031 ± 0.015 | 0.089 ± 0.056 | yes | 0.5 | 3/3 ok |
 | netdeconv | adapted | 0.144 ± 0.085 | 0.009 ± 0.005 | 0.077 ± 0.043 | yes | 0.0 | 3/3 ok |
 | deeprig | native | 0.043 ± 0.023 | 0.100 ± 0.070 | 0.071 ± 0.046 | yes | 0.7 | 3/3 ok |
-| grnboost | native | 0.034 ± 0.015 | 0.068 ± 0.029 | 0.051 ± 0.008 | yes | 5.4 | 3/3 ok |
+| grnboost | native | 0.042 ± 0.022 | 0.066 ± 0.005 | 0.054 ± 0.011 | yes | 13.5 | 3/3 ok |
 | fast | adapted | 0.061 ± 0.043 | 0.012 ± 0.002 | 0.036 ± 0.021 | yes | 0.0 | 3/3 ok |
-| dmdgrn | adapted | 0.063 ± 0.021 | 0.009 ± 0.003 | 0.036 ± 0.012 | yes | 0.0 | 3/3 ok |
-| notears | native | 0.013 ± 0.012 | 0.007 ± 0.003 | 0.010 ± 0.006 | yes | 1.2 | 3/3 ok |
 | gene_features | native | 0.010 ± 0.003 | 0.009 ± 0.002 | 0.009 ± 0.002 | yes | 0.0 | 3/3 ok |
 | cpa_lite | native | 0.006 ± 0.000 | 0.005 ± 0.000 | 0.006 ± 0.000 | yes | 0.0 | 3/3 ok |
 | by_chance | native | 0.005 ± 0.001 | 0.005 ± 0.001 | 0.005 ± 0.000 | yes | 0.0 | 3/3 ok |

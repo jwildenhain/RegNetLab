@@ -45,8 +45,10 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, default=3)
     ap.add_argument("--cells", type=int, default=100)
     ap.add_argument("--skip-dcdfg-above", type=int, default=150)
+    ap.add_argument("--only", default="", help="comma separated methods to run (default: all)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
+    only = {k for k in a.only.split(",") if k}
     rows: List[Dict[str, Any]] = []
     for gen in a.generators:
         for n in a.genes:
@@ -58,6 +60,8 @@ def main() -> None:
                 if n <= a.skip_dcdfg_above:
                     jobs["dcdfg_lite"] = lambda: DCDFGLite().fit_adata(run.adata, list(run.screen.gene_names))
                 for key, fn in jobs.items():
+                    if only and key not in only:
+                        continue
                     t = time.perf_counter()
                     try:
                         res = fn()
@@ -66,7 +70,7 @@ def main() -> None:
                         continue
                     A = np.abs(res.A_est)
                     S = A if key in ABS_DIRECT or key in ("llc_mean", "dcdfg_lite") else np.abs(
-                        orientation.orient_prediction(key, A, orientation.ADDITIVE_GARDNER, target_regulator=False))
+                        orientation.orient_prediction(key, A, orientation.screen_data_model(key), target_regulator=False))
                     sc = sb.evaluate_scores(run.screen, S)
                     rows.append({"generator": gen, "genes": n, "seed": seed, "method": key, "status": "ok",
                                  "aupr": sc["aupr_direct"], "base": sc["base_direct"], "seconds": round(time.perf_counter() - t, 2)})

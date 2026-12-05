@@ -136,7 +136,7 @@ D: List[AlgorithmDescription] = [
         "Fits a linear operator from perturbation to response with a truncated SVD (controlled DMD).",
         "Delta X ~ -A^-1 U; best-fit operator A = -U W S^-1 V^T, off-diagonal entries discretised.",
         "Schmid 2010; Brunton, Kutz et al.", "inference/dmdgrn.py",
-        "Partial (native): 0.02 / 0.43 at 30 perturbed, 0.13 / 0.49 at 100 (strong on edges to unperturbed genes, weak among perturbed ones)."),
+        "Partial (native): 0.02 / 0.43 at 30 perturbed, 0.13 / 0.49 at 100 (strong on edges to unperturbed genes, weak among perturbed ones); on partial screens its output is T[regulator, target] as it is (adapted, on the square sub-problem, the Gardner table applies)."),
     AlgorithmDescription(
         "atlasshift", "AtlasShift (empirical cross-atlas transfer)", FAMILIES[1], "extended",
         "Predicts a perturbation's response from the same perturbation in other cell contexts (source atlases) by weighted averaging.",
@@ -155,14 +155,14 @@ D: List[AlgorithmDescription] = [
         "Predicts every gene from all others with tree ensembles and ranks regulators by feature importance.",
         "Extra-trees per target gene; the sign comes from the correlation. Winner of DREAM4/5.",
         "Huynh-Thu et al., PLoS ONE 2010", "inference/genie3.py",
-        "Norman 16 TFs: AUPR 0.27 (random 0.11, the highest there). Partial (native): 0.007 / 0.24 at 30 perturbed."),
+        "Norman 16 TFs: AUPR 0.27 (random 0.11, the highest there). Partial (native, 500 genes): 0.13 / 0.13 at 30 perturbed, 0.10 / 0.19 at 100; at 100 genes balanced 0.24 to 0.41 from 6% to 75% perturbed."),
     AlgorithmDescription(
         "grnboost", "GRNBoost-lite (boosted trees)", FAMILIES[2], "baseline",
         "Gradient-boosted trees per target gene, regulators ranked by importance (the GRNBoost2 recipe, with scikit-learn).",
         "Not the Dask implementation of GRNBoost2. Many candidate genes and few conditions limit it. Each split looks at about 30 candidate "
         "regulators (GRNBoost2's 10% would be 1 of 15 at 16 genes); on 50 genes this lifted F1 from 0.18 to 0.25.",
         "Moerman et al., Bioinformatics 2019", "inference/interventional_baselines.py",
-        "100-gene screens: direct AUPR 0.06. Partial: 0.011 / 0.036 at 30 perturbed."),
+        "100-gene screens: direct AUPR 0.06. Partial (native, 500 genes): 0.07 / 0.03 at 30 perturbed, 0.04 / 0.07 at 100."),
     AlgorithmDescription(
         "arachne", "ARACNE (mutual information + DPI)", FAMILIES[2], "extended",
         "Keeps edges with high mutual information and removes the weakest edge of every triangle (data processing inequality).",
@@ -186,7 +186,7 @@ D: List[AlgorithmDescription] = [
         "Learns a directed acyclic graph by continuous optimisation with the constraint tr(exp(W o W)) - d = 0.",
         "min 1/2M ||(I - W) X + U||^2 + lambda |W|_1 with an augmented Lagrangian. Cannot represent feedback loops.",
         "Zheng et al., NeurIPS 2018", "inference/notears.py",
-        "Near chance: 0.03 / 0.10 at 30 perturbed, 0.013 / 0.007 at 100."),
+        "Partial (native, 500 genes): 0.33 / 0.23 at 30 perturbed, 0.37 / 0.34 at 100; at 100 and 250 genes flat at 0.33-0.42 balanced from 6% to 75% perturbed, level with NIR (it was first reported as near chance and as falling with more perturbed genes because it was scored transposed, results/notears_partial_diagnosis.md). Full screens, 50 / 100 genes, mechanistic: 0.55 / 0.36."),
     # ---- neural / latent -----------------------------------------------------------------------------------------------------
     AlgorithmDescription(
         "cellbox", "CellBox (neural ODE)", FAMILIES[4], "extended",
@@ -234,7 +234,7 @@ D: List[AlgorithmDescription] = [
         "NOTEARS acyclicity by augmented Lagrangian, L1 penalty, full-batch Adam. Fits cells, not an (X, U) pair, so it cannot be registered. "
         "Needs torch.",
         "Lopez, Hao, Regev et al., NeurIPS 2022 (simplified)", "inference/experimental/dcdfg.py",
-        "100-gene screens: direct AUPR 0.06-0.25, between NOTEARS and the other methods; about 31 s per fit at 100 genes (dense matrix "
+        "100-gene screens: direct AUPR 0.06-0.25, below NOTEARS (0.21-0.55) and the other methods; about 31 s per fit at 100 genes (dense matrix "
         "exponential), so it was not run above 150. results/paper_algorithms.md."),
     AlgorithmDescription(
         "interventional_consensus", "Rank consensus", FAMILIES[5], "experimental",

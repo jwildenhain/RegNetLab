@@ -6,6 +6,8 @@ versioning once it leaves 0.x.
 
 ## [Unreleased]
 
+- **Fix: NOTEARS (and GENIE3, DMD-GRN native, GRNBoost-lite) were scored transposed on screen data** by the partial-screen, paper-algorithm and imputation scripts, which made NOTEARS look as if it got worse with more perturbed genes. It is flat (balanced AUPR 0.33-0.42 at 100 and 250 genes, level with NIR). New `orientation.screen_data_model`; grid, 500-gene table and paper-algorithm table re-run and re-rendered for these methods; `docs/results/notears_partial_diagnosis.md`. The studio, the archive and Tab 4 were not affected.
+
 - **Run-time table** for every algorithm by network size (`docs/results/algorithm_runtimes.md`, `scripts/render_runtimes.py`, rendered from the stored archive and audit results and covered by a test).
 
 ## [1.0.5] - 2026-11-21

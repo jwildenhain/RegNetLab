@@ -53,16 +53,6 @@
   "generator": "mechanistic",
   "genes": 50,
   "seed": 1,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.13942328004978477,
-  "base": 0.05142857142857143,
-  "seconds": 0.2
- },
- {
-  "generator": "mechanistic",
-  "genes": 50,
-  "seed": 1,
   "method": "cellbox",
   "status": "ok",
   "aupr": 0.6837833220883712,
@@ -138,16 +128,6 @@
   "aupr": 0.7457684326416527,
   "base": 0.046122448979591835,
   "seconds": 0.27
- },
- {
-  "generator": "mechanistic",
-  "genes": 50,
-  "seed": 2,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.18347832926029525,
-  "base": 0.046122448979591835,
-  "seconds": 0.19
  },
  {
   "generator": "mechanistic",
@@ -233,16 +213,6 @@
   "generator": "mechanistic",
   "genes": 50,
   "seed": 3,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.16601210085728707,
-  "base": 0.05142857142857143,
-  "seconds": 0.19
- },
- {
-  "generator": "mechanistic",
-  "genes": 50,
-  "seed": 3,
   "method": "cellbox",
   "status": "ok",
   "aupr": 0.6334928694896983,
@@ -318,16 +288,6 @@
   "aupr": 0.5281111185684573,
   "base": 0.02414141414141414,
   "seconds": 0.82
- },
- {
-  "generator": "mechanistic",
-  "genes": 100,
-  "seed": 1,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.08095840556824961,
-  "base": 0.02414141414141414,
-  "seconds": 1.62
  },
  {
   "generator": "mechanistic",
@@ -413,16 +373,6 @@
   "generator": "mechanistic",
   "genes": 100,
   "seed": 2,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.09797722409992833,
-  "base": 0.022727272727272728,
-  "seconds": 0.79
- },
- {
-  "generator": "mechanistic",
-  "genes": 100,
-  "seed": 2,
   "method": "cellbox",
   "status": "ok",
   "aupr": 0.5523753859343434,
@@ -498,16 +448,6 @@
   "aupr": 0.47852865747853734,
   "base": 0.026262626262626262,
   "seconds": 0.27
- },
- {
-  "generator": "mechanistic",
-  "genes": 100,
-  "seed": 3,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.09289616417775982,
-  "base": 0.026262626262626262,
-  "seconds": 0.72
  },
  {
   "generator": "mechanistic",
@@ -593,16 +533,6 @@
   "generator": "linear_sem",
   "genes": 50,
   "seed": 1,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.167309426808878,
-  "base": 0.05142857142857143,
-  "seconds": 0.22
- },
- {
-  "generator": "linear_sem",
-  "genes": 50,
-  "seed": 1,
   "method": "cellbox",
   "status": "ok",
   "aupr": 0.5395685591831704,
@@ -678,16 +608,6 @@
   "aupr": 0.5085029914881178,
   "base": 0.046122448979591835,
   "seconds": 0.28
- },
- {
-  "generator": "linear_sem",
-  "genes": 50,
-  "seed": 2,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.1517271314008034,
-  "base": 0.046122448979591835,
-  "seconds": 0.15
  },
  {
   "generator": "linear_sem",
@@ -773,16 +693,6 @@
   "generator": "linear_sem",
   "genes": 50,
   "seed": 3,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.15615462770223776,
-  "base": 0.05142857142857143,
-  "seconds": 0.49
- },
- {
-  "generator": "linear_sem",
-  "genes": 50,
-  "seed": 3,
   "method": "cellbox",
   "status": "ok",
   "aupr": 0.4665147190792618,
@@ -858,16 +768,6 @@
   "aupr": 0.41790302954823827,
   "base": 0.02414141414141414,
   "seconds": 0.3
- },
- {
-  "generator": "linear_sem",
-  "genes": 100,
-  "seed": 1,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.039362189990085616,
-  "base": 0.02414141414141414,
-  "seconds": 1.53
  },
  {
   "generator": "linear_sem",
@@ -953,16 +853,6 @@
   "generator": "linear_sem",
   "genes": 100,
   "seed": 2,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.08632841798567308,
-  "base": 0.022727272727272728,
-  "seconds": 0.53
- },
- {
-  "generator": "linear_sem",
-  "genes": 100,
-  "seed": 2,
   "method": "cellbox",
   "status": "ok",
   "aupr": 0.43996247412904993,
@@ -1038,16 +928,6 @@
   "aupr": 0.4744185881801622,
   "base": 0.026262626262626262,
   "seconds": 0.53
- },
- {
-  "generator": "linear_sem",
-  "genes": 100,
-  "seed": 3,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.07038474869212806,
-  "base": 0.026262626262626262,
-  "seconds": 1.13
  },
  {
   "generator": "linear_sem",
@@ -1133,16 +1013,6 @@
   "generator": "nb_copula",
   "genes": 50,
   "seed": 1,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.22739865528612002,
-  "base": 0.05142857142857143,
-  "seconds": 0.14
- },
- {
-  "generator": "nb_copula",
-  "genes": 50,
-  "seed": 1,
   "method": "cellbox",
   "status": "ok",
   "aupr": 0.5157584459564325,
@@ -1218,16 +1088,6 @@
   "aupr": 0.499524285804771,
   "base": 0.046122448979591835,
   "seconds": 0.4
- },
- {
-  "generator": "nb_copula",
-  "genes": 50,
-  "seed": 2,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.1546015718744006,
-  "base": 0.046122448979591835,
-  "seconds": 0.23
  },
  {
   "generator": "nb_copula",
@@ -1313,16 +1173,6 @@
   "generator": "nb_copula",
   "genes": 50,
   "seed": 3,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.22713959129581163,
-  "base": 0.05142857142857143,
-  "seconds": 0.26
- },
- {
-  "generator": "nb_copula",
-  "genes": 50,
-  "seed": 3,
   "method": "cellbox",
   "status": "ok",
   "aupr": 0.46969508929222675,
@@ -1398,16 +1248,6 @@
   "aupr": 0.44077944054201074,
   "base": 0.02414141414141414,
   "seconds": 0.45
- },
- {
-  "generator": "nb_copula",
-  "genes": 100,
-  "seed": 1,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.038113007429832785,
-  "base": 0.02414141414141414,
-  "seconds": 1.5
  },
  {
   "generator": "nb_copula",
@@ -1493,16 +1333,6 @@
   "generator": "nb_copula",
   "genes": 100,
   "seed": 2,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.09488688662240123,
-  "base": 0.022727272727272728,
-  "seconds": 0.5
- },
- {
-  "generator": "nb_copula",
-  "genes": 100,
-  "seed": 2,
   "method": "cellbox",
   "status": "ok",
   "aupr": 0.4336367306782267,
@@ -1578,16 +1408,6 @@
   "aupr": 0.4775041788277538,
   "base": 0.026262626262626262,
   "seconds": 0.25
- },
- {
-  "generator": "nb_copula",
-  "genes": 100,
-  "seed": 3,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.07361570402352093,
-  "base": 0.026262626262626262,
-  "seconds": 1.09
  },
  {
   "generator": "nb_copula",
@@ -1673,16 +1493,6 @@
   "generator": "nonlinear_scm",
   "genes": 50,
   "seed": 1,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.13797836329153862,
-  "base": 0.05142857142857143,
-  "seconds": 0.45
- },
- {
-  "generator": "nonlinear_scm",
-  "genes": 50,
-  "seed": 1,
   "method": "cellbox",
   "status": "ok",
   "aupr": 0.46017220668068287,
@@ -1758,16 +1568,6 @@
   "aupr": 0.40453303372970834,
   "base": 0.046122448979591835,
   "seconds": 0.55
- },
- {
-  "generator": "nonlinear_scm",
-  "genes": 50,
-  "seed": 2,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.10677865142141328,
-  "base": 0.046122448979591835,
-  "seconds": 0.44
  },
  {
   "generator": "nonlinear_scm",
@@ -1853,16 +1653,6 @@
   "generator": "nonlinear_scm",
   "genes": 50,
   "seed": 3,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.1426343845800068,
-  "base": 0.05142857142857143,
-  "seconds": 0.19
- },
- {
-  "generator": "nonlinear_scm",
-  "genes": 50,
-  "seed": 3,
   "method": "cellbox",
   "status": "ok",
   "aupr": 0.4086464467399598,
@@ -1938,16 +1728,6 @@
   "aupr": 0.33169146359714535,
   "base": 0.02414141414141414,
   "seconds": 0.45
- },
- {
-  "generator": "nonlinear_scm",
-  "genes": 100,
-  "seed": 1,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.040727117558460896,
-  "base": 0.02414141414141414,
-  "seconds": 1.73
  },
  {
   "generator": "nonlinear_scm",
@@ -2033,16 +1813,6 @@
   "generator": "nonlinear_scm",
   "genes": 100,
   "seed": 2,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.03338369708677938,
-  "base": 0.022727272727272728,
-  "seconds": 2.65
- },
- {
-  "generator": "nonlinear_scm",
-  "genes": 100,
-  "seed": 2,
   "method": "cellbox",
   "status": "ok",
   "aupr": 0.36530068741702176,
@@ -2123,16 +1893,6 @@
   "generator": "nonlinear_scm",
   "genes": 100,
   "seed": 3,
-  "method": "notears",
-  "status": "ok",
-  "aupr": 0.07121279748667901,
-  "base": 0.026262626262626262,
-  "seconds": 1.1
- },
- {
-  "generator": "nonlinear_scm",
-  "genes": 100,
-  "seed": 3,
   "method": "cellbox",
   "status": "ok",
   "aupr": 0.3318820657255499,
@@ -2158,5 +1918,245 @@
   "aupr": 0.0656944206879768,
   "base": 0.026262626262626262,
   "seconds": 49.58
+ },
+ {
+  "generator": "mechanistic",
+  "genes": 50,
+  "seed": 1,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.46149886177012484,
+  "base": 0.05142857142857143,
+  "seconds": 0.17
+ },
+ {
+  "generator": "mechanistic",
+  "genes": 50,
+  "seed": 2,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.575328858896222,
+  "base": 0.046122448979591835,
+  "seconds": 0.17
+ },
+ {
+  "generator": "mechanistic",
+  "genes": 50,
+  "seed": 3,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.5992237928700193,
+  "base": 0.05142857142857143,
+  "seconds": 0.17
+ },
+ {
+  "generator": "mechanistic",
+  "genes": 100,
+  "seed": 1,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.5196900563363163,
+  "base": 0.02414141414141414,
+  "seconds": 0.54
+ },
+ {
+  "generator": "mechanistic",
+  "genes": 100,
+  "seed": 2,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.30010763869247975,
+  "base": 0.022727272727272728,
+  "seconds": 0.52
+ },
+ {
+  "generator": "mechanistic",
+  "genes": 100,
+  "seed": 3,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.25152978942444265,
+  "base": 0.026262626262626262,
+  "seconds": 0.54
+ },
+ {
+  "generator": "linear_sem",
+  "genes": 50,
+  "seed": 1,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.4401651438525356,
+  "base": 0.05142857142857143,
+  "seconds": 0.18
+ },
+ {
+  "generator": "linear_sem",
+  "genes": 50,
+  "seed": 2,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.5109916676167504,
+  "base": 0.046122448979591835,
+  "seconds": 0.13
+ },
+ {
+  "generator": "linear_sem",
+  "genes": 50,
+  "seed": 3,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.18929172928801621,
+  "base": 0.05142857142857143,
+  "seconds": 0.18
+ },
+ {
+  "generator": "linear_sem",
+  "genes": 100,
+  "seed": 1,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.17728414432764478,
+  "base": 0.02414141414141414,
+  "seconds": 1.11
+ },
+ {
+  "generator": "linear_sem",
+  "genes": 100,
+  "seed": 2,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.4080923112544918,
+  "base": 0.022727272727272728,
+  "seconds": 0.35
+ },
+ {
+  "generator": "linear_sem",
+  "genes": 100,
+  "seed": 3,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.2917393779490746,
+  "base": 0.026262626262626262,
+  "seconds": 0.86
+ },
+ {
+  "generator": "nb_copula",
+  "genes": 50,
+  "seed": 1,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.27979718534161274,
+  "base": 0.05142857142857143,
+  "seconds": 0.12
+ },
+ {
+  "generator": "nb_copula",
+  "genes": 50,
+  "seed": 2,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.5366215731105766,
+  "base": 0.046122448979591835,
+  "seconds": 0.13
+ },
+ {
+  "generator": "nb_copula",
+  "genes": 50,
+  "seed": 3,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.28859381645309545,
+  "base": 0.05142857142857143,
+  "seconds": 0.18
+ },
+ {
+  "generator": "nb_copula",
+  "genes": 100,
+  "seed": 1,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.17702009983582911,
+  "base": 0.02414141414141414,
+  "seconds": 1.02
+ },
+ {
+  "generator": "nb_copula",
+  "genes": 100,
+  "seed": 2,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.39834660866129784,
+  "base": 0.022727272727272728,
+  "seconds": 0.35
+ },
+ {
+  "generator": "nb_copula",
+  "genes": 100,
+  "seed": 3,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.2752347741298593,
+  "base": 0.026262626262626262,
+  "seconds": 0.77
+ },
+ {
+  "generator": "nonlinear_scm",
+  "genes": 50,
+  "seed": 1,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.41498455198005096,
+  "base": 0.05142857142857143,
+  "seconds": 0.17
+ },
+ {
+  "generator": "nonlinear_scm",
+  "genes": 50,
+  "seed": 2,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.435170990265211,
+  "base": 0.046122448979591835,
+  "seconds": 0.17
+ },
+ {
+  "generator": "nonlinear_scm",
+  "genes": 50,
+  "seed": 3,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.438117742750031,
+  "base": 0.05142857142857143,
+  "seconds": 0.17
+ },
+ {
+  "generator": "nonlinear_scm",
+  "genes": 100,
+  "seed": 1,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.19436558778332275,
+  "base": 0.02414141414141414,
+  "seconds": 1.15
+ },
+ {
+  "generator": "nonlinear_scm",
+  "genes": 100,
+  "seed": 2,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.14445987930513585,
+  "base": 0.022727272727272728,
+  "seconds": 1.11
+ },
+ {
+  "generator": "nonlinear_scm",
+  "genes": 100,
+  "seed": 3,
+  "method": "notears",
+  "status": "ok",
+  "aupr": 0.27702931827711846,
+  "base": 0.026262626262626262,
+  "seconds": 0.8
  }
 ]

@@ -206,7 +206,8 @@ B = edges from a perturbed gene to an unperturbed one. 500 genes, 100 cells per 
 | SFINN (native, fixed for partial data) | 0.27 / 0.19 | 0.23 / 0.20 |
 | AtlasShift (native, column mapping fixed) | 0.18 / 0.12 | 0.20 / 0.16 |
 
-- All but CPA-Lite (and NOTEARS and gene-level features at 100 perturbed) are far above the by-chance level on at least one block; several
+- All but CPA-Lite (and gene-level features at 100 perturbed) are far above the by-chance level on at least one block (NOTEARS, GENIE3, DMD-GRN
+  and GRNBoost-lite were first scored transposed and are corrected, see below); several
   (FAST, RidgeCV native, adapted CellBox and NetDeconv) only score the perturbed block, and the response-only methods (Pearson, ARACNE,
   GENIE3, DMD-GRN) are strong on B and near chance on A. B is scored against direct edges, but mediated effects correlate with them.
 - **Predicting the missing perturbations** needs other contexts: from the partial screen alone it is not possible (a hidden gene's outgoing
@@ -218,6 +219,9 @@ B = edges from a perturbed gene to an unperturbed one. 500 genes, 100 cells per 
 - **Sizes and fractions** (100 and 250 genes; 6%, 20%, 50%, 75% perturbed; imputed mode): see
   [`results/partial_screen_grid.md`](results/partial_screen_grid.md). It supersedes the 500-gene table above for NOTEARS (re-fitted with
   the 1.0.4 penalty path); the table itself was not re-run.
+- **Orientation error found 2026-11-23:** NOTEARS, GENIE3, DMD-GRN (native) and GRNBoost-lite were scored transposed on screens in every partial-screen
+  and paper-algorithm script, which made NOTEARS look as if it got worse with more perturbed genes. Corrected (NOTEARS balanced AUPR at 500 genes: 0.28 /
+  0.36 at 30 / 100 perturbed instead of 0.06 / 0.01; flat at 0.33-0.42 at 100 and 250 genes): `results/notears_partial_diagnosis.md`.
 - **CellBox** was at the random level (AUPR 0.03-0.06) because its tanh envelope was fed log fold changes of ~0.1; rescaling the inputs by
   1/std gives 0.45-0.60 on 100-gene screens. The registry default changed accordingly (the archive was not rescored).
 - Run time at 500 genes is in section 7; bicycle-lite and DOTEARS-lite only fit the perturbed block on a partial screen (about 1 s at 100

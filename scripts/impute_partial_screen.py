@@ -41,7 +41,7 @@ def fit(key: str, X: np.ndarray, U: np.ndarray, partial: bool) -> np.ndarray:
         S = np.abs(PartialAdapter(algo, key).fit(X, U).A_est)
         return S
     A = np.abs(algo.fit(X, U).A_est)
-    return np.abs(orientation.orient_prediction(key, A, orientation.ADDITIVE_GARDNER, target_regulator=False))
+    return np.abs(orientation.orient_prediction(key, A, orientation.screen_data_model(key), target_regulator=False))
 
 
 def source_atlas(net: Any, noise: float, seed: int) -> tuple:
