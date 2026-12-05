@@ -1,0 +1,59 @@
+regulator	target	sign	tier	confidence	basis	database	db_families
+EGFR	SOS1	1	T2	high	receptor tyrosine kinase to RAS-GEF (GRB2 adaptor collapsed)	supported	10
+SOS1	KRAS	1	T2	high	RAS guanine-nucleotide exchange factor	supported	5
+NF1	KRAS	-1	T2	high	NF1 is a RAS GTPase-activating protein	supported	3
+KRAS	BRAF	1	T2	high	RAS-RAF	supported	9
+KRAS	RAF1	1	T2	high	RAS-RAF	supported	15
+BRAF	MAP2K1	1	T2	high	RAF-MEK	supported	22
+RAF1	MAP2K1	1	T2	high	RAF-MEK	supported	27
+MAP2K1	MAPK1	1	T2	high	MEK-ERK	supported	27
+MAP2K1	MAPK3	1	T2	high	MEK-ERK	supported	29
+MAPK1	DUSP6	1	T2	high	ERK target gene, negative feedback phosphatase	supported_mixed	18
+MAPK3	DUSP6	1	T2	high	ERK target gene, negative feedback phosphatase	supported_mixed	14
+DUSP6	MAPK1	-1	T2	high	DUSP6 dephosphorylates ERK	supported_mixed	12
+DUSP6	MAPK3	-1	T2	high	DUSP6 dephosphorylates ERK	supported_mixed	10
+MAPK1	MITF	-1	T1	medium	paper discussion: BRAF and MEK inhibition raised GPNMB through a partly MITF-dependent response (melanoma, cited work), so ERK activity lowers MITF	supported_mixed	12
+MAPK3	MITF	-1	T1	medium	same as above	supported_mixed	9
+MITF	GPNMB	1	T1	medium	paper discussion: MITF-dependent GPNMB induction (melanoma, cited work)	supported	8
+EGFR	PIK3CB	1	T2	medium	receptor tyrosine kinase to PI3K	supported	3
+PIK3CB	AKT1	1	T2	high	PI3K-AKT	supported	1
+PTEN	AKT1	-1	T2	high	PTEN removes PIP3 (effective inhibition of AKT)	supported	4
+AKT1	MTOR	1	T2	high	AKT-mTORC1	supported	24
+MTOR	TFEB	-1	T2	high	mTORC1 phosphorylates TFEB and keeps it out of the nucleus (effective, post-translational)	supported	8
+MTOR	TFE3	-1	T2	high	mTORC1 restrains TFE3 the same way (effective, post-translational)	unsigned	2
+TFE3	GPNMB	1	T2	medium	GPNMB is a target of the MiT/TFE family (moderate confidence)	supported	3
+BMP4	BMPR1A	1	T2	medium	ligand to receptor (expression-level proxy for ligand availability)	supported	22
+BMP4	BMPR1B	1	T2	medium	ligand to receptor (expression-level proxy for ligand availability)	supported	18
+BMP4	ACVR1	1	T2	medium	ligand to receptor (expression-level proxy for ligand availability)	supported	7
+BMPR1A	SMAD1	1	T2	high	BMP type I receptor phosphorylates SMAD1/5	supported	13
+BMPR1B	SMAD1	1	T2	high	BMP type I receptor phosphorylates SMAD1/5	supported	13
+ACVR1	SMAD1	1	T2	high	BMP type I receptor phosphorylates SMAD1/5	supported	13
+BMPR1A	SMAD5	1	T2	high	BMP type I receptor phosphorylates SMAD1/5	supported	2
+BMPR1B	SMAD5	1	T2	high	BMP type I receptor phosphorylates SMAD1/5	supported	5
+ACVR1	SMAD5	1	T2	high	BMP type I receptor phosphorylates SMAD1/5	supported	9
+SMAD1	ID1	1	T2	high	BMP-SMAD target gene	supported	6
+SMAD5	ID1	1	T2	high	BMP-SMAD target gene	supported	4
+SMAD1	ID3	1	T2	high	BMP-SMAD target gene	supported	9
+SMAD5	ID3	1	T2	high	BMP-SMAD target gene	supported	7
+SMAD1	SMAD6	1	T2	high	BMP-SMAD target gene, inhibitory SMAD	supported	8
+SMAD5	SMAD6	1	T2	high	BMP-SMAD target gene, inhibitory SMAD	supported	4
+SMAD6	SMAD1	-1	T2	medium	SMAD6 dampens BMP-SMAD signalling (negative feedback)	supported_mixed	8
+SMAD6	SMAD5	-1	T2	medium	SMAD6 dampens BMP-SMAD signalling (negative feedback)	supported	1
+GPNMB	GPNMB_surf	1	T1	high	paper: a transcript increase does not guarantee more surface GPNMB; surface protein is a separate readout (protein-level node, not a gene)	not_applicable	0
+ADAM10	GPNMB_surf	-1	T1	medium	paper discussion: ADAM10 releases the GPNMB ectodomain, which lowers surface GPNMB (cited work)	not_applicable	0
+MAPK1	BRAF	-1	DB	high	OmniPath, 16 resource families (dbptm, hint, hprd, iptmnet, kea, ...); lookup as MAPK1 -> BRAF	added	16
+AKT1	BRAF	-1	DB	high	OmniPath, 13 resource families (hint, hprd, iptmnet, kea, kinexus, ...); lookup as AKT1 -> BRAF	added	13
+MAPK1	SMAD1	-1	DB	high	OmniPath, 13 resource families (hint, hprd, iptmnet, kea, mimp, ...); lookup as MAPK1 -> SMAD1	added	13
+MAPK3	BRAF	-1	DB	high	OmniPath, 12 resource families (hprd, iptmnet, kea, kinexus, mimp, ...); lookup as MAPK3 -> BRAF	added	12
+RAF1	MAPK1	1	DB	high	OmniPath, 12 resource families (hint, hprd, innatedb, iptmnet, kea, ...); lookup as RAF1 -> MAPK1	added	12
+RET	MAPK1	1	DB	high	OmniPath, 11 resource families (bel, hprd, iptmnet, kea, mimp, ...); lookup as RET -> MAPK1	added	11
+MAPK1	MAPK3	1	DB	high	OmniPath, 9 resource families (cui, hint, innatedb, intact, lit, ...); lookup as MAPK1 -> MAPK3	added	9
+RET	MAPK3	1	DB	high	OmniPath, 9 resource families (bel, hprd, iptmnet, mimp, phosphoelm, ...); lookup as RET -> MAPK3	added	9
+RET	AKT1	1	DB	high	OmniPath, 8 resource families (hprd, iptmnet, kea, kinexus, mimp, ...); lookup as RET -> AKT1	added	8
+BRAF	MAPK1	1	DB	medium	OmniPath, 6 resource families (hint, hprd, nci, protmapper, spike, ...); lookup as BRAF -> MAPK1	added	6
+EGFR	MAP2K1	1	DB	medium	OmniPath, 6 resource families (cancercellmap, cui, hprd, netpath, spike, ...); lookup as EGFR -> MAP2K1	added	6
+EGFR	MAPK1	1	DB	medium	OmniPath, 6 resource families (cancercellmap, hprd, kegg, netpath, spike, ...); lookup as EGFR -> MAPK1	added	6
+ETV4	DUSP6	1	DB	medium	OmniPath, 6 resource families (collectri, dorothea, extri, ntnu.curated, ntnucuration, ...); lookup as ETV4 -> DUSP6	added	6
+BMPR1A	BMPR1B	1	DB	medium	OmniPath, 5 resource families (cui, hprd, phosphopoint, signor, wang); lookup as BMPR1A -> BMPR1B	added	5
+MAPK1	TFEB	-1	DB	medium	OmniPath, 5 resource families (iptmnet, protmapper, reach, signor, sparser); lookup as MAPK1 -> TFEB	added	5
+RAF1	MAPK3	1	DB	medium	OmniPath, 5 resource families (hprd, nci, protmapper, spike, wang); lookup as RAF1 -> MAPK3	added	5

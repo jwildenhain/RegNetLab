@@ -14,6 +14,9 @@
 | [`results/audit_100_250.md`](results/audit_100_250.md) | Time, memory and accuracy of all 25 algorithms at 100 and 250 genes (generated from `audit_100_250.json`, tested) |
 | [`INFERENCE_GAP_ANALYSIS.md`](INFERENCE_GAP_ANALYSIS.md) | How the algorithms compare on simulated screens and real datasets; what is missing; run time |
 | [`results/paper_algorithms.md`](results/paper_algorithms.md) | LLC (mean-shift, registered as `llc_mean` in 1.0.5), DCD-FG-lite (experimental) and a SCEPTRE-style test, benchmarked |
+| [`results/cellgemma_cases.md`](results/cellgemma_cases.md) | Curated CAR T / GPNMB networks from the CellGemma report, revised with OmniPath (`supported` / `extended`), all 25 algorithms scored on them (example files in `examples/cellgemma_cases/`) |
+| [`results/cellgemma_cases_database_check.md`](results/cellgemma_cases_database_check.md) | The curated edges against OmniPath (verdict per edge; the check of the tables before the revision is `..._original.md`) |
+| [`results/cellgemma_inducers.md`](results/cellgemma_inducers.md) | Which knockdowns raise a readout: inducer ranking from the inferred networks against the measured effects and the true network, sign conventions of the algorithms |
 | [`results/notears_partial_diagnosis.md`](results/notears_partial_diagnosis.md) | Why NOTEARS looked worse with more perturbed genes (it was scored transposed on screens), with every algorithm's screen orientation (generated from `notears_partial_diagnosis.json`, tested) |
 | [`results/fast_diagnosis.md`](results/fast_diagnosis.md) | Why FAST ranked low (the identity in its first estimate), the fix and its effect (generated from `fast_diagnosis.json`, tested) |
 | [`results/partial_screen_grid.md`](results/partial_screen_grid.md) | Partial screens by network size (100, 250) and fraction perturbed (6-75%), with and without imputing the missing perturbations |

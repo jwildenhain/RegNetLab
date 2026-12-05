@@ -1,0 +1,58 @@
+regulator	target	sign	tier	confidence	basis
+EGFR	SOS1	1	T2	high	receptor tyrosine kinase to RAS-GEF (GRB2 adaptor collapsed)
+SOS1	KRAS	1	T2	high	RAS guanine-nucleotide exchange factor
+RET	KRAS	1	T2	high	RET is a thyroid-cancer driver kinase signalling to RAS
+EPHA2	KRAS	1	T2	medium	ligand-independent EPHA2 signalling can drive RAS-ERK; context dependent
+EPHA2	AKT1	1	T2	medium	EPHA2 and AKT are coupled; context dependent
+NF1	KRAS	-1	T2	high	NF1 is a RAS GTPase-activating protein
+KRAS	BRAF	1	T2	high	RAS-RAF
+KRAS	RAF1	1	T2	high	RAS-RAF
+BRAF	MAP2K1	1	T2	high	RAF-MEK
+RAF1	MAP2K1	1	T2	high	RAF-MEK
+MAP2K1	MAPK1	1	T2	high	MEK-ERK
+MAP2K1	MAPK3	1	T2	high	MEK-ERK
+MAPK1	DUSP6	1	T2	high	ERK target gene, negative feedback phosphatase
+MAPK3	DUSP6	1	T2	high	ERK target gene, negative feedback phosphatase
+DUSP6	MAPK1	-1	T2	high	DUSP6 dephosphorylates ERK
+DUSP6	MAPK3	-1	T2	high	DUSP6 dephosphorylates ERK
+MAPK1	ETV4	1	T2	high	ERK output transcription factor (PEA3 family)
+MAPK3	ETV4	1	T2	high	ERK output transcription factor (PEA3 family)
+MAPK1	MITF	-1	T1	medium	paper discussion: BRAF and MEK inhibition raised GPNMB through a partly MITF-dependent response (melanoma, cited work), so ERK activity lowers MITF
+MAPK3	MITF	-1	T1	medium	same as above
+MITF	GPNMB	1	T1	medium	paper discussion: MITF-dependent GPNMB induction (melanoma, cited work)
+EGFR	PIK3CB	1	T2	medium	receptor tyrosine kinase to PI3K
+RET	PIK3CB	1	T2	medium	receptor tyrosine kinase to PI3K
+PIK3CB	AKT1	1	T2	high	PI3K-AKT
+PTEN	AKT1	-1	T2	high	PTEN removes PIP3 (effective inhibition of AKT)
+AKT1	MTOR	1	T2	high	AKT-mTORC1
+MTOR	TFEB	-1	T2	high	mTORC1 phosphorylates TFEB and keeps it out of the nucleus (effective, post-translational)
+MTOR	TFE3	-1	T2	high	mTORC1 restrains TFE3 the same way (effective, post-translational)
+TFEB	GPNMB	1	T2	medium	GPNMB is a target of the MiT/TFE family (moderate confidence)
+TFE3	GPNMB	1	T2	medium	GPNMB is a target of the MiT/TFE family (moderate confidence)
+BMP4	BMPR1A	1	T2	medium	ligand to receptor (expression-level proxy for ligand availability)
+BMP4	BMPR1B	1	T2	medium	ligand to receptor (expression-level proxy for ligand availability)
+BMP4	ACVR1	1	T2	medium	ligand to receptor (expression-level proxy for ligand availability)
+BMPR1A	SMAD1	1	T2	high	BMP type I receptor phosphorylates SMAD1/5
+BMPR1B	SMAD1	1	T2	high	BMP type I receptor phosphorylates SMAD1/5
+ACVR1	SMAD1	1	T2	high	BMP type I receptor phosphorylates SMAD1/5
+BMPR1A	SMAD5	1	T2	high	BMP type I receptor phosphorylates SMAD1/5
+BMPR1B	SMAD5	1	T2	high	BMP type I receptor phosphorylates SMAD1/5
+ACVR1	SMAD5	1	T2	high	BMP type I receptor phosphorylates SMAD1/5
+SMAD1	ID1	1	T2	high	BMP-SMAD target gene
+SMAD5	ID1	1	T2	high	BMP-SMAD target gene
+SMAD1	ID3	1	T2	high	BMP-SMAD target gene
+SMAD5	ID3	1	T2	high	BMP-SMAD target gene
+SMAD1	SMAD6	1	T2	high	BMP-SMAD target gene, inhibitory SMAD
+SMAD5	SMAD6	1	T2	high	BMP-SMAD target gene, inhibitory SMAD
+SMAD6	SMAD1	-1	T2	medium	SMAD6 dampens BMP-SMAD signalling (negative feedback)
+SMAD6	SMAD5	-1	T2	medium	SMAD6 dampens BMP-SMAD signalling (negative feedback)
+GPNMB	GPNMB_surf	1	T1	high	paper: a transcript increase does not guarantee more surface GPNMB; surface protein is a separate readout (protein-level node, not a gene)
+ADAM10	GPNMB_surf	-1	T1	medium	paper discussion: ADAM10 releases the GPNMB ectodomain, which lowers surface GPNMB (cited work)
+SMAD1	GPNMB	-1	T3	low	hypothesis from the paper's data: the BMP receptor inhibitor DMH-1 raised surface GPNMB in B-CPAP only; mechanism open
+SMAD5	GPNMB	-1	T3	low	same as above
+MMP2	GPNMB_surf	-1	T3	low	hypothesis: marimastat (annotated target MMP2) raised surface GPNMB in B-CPAP, possibly by blocking shedding
+PPARA	GPNMB	-1	T3	low	model-predicted only: knockdown ranked 7th; tesaglitazar (PPARA) did not change surface GPNMB experimentally
+JARID2	EZH2	1	T3	low	model-predicted knockdown hit (shown for B-CPAP in the paper); JARID2 as PRC2 cofactor
+EZH2	GPNMB	-1	T3	low	hypothesis: PRC2 repression, no experimental support in the paper
+SOX2	GPNMB	-1	T3	low	model-predicted knockdown hit (shown for B-CPAP in the paper); no mechanism asserted
+NR3C1	GPNMB	-1	T3	low	model-predicted only (prednisone, not tested)

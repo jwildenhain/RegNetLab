@@ -1,0 +1,182 @@
+case	regulator	target	sign	tier	confidence	verdict	database_resources_or_intermediates	basis
+gpnmb_thyroid	EGFR	SOS1	1	T2	high	supported	BioGRID,CancerCellMap,Cui2007,HINT	receptor tyrosine kinase to RAS-GEF (GRB2 adaptor collapsed)
+gpnmb_thyroid	SOS1	KRAS	1	T2	high	supported	HINT,KEGG-MEDICUS,SIGNOR,SignaLink3	RAS guanine-nucleotide exchange factor
+gpnmb_thyroid	RET	KRAS	1	T2	high	indirect	GRB2,FRS2,PIK3CA	RET is a thyroid-cancer driver kinase signalling to RAS
+gpnmb_thyroid	EPHA2	KRAS	1	T2	medium	indirect	GRB2	ligand-independent EPHA2 signalling can drive RAS-ERK; context dependent
+gpnmb_thyroid	EPHA2	AKT1	1	T2	medium	reverse_only		EPHA2 and AKT are coupled; context dependent
+gpnmb_thyroid	NF1	KRAS	-1	T2	high	supported	HINT,SIGNOR,Wang	NF1 is a RAS GTPase-activating protein
+gpnmb_thyroid	KRAS	BRAF	1	T2	high	supported	HINT,IntAct,KEGG-MEDICUS,NCI-PID_ProtMapper	RAS-RAF
+gpnmb_thyroid	KRAS	RAF1	1	T2	high	supported	BioGRID,DIP,HINT,HPRD	RAS-RAF
+gpnmb_thyroid	BRAF	MAP2K1	1	T2	high	supported	Cui2007,DIP,HINT,HPRD	RAF-MEK
+gpnmb_thyroid	RAF1	MAP2K1	1	T2	high	supported	ACSN,BEL-Large-Corpus_ProtMapper,CancerCellMap,Cui2007	RAF-MEK
+gpnmb_thyroid	MAP2K1	MAPK1	1	T2	high	supported	BEL-Large-Corpus_ProtMapper,CancerCellMap,Cui2007,HINT	MEK-ERK
+gpnmb_thyroid	MAP2K1	MAPK3	1	T2	high	supported	ACSN,BEL-Large-Corpus_ProtMapper,CancerCellMap,Cui2007	MEK-ERK
+gpnmb_thyroid	MAPK1	DUSP6	1	T2	high	supported_mixed	HINT,HPRD,HPRD-phos,HPRD_KEA	ERK target gene, negative feedback phosphatase
+gpnmb_thyroid	MAPK3	DUSP6	1	T2	high	supported_mixed	HINT,HPRD,HPRD_MIMP,IntAct	ERK target gene, negative feedback phosphatase
+gpnmb_thyroid	DUSP6	MAPK1	-1	T2	high	supported_mixed	Cui2007,DEPOD,HINT,HPRD	DUSP6 dephosphorylates ERK
+gpnmb_thyroid	DUSP6	MAPK3	-1	T2	high	supported_mixed	Cui2007,HINT,HPRD,IntAct	DUSP6 dephosphorylates ERK
+gpnmb_thyroid	MAPK1	ETV4	1	T2	high	indirect	ESR1,E2F1,EGF	ERK output transcription factor (PEA3 family)
+gpnmb_thyroid	MAPK3	ETV4	1	T2	high	indirect	ESR1,E2F1,EGF	ERK output transcription factor (PEA3 family)
+gpnmb_thyroid	MAPK1	MITF	-1	T1	medium	supported_mixed	HPRD,HPRD_MIMP,MIMP,PhosphoPoint	paper discussion: BRAF and MEK inhibition raised GPNMB through a partly MITF-dependent response (melanoma, cited work), so ERK activity lowers MITF
+gpnmb_thyroid	MAPK3	MITF	-1	T1	medium	supported_mixed	HPRD_MIMP,MIMP,PhosphoSite_MIMP,ProtMapper	same as above
+gpnmb_thyroid	MITF	GPNMB	1	T1	medium	supported	ARACNe-GTEx_DoRothEA,CollecTRI,CollecTRI2,DoRothEA	paper discussion: MITF-dependent GPNMB induction (melanoma, cited work)
+gpnmb_thyroid	EGFR	PIK3CB	1	T2	medium	supported	ACSN,KEGG-MEDICUS,Wang	receptor tyrosine kinase to PI3K
+gpnmb_thyroid	RET	PIK3CB	1	T2	medium	indirect	PTK2,STAT1,CRK,HRAS	receptor tyrosine kinase to PI3K
+gpnmb_thyroid	PIK3CB	AKT1	1	T2	high	supported	Wang	PI3K-AKT
+gpnmb_thyroid	PTEN	AKT1	-1	T2	high	supported	Adhesome,HPRD,SPIKE,SPIKE_LC	PTEN removes PIP3 (effective inhibition of AKT)
+gpnmb_thyroid	AKT1	MTOR	1	T2	high	supported	BEL-Large-Corpus_ProtMapper,BioGRID,Cui2007,HINT	AKT-mTORC1
+gpnmb_thyroid	MTOR	TFEB	-1	T2	high	supported	HINT,PhosphoSite,PhosphoSite_ProtMapper,ProtMapper	mTORC1 phosphorylates TFEB and keeps it out of the nucleus (effective, post-translational)
+gpnmb_thyroid	MTOR	TFE3	-1	T2	high	unsigned	ProtMapper,REACH_ProtMapper	mTORC1 restrains TFE3 the same way (effective, post-translational)
+gpnmb_thyroid	TFEB	GPNMB	1	T2	medium	absent		GPNMB is a target of the MiT/TFE family (moderate confidence)
+gpnmb_thyroid	TFE3	GPNMB	1	T2	medium	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,ExTRI_CollecTRI	GPNMB is a target of the MiT/TFE family (moderate confidence)
+gpnmb_thyroid	BMP4	BMPR1A	1	T2	medium	supported	Baccin2019,CellCall,CellTalkDB,ConnectomeDB2025	ligand to receptor (expression-level proxy for ligand availability)
+gpnmb_thyroid	BMP4	BMPR1B	1	T2	medium	supported	Baccin2019,CellCall,CellTalkDB,ConnectomeDB2025	ligand to receptor (expression-level proxy for ligand availability)
+gpnmb_thyroid	BMP4	ACVR1	1	T2	medium	supported	Baccin2019,ConnectomeDB2025,DLRP_talklr,EMBRACE	ligand to receptor (expression-level proxy for ligand availability)
+gpnmb_thyroid	BMPR1A	SMAD1	1	T2	high	supported	BEL-Large-Corpus_ProtMapper,BioGRID,HINT,HPRD	BMP type I receptor phosphorylates SMAD1/5
+gpnmb_thyroid	BMPR1B	SMAD1	1	T2	high	supported	BEL-Large-Corpus_ProtMapper,HPRD_MIMP,KEA,MIMP	BMP type I receptor phosphorylates SMAD1/5
+gpnmb_thyroid	ACVR1	SMAD1	1	T2	high	supported	BEL-Large-Corpus_ProtMapper,HPRD,HPRD-phos,HPRD_KEA	BMP type I receptor phosphorylates SMAD1/5
+gpnmb_thyroid	BMPR1A	SMAD5	1	T2	high	supported	SIGNOR,Wang	BMP type I receptor phosphorylates SMAD1/5
+gpnmb_thyroid	BMPR1B	SMAD5	1	T2	high	supported	BEL-Large-Corpus_ProtMapper,ProtMapper,SIGNOR,SignaLink3	BMP type I receptor phosphorylates SMAD1/5
+gpnmb_thyroid	ACVR1	SMAD5	1	T2	high	supported	BEL-Large-Corpus_ProtMapper,HINT,HPRD,PhosphoPoint	BMP type I receptor phosphorylates SMAD1/5
+gpnmb_thyroid	SMAD1	ID1	1	T2	high	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,ExTRI_CollecTRI	BMP-SMAD target gene
+gpnmb_thyroid	SMAD5	ID1	1	T2	high	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,TFactS_CollecTRI	BMP-SMAD target gene
+gpnmb_thyroid	SMAD1	ID3	1	T2	high	supported	CollecTRI,CollecTRI2,DoRothEA,DoRothEA-A_CollecTRI2	BMP-SMAD target gene
+gpnmb_thyroid	SMAD5	ID3	1	T2	high	supported	CollecTRI,CollecTRI2,DoRothEA,DoRothEA-A_CollecTRI2	BMP-SMAD target gene
+gpnmb_thyroid	SMAD1	SMAD6	1	T2	high	supported	CollecTRI,CollecTRI2,DoRothEA,ExTRI2_CollecTRI2	BMP-SMAD target gene, inhibitory SMAD
+gpnmb_thyroid	SMAD5	SMAD6	1	T2	high	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,GEREDB_CollecTRI	BMP-SMAD target gene, inhibitory SMAD
+gpnmb_thyroid	SMAD6	SMAD1	-1	T2	medium	supported_mixed	CollecTRI,Cui2007,ExTRI_CollecTRI,HPRD	SMAD6 dampens BMP-SMAD signalling (negative feedback)
+gpnmb_thyroid	SMAD6	SMAD5	-1	T2	medium	supported	Wang	SMAD6 dampens BMP-SMAD signalling (negative feedback)
+gpnmb_thyroid	GPNMB	GPNMB_surf	1	T1	high	not_applicable		paper: a transcript increase does not guarantee more surface GPNMB; surface protein is a separate readout (protein-level node, not a gene)
+gpnmb_thyroid	ADAM10	GPNMB_surf	-1	T1	medium	not_applicable		paper discussion: ADAM10 releases the GPNMB ectodomain, which lowers surface GPNMB (cited work)
+gpnmb_thyroid	MAPK1	BRAF	-1	DB	high	supported	HINT,HPRD,HPRD_MIMP,KEA	OmniPath, 16 resource families (dbptm, hint, hprd, iptmnet, kea, ...); lookup as MAPK1 -> BRAF
+gpnmb_thyroid	AKT1	BRAF	-1	DB	high	supported	HINT,HPRD,HPRD-phos,HPRD_KEA	OmniPath, 13 resource families (hint, hprd, iptmnet, kea, kinexus, ...); lookup as AKT1 -> BRAF
+gpnmb_thyroid	MAPK1	SMAD1	-1	DB	high	supported	HINT,HPRD,HPRD-phos,HPRD_KEA	OmniPath, 13 resource families (hint, hprd, iptmnet, kea, mimp, ...); lookup as MAPK1 -> SMAD1
+gpnmb_thyroid	MAPK3	BRAF	-1	DB	high	supported	HPRD_MIMP,KEA,Kinexus_KEA,MIMP	OmniPath, 12 resource families (hprd, iptmnet, kea, kinexus, mimp, ...); lookup as MAPK3 -> BRAF
+gpnmb_thyroid	RAF1	MAPK1	1	DB	high	supported	HINT,HPRD,HPRD-phos,HPRD_KEA	OmniPath, 12 resource families (hint, hprd, innatedb, iptmnet, kea, ...); lookup as RAF1 -> MAPK1
+gpnmb_thyroid	RET	MAPK1	1	DB	high	supported	BEL-Large-Corpus_ProtMapper,HPRD,HPRD-phos,HPRD_KEA	OmniPath, 11 resource families (bel, hprd, iptmnet, kea, mimp, ...); lookup as RET -> MAPK1
+gpnmb_thyroid	MAPK1	MAPK3	1	DB	high	supported	Cui2007,HINT,InnateDB,IntAct	OmniPath, 9 resource families (cui, hint, innatedb, intact, lit, ...); lookup as MAPK1 -> MAPK3
+gpnmb_thyroid	RET	MAPK3	1	DB	high	supported	BEL-Large-Corpus_ProtMapper,HPRD,HPRD_MIMP,MIMP	OmniPath, 9 resource families (bel, hprd, iptmnet, mimp, phosphoelm, ...); lookup as RET -> MAPK3
+gpnmb_thyroid	RET	AKT1	1	DB	high	supported	HPRD_MIMP,KEA,Kinexus_KEA,MIMP	OmniPath, 8 resource families (hprd, iptmnet, kea, kinexus, mimp, ...); lookup as RET -> AKT1
+gpnmb_thyroid	BRAF	MAPK1	1	DB	medium	supported	HINT,HPRD,NCI-PID_ProtMapper,ProtMapper	OmniPath, 6 resource families (hint, hprd, nci, protmapper, spike, ...); lookup as BRAF -> MAPK1
+gpnmb_thyroid	EGFR	MAP2K1	1	DB	medium	supported	CancerCellMap,Cui2007,HPRD,NetPath	OmniPath, 6 resource families (cancercellmap, cui, hprd, netpath, spike, ...); lookup as EGFR -> MAP2K1
+gpnmb_thyroid	EGFR	MAPK1	1	DB	medium	supported	CancerCellMap,HPRD,KEGG-MEDICUS,NetPath	OmniPath, 6 resource families (cancercellmap, hprd, kegg, netpath, spike, ...); lookup as EGFR -> MAPK1
+gpnmb_thyroid	ETV4	DUSP6	1	DB	medium	supported	CollecTRI,CollecTRI2,DoRothEA,ExTRI_CollecTRI	OmniPath, 6 resource families (collectri, dorothea, extri, ntnu.curated, ntnucuration, ...); lookup as ETV4 -> DUSP6
+gpnmb_thyroid	BMPR1A	BMPR1B	1	DB	medium	supported	Cui2007,HPRD,PhosphoPoint,SIGNOR	OmniPath, 5 resource families (cui, hprd, phosphopoint, signor, wang); lookup as BMPR1A -> BMPR1B
+gpnmb_thyroid	MAPK1	TFEB	-1	DB	medium	supported	ProtMapper,REACH_ProtMapper,SIGNOR,SIGNOR_ProtMapper	OmniPath, 5 resource families (iptmnet, protmapper, reach, signor, sparser); lookup as MAPK1 -> TFEB
+gpnmb_thyroid	RAF1	MAPK3	1	DB	medium	supported	HPRD,NCI-PID_ProtMapper,ProtMapper,SPIKE	OmniPath, 5 resource families (hprd, nci, protmapper, spike, wang); lookup as RAF1 -> MAPK3
+car_t_signaling	CAR_CD3Z	LCK	1	T2	high	reverse_only		CD3-zeta domain of the CAR engages LCK (CAR is an input node, not a gene of the host cell)
+car_t_signaling	CAR_CD3Z	PIK3CD	1	T2	medium	indirect	ZAP70,PIK3R1,SYK,CBL	TCR-type signalling reaches PI3K delta
+car_t_signaling	CAR_41BB	PIK3CD	1	T2	medium	absent		4-1BB costimulation engages PI3K
+car_t_signaling	CAR_41BB	TRAF1	1	T2	high	absent		4-1BB recruits TRAF1/TRAF2 (CAR is an input node)
+car_t_signaling	CAR_41BB	TRAF2	1	T2	high	absent		4-1BB recruits TRAF1/TRAF2
+car_t_signaling	LCK	ZAP70	1	T2	high	supported	BioGRID,Cui2007,DOMINO,HINT	proximal TCR signalling
+car_t_signaling	ZAP70	LAT	1	T2	high	supported	HINT,HPRD,HPRD-phos,HPRD_KEA	proximal TCR signalling
+car_t_signaling	ZAP70	LCP2	1	T2	high	supported	Cui2007,HINT,HPRD,HPRD-phos	SLP-76 phosphorylation
+car_t_signaling	LCP2	ITK	1	T2	high	reverse_only		SLP-76 scaffold recruits ITK
+car_t_signaling	LAT	PLCG1	1	T2	high	supported	BioGRID,Cui2007,HINT,HPRD	LAT signalosome
+car_t_signaling	ITK	PLCG1	1	T2	high	supported	Cui2007,HINT,HPRD,HPRD_MIMP	ITK activates PLC-gamma1
+car_t_signaling	PLCG1	PPP3CA	1	T2	high	supported	Wang	calcium to calcineurin (effective)
+car_t_signaling	PPP3CA	NFATC1	1	T2	high	supported	DIP,ELM,HINT,IntAct	calcineurin dephosphorylates NFAT (effective)
+car_t_signaling	PLCG1	RASGRP1	1	T2	high	indirect	SOS1,PRKCA,DAG1	DAG activates RASGRP1
+car_t_signaling	RASGRP1	NRAS	1	T2	high	supported	Cui2007,Wang	RAS-GEF
+car_t_signaling	NRAS	RAF1	1	T2	high	supported	BioGRID,CA1,Cui2007,DIP	RAS-RAF
+car_t_signaling	RAF1	MAP2K1	1	T2	high	supported	ACSN,BEL-Large-Corpus_ProtMapper,CancerCellMap,Cui2007	RAF-MEK
+car_t_signaling	MAP2K1	MAPK1	1	T2	high	supported	BEL-Large-Corpus_ProtMapper,CancerCellMap,Cui2007,HINT	MEK-ERK
+car_t_signaling	MAPK1	FOS	1	T2	high	supported	ACSN,Cui2007,ELM,HPRD	ERK induces FOS
+car_t_signaling	MAPK1	JUN	1	T2	medium	supported	CancerCellMap,Cui2007,DIP,HINT	ERK and the JNK arm (collapsed) support JUN
+car_t_signaling	PLCG1	PRKCQ	1	T2	high	reverse_only		DAG activates PKC-theta
+car_t_signaling	PRKCQ	CARD11	1	T2	high	supported_mixed	HINT,HPRD,MIMP,PhosphoPoint	PKC-theta phosphorylates CARD11
+car_t_signaling	CARD11	BCL10	1	T2	high	supported	BioGRID,HINT,HPRD,InnateDB	CBM complex
+car_t_signaling	BCL10	MALT1	1	T2	high	reverse_only		CBM complex
+car_t_signaling	MALT1	IKBKB	1	T2	high	supported	Wang	CBM complex to IKK
+car_t_signaling	TRAF1	IKBKB	1	T2	medium	indirect	MAP3K14,TRAF2,NFKB1,MAP3K1	4-1BB to canonical NF-kB
+car_t_signaling	TRAF2	IKBKB	1	T2	medium	supported	HINT,HPRD,InnateDB,Lit-BM-17	4-1BB to canonical NF-kB
+car_t_signaling	IKBKB	NFKBIA	-1	T2	high	supported_mixed	BEL-Large-Corpus_ProtMapper,BioGRID,Cui2007,DIP	IKK degrades IkB-alpha (effective)
+car_t_signaling	NFKBIA	RELA	-1	T2	high	supported_mixed	BioGRID,CancerCellMap,Cui2007,DIP	IkB-alpha holds RELA in the cytoplasm
+car_t_signaling	RELA	NFKBIA	1	T2	high	supported_mixed	ARACNe-GTEx_DoRothEA,BioGRID,CancerCellMap,CollecTRI	classic NF-kB negative feedback
+car_t_signaling	RELA	TRAF1	1	T2	high	supported	CollecTRI,CollecTRI2,DoRothEA,DoRothEA-A_CollecTRI2	TRAF1 is an NF-kB target
+car_t_signaling	PIK3CD	AKT1	1	T2	high	supported	Wang	PI3K-AKT
+car_t_signaling	PTEN	AKT1	-1	T2	high	supported	Adhesome,HPRD,SPIKE,SPIKE_LC	PTEN removes PIP3 (effective)
+car_t_signaling	AKT1	MTOR	1	T2	high	supported	BEL-Large-Corpus_ProtMapper,BioGRID,Cui2007,HINT	AKT-mTORC1
+car_t_signaling	AKT1	FOXO1	-1	T2	high	supported_mixed	ACSN,BEL-Large-Corpus_ProtMapper,BioGRID,CA1	AKT phosphorylates FOXO1 (effective)
+car_t_signaling	FOXO1	TCF7	1	T2	low	indirect	EDN1,RUNX2,SMAD4	FOXO1 supports TCF7 (stem-like state)
+car_t_signaling	NFATC1	IL2	1	T2	high	supported_mixed	ACSN,CollecTRI,CollecTRI2,CytReg_CollecTRI	NFAT with AP-1 drives IL2
+car_t_signaling	FOS	IL2	1	T2	high	supported	CollecTRI,CollecTRI2,CytReg_CollecTRI,CytReg_CollecTRI2	AP-1
+car_t_signaling	JUN	IL2	1	T2	high	supported_mixed	CollecTRI,CollecTRI2,CytReg_CollecTRI,CytReg_CollecTRI2	AP-1
+car_t_signaling	RELA	IL2	1	T2	high	supported	CollecTRI,CollecTRI2,CytReg_CollecTRI,CytReg_CollecTRI2	NF-kB
+car_t_signaling	RELA	TNF	1	T2	high	supported_mixed	CollecTRI,CollecTRI2,CytReg_CollecTRI,CytReg_CollecTRI2	NF-kB target
+car_t_signaling	NFATC1	TNF	1	T2	medium	supported	CollecTRI,CollecTRI2,CytReg_CollecTRI,CytReg_CollecTRI2	NFAT target
+car_t_signaling	NFATC1	IFNG	1	T2	medium	supported	CollecTRI,CollecTRI2,CytReg_CollecTRI,CytReg_CollecTRI2	NFAT target
+car_t_signaling	FOS	IFNG	1	T2	medium	supported	CollecTRI,CollecTRI2,CytReg_CollecTRI,CytReg_CollecTRI2	AP-1
+car_t_signaling	JUN	IFNG	1	T2	medium	supported	CollecTRI,CollecTRI2,CytReg_CollecTRI,CytReg_CollecTRI2	AP-1
+car_t_signaling	RELA	IFNG	1	T2	medium	supported	CollecTRI,CollecTRI2,CytReg_CollecTRI,CytReg_CollecTRI2	NF-kB
+car_t_signaling	TBX21	IFNG	1	T2	high	supported	CollecTRI,CollecTRI2,CytReg_CollecTRI,CytReg_CollecTRI2	T-bet (no upstream regulator modelled)
+car_t_signaling	TBX21	GZMB	1	T2	high	indirect	IL2RB	T-bet
+car_t_signaling	TBX21	PRF1	1	T2	high	indirect	EOMES,IL2RB,CD8A	T-bet
+car_t_signaling	EOMES	GZMB	1	T2	high	indirect	IL2RB,IL2	eomesodermin (no upstream regulator modelled)
+car_t_signaling	EOMES	PRF1	1	T2	high	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,ExTRI_CollecTRI	eomesodermin
+car_t_signaling	IL2	STAT5A	1	T2	medium	supported	Wang	IL-2 receptor signalling (autocrine loop, effective)
+car_t_signaling	STAT5A	IL2RA	1	T2	high	supported	CollecTRI,CollecTRI2,DoRothEA,DoRothEA-A_CollecTRI2	STAT5 induces CD25
+car_t_signaling	RELA	IL2RA	1	T2	high	supported	CollecTRI,CollecTRI2,DoRothEA,DoRothEA-A_CollecTRI2	NF-kB induces CD25
+car_t_signaling	STAT5A	GZMB	1	T2	medium	indirect	ESR1,IL2RA,IL6,TFAP2A	STAT5 supports granzyme B
+car_t_signaling	STAT5A	BCL2L1	1	T2	medium	supported	ACSN,CollecTRI,CollecTRI2,DoRothEA	STAT5 survival signal
+car_t_signaling	RELA	BCL2L1	1	T2	high	supported_mixed	CollecTRI,CollecTRI2,DoRothEA,DoRothEA-A_CollecTRI2	NF-kB survival signal
+car_t_signaling	NFATC1	NR4A1	1	T2	high	supported	Wang	NFAT induces NR4A (exhaustion programme)
+car_t_signaling	NR4A1	TOX	1	T2	medium	absent		NR4A drives TOX
+car_t_signaling	NFATC1	TOX	1	T2	high	absent		NFAT without AP-1 partners induces TOX
+car_t_signaling	TOX	PDCD1	1	T2	high	absent		TOX supports PD-1 expression
+car_t_signaling	NFATC1	PDCD1	1	T2	high	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,ExTRI_CollecTRI	NFAT binds the PDCD1 enhancer
+car_t_signaling	TOX	HAVCR2	1	T2	medium	absent		TOX in exhaustion
+car_t_signaling	TOX	LAG3	1	T2	medium	absent		TOX in exhaustion
+car_t_signaling	PDCD1	ZAP70	-1	T2	medium	absent		PD-1 dephosphorylates proximal TCR signalling (effective)
+car_t_signaling	NR4A1	IL2	-1	T2	medium	supported_mixed	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,ExTRI_CollecTRI	NR4A competes with AP-1
+car_t_signaling	NR4A1	IFNG	-1	T2	medium	indirect	FOXP3	NR4A competes with AP-1
+car_t_signaling	JUN	FOS	1	DB	high	supported	ARACNe-GTEx_DoRothEA,BioGRID,CancerCellMap,CollecTRI	OmniPath, 25 resource families (aracne, biogrid, cancercellmap, collectri, cui, ...); lookup as JUN -> FOS
+car_t_signaling	IL2	IL2RA	1	DB	high	supported	Baccin2019,CellCall,CellTalkDB,ConnectomeDB2025	OmniPath, 24 resource families (baccin, cellcall, celltalkdb, connectomedb, dip, ...); lookup as IL2 -> IL2RA
+car_t_signaling	FOS	JUN	1	DB	high	supported	ARACNe-GTEx_DoRothEA,BioGRID,CancerCellMap,CollecTRI	OmniPath, 22 resource families (aracne, biogrid, cancercellmap, collectri, cui, ...); lookup as FOS -> JUN
+car_t_signaling	IKBKB	RELA	1	DB	high	supported	BEL-Large-Corpus_ProtMapper,BioGRID,HINT,HPRD	OmniPath, 21 resource families (bel, biogrid, dbptm, hint, hprd, ...); lookup as IKBKB -> RELA
+car_t_signaling	LCK	ITK	1	DB	high	supported	HPRD,HPRD-phos,HPRD_KEA,HPRD_MIMP	OmniPath, 17 resource families (dbptm, hprd, iptmnet, kea, mimp, ...); lookup as LCK -> ITK
+car_t_signaling	MAPK1	LCK	1	DB	high	supported	DOMINO,HINT,HPRD,HPRD-phos	OmniPath, 16 resource families (domino, hint, hprd, innatedb, iptmnet, ...); lookup as MAPK1 -> LCK
+car_t_signaling	LCK	PRKCQ	1	DB	high	supported	HINT,HPRD,HPRD-phos,HPRD_KEA	OmniPath, 15 resource families (dbptm, hint, hprd, iptmnet, kea, ...); lookup as LCK -> PRKCQ
+car_t_signaling	LCK	LCP2	1	DB	high	supported	DOMINO,HINT,HPRD,HPRD-phos	OmniPath, 14 resource families (domino, hint, hprd, iptmnet, kea, ...); lookup as LCK -> LCP2
+car_t_signaling	AKT1	NR4A1	-1	DB	high	supported	ELM,HPRD,HPRD-phos,HPRD_KEA	OmniPath, 13 resource families (elm, hprd, iptmnet, kea, mimp, ...); lookup as AKT1 -> NR4A1
+car_t_signaling	CAR_CD3Z	ZAP70	1	DB	high	supported	ACSN_SignaLink3,BioGRID,ELM,HINT	OmniPath, 13 resource families (acsn, biogrid, elm, hint, hprd, ...); lookup as CD247 -> ZAP70
+car_t_signaling	MAPK1	STAT5A	1	DB	high	supported	ACSN,HPRD,HPRD_MIMP,KEA	OmniPath, 13 resource families (acsn, hprd, iptmnet, kea, kinexus, ...); lookup as MAPK1 -> STAT5A
+car_t_signaling	PRKCQ	IKBKB	1	DB	high	supported	BioGRID,HINT,HPRD,HPRD-phos	OmniPath, 13 resource families (biogrid, hint, hprd, innatedb, iptmnet, ...); lookup as PRKCQ -> IKBKB
+car_t_signaling	TRAF1	TRAF2	1	DB	high	supported	BioGRID,CancerCellMap,Cui2007,HINT	OmniPath, 13 resource families (biogrid, cancercellmap, cui, hint, hprd, ...); lookup as TRAF1 -> TRAF2
+car_t_signaling	TRAF2	TRAF1	1	DB	high	supported	BioGRID,CancerCellMap,Cui2007,HINT	OmniPath, 13 resource families (biogrid, cancercellmap, cui, hint, hprd, ...); lookup as TRAF2 -> TRAF1
+car_t_signaling	RAF1	MAPK1	1	DB	high	supported	HINT,HPRD,HPRD-phos,HPRD_KEA	OmniPath, 12 resource families (hint, hprd, innatedb, iptmnet, kea, ...); lookup as RAF1 -> MAPK1
+car_t_signaling	IL2RA	IL2	-1	DB	high	supported	CellCall,DIP,HINT,HPMR	OmniPath, 10 resource families (cellcall, dip, hint, hpmr, hprd, ...); lookup as IL2RA -> IL2
+car_t_signaling	IKBKB	BCL10	1	DB	high	supported	HINT,MIMP,PhosphoSite,PhosphoSite_MIMP	OmniPath, 9 resource families (hint, iptmnet, mimp, phosphosite, protmapper, ...); lookup as IKBKB -> BCL10
+car_t_signaling	LCK	LAT	1	DB	high	supported	HPRD,PhosphoPoint,ProtMapper,REACH_ProtMapper	OmniPath, 9 resource families (hprd, iptmnet, phosphopoint, protmapper, reach, ...); lookup as LCK -> LAT
+car_t_signaling	LCK	PTEN	1	DB	high	supported	HPRD_MIMP,KEA,MIMP,PhosphoNetworks	OmniPath, 9 resource families (hprd, iptmnet, kea, mimp, phosphoelm, ...); lookup as LCK -> PTEN
+car_t_signaling	RELA	NR4A1	1	DB	high	supported	CollecTRI,CollecTRI2,DoRothEA,DoRothEA-A_CollecTRI	OmniPath, 9 resource families (collectri, dorothea, extri, htri, htridb, ...); lookup as RELA -> NR4A1
+car_t_signaling	FOS	NR4A1	1	DB	high	supported	ARACNe-GTEx_DoRothEA,CollecTRI,CollecTRI2,DoRothEA	OmniPath, 8 resource families (aracne, collectri, dorothea, extri, geredb, ...); lookup as FOS -> NR4A1
+car_t_signaling	ITK	LAT	1	DB	high	supported	BioGRID,HPRD,NCI-PID_ProtMapper,PhosphoPoint	OmniPath, 8 resource families (biogrid, hprd, iptmnet, nci, phosphopoint, ...); lookup as ITK -> LAT
+car_t_signaling	LCK	STAT5A	1	DB	high	supported	HPRD,HPRD_MIMP,MIMP,PhosphoPoint	OmniPath, 8 resource families (hprd, iptmnet, mimp, phosphoelm, phosphopoint, ...); lookup as LCK -> STAT5A
+car_t_signaling	LCP2	PLCG1	1	DB	high	supported	HINT,HPRD,Lit-BM-17,NetPath	OmniPath, 8 resource families (hint, hprd, lit, netpath, signalink, ...); lookup as LCP2 -> PLCG1
+car_t_signaling	MAPK1	RELA	1	DB	high	supported	KEA,MIMP,NCI-PID_ProtMapper,PhosphoSite_KEA	OmniPath, 8 resource families (iptmnet, kea, mimp, nci, phosphoelm, ...); lookup as MAPK1 -> RELA
+car_t_signaling	RELA	FOS	1	DB	high	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,ExTRI_CollecTRI	OmniPath, 8 resource families (collectri, extri, hint, hprd, ntnu.curated, ...); lookup as RELA -> FOS
+car_t_signaling	STAT5A	IFNG	1	DB	high	supported	CollecTRI,CollecTRI2,CytReg_CollecTRI,CytReg_CollecTRI2	OmniPath, 8 resource families (collectri, cytreg, dorothea, extri, regnetwork, ...); lookup as STAT5A -> IFNG
+car_t_signaling	AKT1	IKBKB	1	DB	medium	supported	Cui2007,HPRD,Lit-BM-17,NetPath	OmniPath, 7 resource families (cui, hprd, lit, netpath, phosphopoint, ...); lookup as AKT1 -> IKBKB
+car_t_signaling	ITK	HAVCR2	1	DB	medium	supported	MIMP,PhosphoSite,PhosphoSite_MIMP,PhosphoSite_ProtMapper	OmniPath, 7 resource families (iptmnet, mimp, phosphosite, protmapper, reach, ...); lookup as ITK -> HAVCR2
+car_t_signaling	JUN	BCL2L1	1	DB	medium	supported	CollecTRI,CollecTRI2,DoRothEA,ExTRI2_CollecTRI2	OmniPath, 7 resource families (collectri, dorothea, extri, ntnu.curated, ntnucuration, ...); lookup as JUN -> BCL2L1
+car_t_signaling	LCK	MAPK1	1	DB	medium	supported	DOMINO,HINT,HPRD,InnateDB	OmniPath, 7 resource families (domino, hint, hprd, innatedb, netpath, ...); lookup as LCK -> MAPK1
+car_t_signaling	LCK	PLCG1	1	DB	medium	supported	CA1,Cui2007,HPRD,KEA	OmniPath, 7 resource families (ca, cui, hprd, kea, networkin, ...); lookup as LCK -> PLCG1
+car_t_signaling	RELA	JUN	1	DB	medium	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,ExTRI_CollecTRI	OmniPath, 7 resource families (collectri, extri, geredb, hprd, signor, ...); lookup as RELA -> JUN
+car_t_signaling	STAT5A	PRF1	1	DB	medium	supported	CollecTRI,CollecTRI2,DoRothEA,DoRothEA-A_CollecTRI2	OmniPath, 7 resource families (collectri, dorothea, extri, regnetwork, tfacts, ...); lookup as STAT5A -> PRF1
+car_t_signaling	EOMES	IFNG	1	DB	medium	supported	CollecTRI,CollecTRI2,CytReg_CollecTRI,CytReg_CollecTRI2	OmniPath, 6 resource families (collectri, cytreg, dorothea, extri, trrust, ...); lookup as EOMES -> IFNG
+car_t_signaling	FOS	NFATC1	1	DB	medium	supported	CollecTRI,CollecTRI2,DoRothEA,DoRothEA-A_CollecTRI2	OmniPath, 6 resource families (collectri, dorothea, extri, ntnu.curated, ntnucuration, ...); lookup as FOS -> NFATC1
+car_t_signaling	LCK	RAF1	1	DB	medium	supported	CA1,Cui2007,HPRD,PhosphoPoint	OmniPath, 6 resource families (ca, cui, hprd, phosphopoint, spike, ...); lookup as LCK -> RAF1
+car_t_signaling	PRKCQ	RASGRP1	1	DB	medium	supported	MIMP,NCI-PID_ProtMapper,PhosphoSite,PhosphoSite_MIMP	OmniPath, 6 resource families (iptmnet, mimp, nci, phosphosite, protmapper, ...); lookup as PRKCQ -> RASGRP1
+car_t_signaling	CARD11	MALT1	1	DB	medium	supported	HINT,NetPath,SIGNOR,SPIKE	OmniPath, 5 resource families (hint, netpath, signor, spike, wang); lookup as CARD11 -> MALT1
+car_t_signaling	FOS	BCL2L1	1	DB	medium	supported	CollecTRI,CollecTRI2,DoRothEA,DoRothEA-A_CollecTRI2	OmniPath, 5 resource families (collectri, dorothea, extri, pazar, trrust); lookup as FOS -> BCL2L1
+car_t_signaling	FOS	IL2RA	1	DB	medium	supported	CollecTRI,CollecTRI2,DoRothEA,DoRothEA-A_CollecTRI2	OmniPath, 5 resource families (collectri, dorothea, extri, pazar, wang); lookup as FOS -> IL2RA
+car_t_signaling	FOXO1	TNF	1	DB	medium	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,ExTRI_CollecTRI	OmniPath, 5 resource families (collectri, extri, geredb, ntnu.curated, ntnucuration); lookup as FOXO1 -> TNF
+car_t_signaling	JUN	GZMB	1	DB	medium	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,ExTRI_CollecTRI	OmniPath, 5 resource families (collectri, extri, ntnu.curated, ntnucuration, tfacts); lookup as JUN -> GZMB
+car_t_signaling	JUN	IL2RA	1	DB	medium	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,ExTRI_CollecTRI	OmniPath, 5 resource families (collectri, extri, geredb, tfacts, wang); lookup as JUN -> IL2RA
+car_t_signaling	JUN	NR4A1	1	DB	medium	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,ExTRI_CollecTRI	OmniPath, 5 resource families (collectri, extri, geredb, ntnu.curated, ntnucuration); lookup as JUN -> NR4A1
+car_t_signaling	JUN	PTEN	-1	DB	medium	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,ExTRI_CollecTRI	OmniPath, 5 resource families (collectri, extri, ntnu.curated, ntnucuration, wang); lookup as JUN -> PTEN
+car_t_signaling	RELA	NFATC1	1	DB	medium	supported	ARACNe-GTEx_DoRothEA,CollecTRI,CollecTRI2,DoRothEA	OmniPath, 5 resource families (aracne, collectri, dorothea, extri, jaspar); lookup as RELA -> NFATC1
+car_t_signaling	STAT5A	FOS	1	DB	medium	supported	CollecTRI,CollecTRI2,ExTRI2_CollecTRI2,ExTRI_CollecTRI	OmniPath, 5 resource families (collectri, extri, ntnu.curated, ntnucuration, wang); lookup as STAT5A -> FOS
+car_t_signaling	TCF7	IL2	1	DB	medium	supported	CollecTRI,CollecTRI2,CytReg_CollecTRI,CytReg_CollecTRI2	OmniPath, 5 resource families (collectri, cytreg, extri, ntnu.curated, ntnucuration); lookup as TCF7 -> IL2

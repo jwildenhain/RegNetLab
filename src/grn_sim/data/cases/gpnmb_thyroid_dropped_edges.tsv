@@ -1,0 +1,9 @@
+regulator	target	sign	tier	confidence	basis	database	db_families
+SMAD1	GPNMB	-1	T3	low	hypothesis from the paper's data: the BMP receptor inhibitor DMH-1 raised surface GPNMB in B-CPAP only; mechanism open	absent	
+SMAD5	GPNMB	-1	T3	low	same as above	absent	
+MMP2	GPNMB_surf	-1	T3	low	hypothesis: marimastat (annotated target MMP2) raised surface GPNMB in B-CPAP, possibly by blocking shedding	not_applicable	
+PPARA	GPNMB	-1	T3	low	model-predicted only: knockdown ranked 7th; tesaglitazar (PPARA) did not change surface GPNMB experimentally	absent	
+JARID2	EZH2	1	T3	low	model-predicted knockdown hit (shown for B-CPAP in the paper); JARID2 as PRC2 cofactor	absent	
+EZH2	GPNMB	-1	T3	low	hypothesis: PRC2 repression, no experimental support in the paper	indirect	
+SOX2	GPNMB	-1	T3	low	model-predicted knockdown hit (shown for B-CPAP in the paper); no mechanism asserted	absent	
+NR3C1	GPNMB	-1	T3	low	model-predicted only (prednisone, not tested)	indirect	

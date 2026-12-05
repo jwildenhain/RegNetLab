@@ -1,0 +1,95 @@
+regulator	target	sign	tier	confidence	basis	database	db_families
+LCK	ZAP70	1	T2	high	proximal TCR signalling	supported	26
+ZAP70	LAT	1	T2	high	proximal TCR signalling	supported	17
+ZAP70	LCP2	1	T2	high	SLP-76 phosphorylation	supported	17
+LAT	PLCG1	1	T2	high	LAT signalosome	supported	14
+ITK	PLCG1	1	T2	high	ITK activates PLC-gamma1	supported	18
+PLCG1	PPP3CA	1	T2	high	calcium to calcineurin (effective)	supported	1
+PPP3CA	NFATC1	1	T2	high	calcineurin dephosphorylates NFAT (effective)	supported	8
+RASGRP1	NRAS	1	T2	high	RAS-GEF	supported	2
+NRAS	RAF1	1	T2	high	RAS-RAF	supported	14
+RAF1	MAP2K1	1	T2	high	RAF-MEK	supported	27
+MAP2K1	MAPK1	1	T2	high	MEK-ERK	supported	27
+MAPK1	FOS	1	T2	high	ERK induces FOS	supported	20
+MAPK1	JUN	1	T2	medium	ERK and the JNK arm (collapsed) support JUN	supported	15
+PRKCQ	CARD11	1	T2	high	PKC-theta phosphorylates CARD11	supported_mixed	13
+CARD11	BCL10	1	T2	high	CBM complex	supported	10
+MALT1	IKBKB	1	T2	high	CBM complex to IKK	supported	1
+TRAF2	IKBKB	1	T2	medium	4-1BB to canonical NF-kB	supported	8
+IKBKB	NFKBIA	-1	T2	high	IKK degrades IkB-alpha (effective)	supported_mixed	27
+NFKBIA	RELA	-1	T2	high	IkB-alpha holds RELA in the cytoplasm	supported_mixed	18
+RELA	NFKBIA	1	T2	high	classic NF-kB negative feedback	supported_mixed	27
+RELA	TRAF1	1	T2	high	TRAF1 is an NF-kB target	supported	8
+PIK3CD	AKT1	1	T2	high	PI3K-AKT	supported	1
+PTEN	AKT1	-1	T2	high	PTEN removes PIP3 (effective)	supported	4
+AKT1	MTOR	1	T2	high	AKT-mTORC1	supported	24
+AKT1	FOXO1	-1	T2	high	AKT phosphorylates FOXO1 (effective)	supported_mixed	28
+NFATC1	IL2	1	T2	high	NFAT with AP-1 drives IL2	supported_mixed	14
+FOS	IL2	1	T2	high	AP-1	supported	11
+JUN	IL2	1	T2	high	AP-1	supported_mixed	16
+RELA	IL2	1	T2	high	NF-kB	supported	9
+RELA	TNF	1	T2	high	NF-kB target	supported_mixed	14
+NFATC1	TNF	1	T2	medium	NFAT target	supported	4
+NFATC1	IFNG	1	T2	medium	NFAT target	supported	9
+FOS	IFNG	1	T2	medium	AP-1	supported	4
+JUN	IFNG	1	T2	medium	AP-1	supported	12
+RELA	IFNG	1	T2	medium	NF-kB	supported	9
+TBX21	IFNG	1	T2	high	T-bet (no upstream regulator modelled)	supported	10
+EOMES	PRF1	1	T2	high	eomesodermin	supported	3
+IL2	STAT5A	1	T2	medium	IL-2 receptor signalling (autocrine loop, effective)	supported	1
+STAT5A	IL2RA	1	T2	high	STAT5 induces CD25	supported	8
+RELA	IL2RA	1	T2	high	NF-kB induces CD25	supported	10
+STAT5A	BCL2L1	1	T2	medium	STAT5 survival signal	supported	12
+RELA	BCL2L1	1	T2	high	NF-kB survival signal	supported_mixed	11
+NFATC1	NR4A1	1	T2	high	NFAT induces NR4A (exhaustion programme)	supported	1
+NFATC1	PDCD1	1	T2	high	NFAT binds the PDCD1 enhancer	supported	2
+NR4A1	IL2	-1	T2	medium	NR4A competes with AP-1	supported_mixed	4
+JUN	FOS	1	DB	high	OmniPath, 25 resource families (aracne, biogrid, cancercellmap, collectri, cui, ...); lookup as JUN -> FOS	added	25
+IL2	IL2RA	1	DB	high	OmniPath, 24 resource families (baccin, cellcall, celltalkdb, connectomedb, dip, ...); lookup as IL2 -> IL2RA	added	24
+FOS	JUN	1	DB	high	OmniPath, 22 resource families (aracne, biogrid, cancercellmap, collectri, cui, ...); lookup as FOS -> JUN	added	22
+IKBKB	RELA	1	DB	high	OmniPath, 21 resource families (bel, biogrid, dbptm, hint, hprd, ...); lookup as IKBKB -> RELA	added	21
+LCK	ITK	1	DB	high	OmniPath, 17 resource families (dbptm, hprd, iptmnet, kea, mimp, ...); lookup as LCK -> ITK	added	17
+MAPK1	LCK	1	DB	high	OmniPath, 16 resource families (domino, hint, hprd, innatedb, iptmnet, ...); lookup as MAPK1 -> LCK	added	16
+LCK	PRKCQ	1	DB	high	OmniPath, 15 resource families (dbptm, hint, hprd, iptmnet, kea, ...); lookup as LCK -> PRKCQ	added	15
+LCK	LCP2	1	DB	high	OmniPath, 14 resource families (domino, hint, hprd, iptmnet, kea, ...); lookup as LCK -> LCP2	added	14
+AKT1	NR4A1	-1	DB	high	OmniPath, 13 resource families (elm, hprd, iptmnet, kea, mimp, ...); lookup as AKT1 -> NR4A1	added	13
+CAR_CD3Z	ZAP70	1	DB	high	OmniPath, 13 resource families (acsn, biogrid, elm, hint, hprd, ...); lookup as CD247 -> ZAP70	added	13
+MAPK1	STAT5A	1	DB	high	OmniPath, 13 resource families (acsn, hprd, iptmnet, kea, kinexus, ...); lookup as MAPK1 -> STAT5A	added	13
+PRKCQ	IKBKB	1	DB	high	OmniPath, 13 resource families (biogrid, hint, hprd, innatedb, iptmnet, ...); lookup as PRKCQ -> IKBKB	added	13
+TRAF1	TRAF2	1	DB	high	OmniPath, 13 resource families (biogrid, cancercellmap, cui, hint, hprd, ...); lookup as TRAF1 -> TRAF2	added	13
+TRAF2	TRAF1	1	DB	high	OmniPath, 13 resource families (biogrid, cancercellmap, cui, hint, hprd, ...); lookup as TRAF2 -> TRAF1	added	13
+RAF1	MAPK1	1	DB	high	OmniPath, 12 resource families (hint, hprd, innatedb, iptmnet, kea, ...); lookup as RAF1 -> MAPK1	added	12
+IL2RA	IL2	-1	DB	high	OmniPath, 10 resource families (cellcall, dip, hint, hpmr, hprd, ...); lookup as IL2RA -> IL2	added	10
+IKBKB	BCL10	1	DB	high	OmniPath, 9 resource families (hint, iptmnet, mimp, phosphosite, protmapper, ...); lookup as IKBKB -> BCL10	added	9
+LCK	LAT	1	DB	high	OmniPath, 9 resource families (hprd, iptmnet, phosphopoint, protmapper, reach, ...); lookup as LCK -> LAT	added	9
+LCK	PTEN	1	DB	high	OmniPath, 9 resource families (hprd, iptmnet, kea, mimp, phosphoelm, ...); lookup as LCK -> PTEN	added	9
+RELA	NR4A1	1	DB	high	OmniPath, 9 resource families (collectri, dorothea, extri, htri, htridb, ...); lookup as RELA -> NR4A1	added	9
+FOS	NR4A1	1	DB	high	OmniPath, 8 resource families (aracne, collectri, dorothea, extri, geredb, ...); lookup as FOS -> NR4A1	added	8
+ITK	LAT	1	DB	high	OmniPath, 8 resource families (biogrid, hprd, iptmnet, nci, phosphopoint, ...); lookup as ITK -> LAT	added	8
+LCK	STAT5A	1	DB	high	OmniPath, 8 resource families (hprd, iptmnet, mimp, phosphoelm, phosphopoint, ...); lookup as LCK -> STAT5A	added	8
+LCP2	PLCG1	1	DB	high	OmniPath, 8 resource families (hint, hprd, lit, netpath, signalink, ...); lookup as LCP2 -> PLCG1	added	8
+MAPK1	RELA	1	DB	high	OmniPath, 8 resource families (iptmnet, kea, mimp, nci, phosphoelm, ...); lookup as MAPK1 -> RELA	added	8
+RELA	FOS	1	DB	high	OmniPath, 8 resource families (collectri, extri, hint, hprd, ntnu.curated, ...); lookup as RELA -> FOS	added	8
+STAT5A	IFNG	1	DB	high	OmniPath, 8 resource families (collectri, cytreg, dorothea, extri, regnetwork, ...); lookup as STAT5A -> IFNG	added	8
+AKT1	IKBKB	1	DB	medium	OmniPath, 7 resource families (cui, hprd, lit, netpath, phosphopoint, ...); lookup as AKT1 -> IKBKB	added	7
+ITK	HAVCR2	1	DB	medium	OmniPath, 7 resource families (iptmnet, mimp, phosphosite, protmapper, reach, ...); lookup as ITK -> HAVCR2	added	7
+JUN	BCL2L1	1	DB	medium	OmniPath, 7 resource families (collectri, dorothea, extri, ntnu.curated, ntnucuration, ...); lookup as JUN -> BCL2L1	added	7
+LCK	MAPK1	1	DB	medium	OmniPath, 7 resource families (domino, hint, hprd, innatedb, netpath, ...); lookup as LCK -> MAPK1	added	7
+LCK	PLCG1	1	DB	medium	OmniPath, 7 resource families (ca, cui, hprd, kea, networkin, ...); lookup as LCK -> PLCG1	added	7
+RELA	JUN	1	DB	medium	OmniPath, 7 resource families (collectri, extri, geredb, hprd, signor, ...); lookup as RELA -> JUN	added	7
+STAT5A	PRF1	1	DB	medium	OmniPath, 7 resource families (collectri, dorothea, extri, regnetwork, tfacts, ...); lookup as STAT5A -> PRF1	added	7
+EOMES	IFNG	1	DB	medium	OmniPath, 6 resource families (collectri, cytreg, dorothea, extri, trrust, ...); lookup as EOMES -> IFNG	added	6
+FOS	NFATC1	1	DB	medium	OmniPath, 6 resource families (collectri, dorothea, extri, ntnu.curated, ntnucuration, ...); lookup as FOS -> NFATC1	added	6
+LCK	RAF1	1	DB	medium	OmniPath, 6 resource families (ca, cui, hprd, phosphopoint, spike, ...); lookup as LCK -> RAF1	added	6
+PRKCQ	RASGRP1	1	DB	medium	OmniPath, 6 resource families (iptmnet, mimp, nci, phosphosite, protmapper, ...); lookup as PRKCQ -> RASGRP1	added	6
+CARD11	MALT1	1	DB	medium	OmniPath, 5 resource families (hint, netpath, signor, spike, wang); lookup as CARD11 -> MALT1	added	5
+FOS	BCL2L1	1	DB	medium	OmniPath, 5 resource families (collectri, dorothea, extri, pazar, trrust); lookup as FOS -> BCL2L1	added	5
+FOS	IL2RA	1	DB	medium	OmniPath, 5 resource families (collectri, dorothea, extri, pazar, wang); lookup as FOS -> IL2RA	added	5
+FOXO1	TNF	1	DB	medium	OmniPath, 5 resource families (collectri, extri, geredb, ntnu.curated, ntnucuration); lookup as FOXO1 -> TNF	added	5
+JUN	GZMB	1	DB	medium	OmniPath, 5 resource families (collectri, extri, ntnu.curated, ntnucuration, tfacts); lookup as JUN -> GZMB	added	5
+JUN	IL2RA	1	DB	medium	OmniPath, 5 resource families (collectri, extri, geredb, tfacts, wang); lookup as JUN -> IL2RA	added	5
+JUN	NR4A1	1	DB	medium	OmniPath, 5 resource families (collectri, extri, geredb, ntnu.curated, ntnucuration); lookup as JUN -> NR4A1	added	5
+JUN	PTEN	-1	DB	medium	OmniPath, 5 resource families (collectri, extri, ntnu.curated, ntnucuration, wang); lookup as JUN -> PTEN	added	5
+RELA	NFATC1	1	DB	medium	OmniPath, 5 resource families (aracne, collectri, dorothea, extri, jaspar); lookup as RELA -> NFATC1	added	5
+STAT5A	FOS	1	DB	medium	OmniPath, 5 resource families (collectri, extri, ntnu.curated, ntnucuration, wang); lookup as STAT5A -> FOS	added	5
+TCF7	IL2	1	DB	medium	OmniPath, 5 resource families (collectri, cytreg, extri, ntnu.curated, ntnucuration); lookup as TCF7 -> IL2	added	5

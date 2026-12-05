@@ -9,6 +9,10 @@ Evidence: the scale run (`replogle_like`, seed 7, 500 / 1000 / 2000 genes; archi
 `iorn-846813`) and `scripts/audit_algorithms.py` (every algorithm in its own process: time, peak memory, accuracy; run
 at 200 genes, 2026-11-12). Results of runs made before these fixes stay in the archive as they were; re-run to compare.
 
+### Open (2026-12-05: from the CellGemma inducer ranking, `docs/results/cellgemma_inducers.md`)
+- [ ] **Sign convention of nine algorithms on ACE screens is the opposite of the edge sign** (`s2g`, `g2s`, `vote`, `score_vote`, `mean_difference`, `sfinn`, `causalgrn`, `deeprig`, `dmdgrn`: 0.00-0.05 of their recovered true edges have the right sign; `nir`, `ridge_cv`, `inspre`, `llc_mean`, `notears`, `cellbox` are right). `orientation` declares only the matrix orientation, so a signed display of these edges would be inverted. The inducer ranking fixes the sign per algorithm on a separate random network; a declared sign convention (like `declare_output_orientation`) would do it once.
+- [ ] Propagating an inferred network linearly does not predict the Hill-kinetics effects on the CAR T networks even with the true edges (AUROC 0.77-0.82, measured effects 0.88): a nonlinear propagation is the next thing to try.
+
 ### Fixed (2026-11-23: NOTEARS "gets worse with more perturbed genes")
 - [x] **It did not; it was scored transposed.** On ACE screens `U` equals the perturbed gene's own response (same sign as `X`), and NOTEARS returns
   `T[regulator, target]` as it is; the partial-screen, paper-algorithm and imputation scripts applied the Gardner orientation table, which
