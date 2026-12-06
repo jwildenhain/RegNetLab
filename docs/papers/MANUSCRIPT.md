@@ -184,7 +184,7 @@ for NF-κB and JAK-STAT, whose graphs are dense (19 % and 24 % of all ordered pa
 
 ### 3.11 The container passes a 24-check qualification
 
-On 2026-12-06 image `1.0.5-33403b5p1` was qualified on a fresh container with an empty volume: 24 checks passed, 0 failed, 1 recorded (image identity) in 3,696 s. The checks include 40 networks of 50 genes from every simulator and topology with all 25 algorithms each, 19 malformed requests refused with a 4xx, exports, the job queue (accept, 409 while busy, cancel), determinism (same seed, same network and same best score), a 24-job soak and a restart (archive rows unchanged, healthy after 17 s).
+On 2026-12-06 image `1.0.5-33403b5p1` was qualified on a fresh container with an empty volume: 24 checks passed, 0 failed, 1 recorded (image identity) in 3,696 s. The checks include 40 networks of 50 genes from every simulator and topology with all 25 algorithms each, 19 malformed requests refused with a 4xx, exports, the job queue (accept, 409 while busy, cancel), determinism (same seed, same network and same best score), a 24-job soak and a restart (archive rows unchanged, healthy after 17 s). The later image `1.0.5-34cc82c`, built after the UI review and the citation fixes, was qualified the same day with the same script: 24 passed, 0 failed, 1 recorded, 3,749 s (restart healthy after 32 s, 1,221 tests passed in the image build).
 In the sweep the best algorithm per run scored AUPR 0.04–0.85 against 0.03–0.15 for a random ranking, and eight different algorithms won at least one of the 40 runs; the flat dynamics category is the hard case (best AUPR 0.04 against 0.03). All 25 algorithms take 14–120 s on a 50-gene network (median about 30 s); the container used 1.7–1.8 GB [`docs/qualification/README.md`].
 
 ## 4. Discussion
@@ -230,7 +230,7 @@ The reason for that gap is not yet known; separating the reference, the data and
 
 ## Data and code availability
 
-The code, the documents quoted here and the tests are in <https://github.com/jwildenhain/gene-network-sim-inference> (MIT licence, Python package `grn-sim`, wiki sources in `wiki/`). The container image `grn-sim-phpiorn:1.0.5-33403b5p1` was qualified on 2026-12-06; its qualification report is in `docs/qualification/`.
+The code, the documents quoted here and the tests are in <https://github.com/jwildenhain/gene-network-sim-inference> (MIT licence, Python package `grn-sim`, wiki sources in `wiki/`). The container images `grn-sim-phpiorn:1.0.5-33403b5p1` and `grn-sim-phpiorn:1.0.5-34cc82c` were qualified on 2026-12-06; its qualification report is in `docs/qualification/`.
 Result tables and their generating scripts are in `docs/results/` (derived pages are re-rendered and compared by `scripts/check_derived_docs.py`). The measured data sets are those of the cited publications (the Norman et al. 2019 matrix is on Harvard Dataverse, doi:10.7910/DVN/Q2ZV3E, in the GEARS copy, and is only needed for the 105-gene case). The CellGemma predictions are those of the CellGemma pilot
 described in `docs/results/CELLGEMMA_PATHWAYS_FINDINGS.md`; the model weights are not part of this repository. The video of the studio walk-through is recorded by `scripts/record_studio_tour.py` and is not tracked in git.
 
@@ -272,4 +272,4 @@ Entries are those named in this repository's documents (`docs/`, `README.md`, `s
 | 3.8 | `docs/HOLDOUT_RESEARCH.md`, `docs/CROSS_CONTEXT_TRANSFER.md`, wiki page Virtual-Cell-Challenge-Benchmark |
 | 3.9 | `docs/results/archive_leaderboard.md` |
 | 3.10 | `docs/results/cellgemma_cases.md`, `docs/results/CELLGEMMA_PATHWAYS_FINDINGS.md` |
-| 3.11 | `docs/qualification/README.md`, `docs/qualification/1.0.5-33403b5p1.md` |
+| 3.11 | `docs/qualification/README.md`, `docs/qualification/1.0.5-33403b5p1.md`, `docs/qualification/1.0.5-34cc82c.md` |

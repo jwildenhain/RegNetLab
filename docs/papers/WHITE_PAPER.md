@@ -90,7 +90,7 @@ The plain average of three source cell contexts reaches a held-out correlation o
 ## 5. Quality assurance
 
 Continuous integration runs the linter, the type checker and the test suite on Python 3.9 to 3.12, a browser-test job and a wheel build with a clean-install check. The test suite shipped in the container image gave 1,202 passed, 19 skipped, 0 failed.
-A 24-check installation, operation and performance qualification of the container image `1.0.5-33403b5p1` (2026-12-06) passed 24 of 24 checks: 40 networks of 50 genes from every simulator and topology with all 25 algorithms each, 19 malformed requests refused, exports, the job queue, determinism, a 24-job soak and a restart. It is a software check of one image on one machine, not a validated-system qualification.
+A 24-check installation, operation and performance qualification of the container image `1.0.5-33403b5p1` (2026-12-06) passed 24 of 24 checks, and the later image `1.0.5-34cc82c`, which carries the studio fixes of the UI review, passed the same 24 of 24 (3,749 s): 40 networks of 50 genes from every simulator and topology with all 25 algorithms each, 19 malformed requests refused, exports, the job queue, determinism, a 24-job soak and a restart. It is a software check of one image on one machine, not a validated-system qualification.
 
 ## 6. Limits
 

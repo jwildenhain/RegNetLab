@@ -13,6 +13,21 @@ no signatures, no independent reviewer).
 
 ## Result
 
+### Image 1.0.5-34cc82c (the one to ship; run 2026-12-06 21:09)
+
+Image `grn-sim-phpiorn:1.0.5-34cc82c` (`sha256:6473efeca239...`, 1.9 GB), built from commit 34cc82c with the UI-review fixes (Tab 5, leaderboard, archive, AIC chart, Step 6, downloads), the RegNetLab name and the corrected citations. Run in a new container with an empty data volume.
+**24 checks passed, 0 failed, 1 recorded (image identity)**, 3,749 s. The full table is [`1.0.5-34cc82c.md`](1.0.5-34cc82c.md) (JSON: `1.0.5-34cc82c.json`); per-run evidence (the 40 runs of the 50-gene sweep, the Tab 4 requests) is in `1.0.5-34cc82c_evidence/`.
+
+Measured values: best AUPR per run 0.042 to 0.852 against 0.032 to 0.147 for a random ranking, eight different algorithms win at least one of the 40 runs (atlasshift, causalgrn, cellbox, genie3, inspre, notears, sfinn, vote), the inference call for all 25 algorithms on a 50-gene network took 18 to 124 s over the 40 runs
+(12.8 s of that is the algorithms' own time in the PQ-03 run), 1.66 to 1.72 GiB of memory including the 24-job soak, restart healthy after 32 s with all 76 networks and 1,327 algorithm rows still there. IQ-07: all 147 files of `src/grn_sim` of the commit are installed unchanged.
+
+The test suite in the image build: **1,221 passed, 29 skipped, 0 failed**. The skips grew from 19 (previous image) because new tests read generated documents (`docs/results/*`, wiki, papers) that the image does not ship. The 21 browser tests of the repository
+(`pytest -m live_server`, Playwright) were run against a scratch container of this image: **20 passed, 1 skipped** in 3 min. The `docs/` files that came in later commits (CellGemma CAR T / GPNMB analysis, matched simulation, TODO plan) do not change `src/`, so the image's code is that of the repository HEAD of this branch (IQ-07 compares against it).
+
+The script `scripts/qualify_container.py` is the version cleaned of dead code after the first qualification (see below), so this run also covers that cleanup: no check, criterion or request was changed by it and the 24 checks gave the same verdicts.
+
+### Image 1.0.5-33403b5p1 (the previous production image; run 2026-12-06 earlier)
+
 Image `grn-sim-phpiorn:1.0.5-33403b5p1` (`sha256:ba67487c6cf9...`): the code of commit 33403b5 plus one text fix in `src/grn_sim/web/static/index.html` (Tab 2 said "12 algorithms", it runs the 25 selected ones),
 run on 2026-12-06 in a new container with an empty data volume. **24 checks passed, 0 failed, 1 recorded (image identity)**, 3,696 s. The full table is [`1.0.5-33403b5p1.md`](1.0.5-33403b5p1.md) (JSON: `1.0.5-33403b5p1.json`);
 per-run evidence (40 runs of the 50-gene sweep with every algorithm's run time and score, the Tab 4 requests) is in `1.0.5-33403b5p1_evidence/`.
