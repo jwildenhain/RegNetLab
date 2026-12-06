@@ -1732,7 +1732,7 @@
               <span class="badge badge-emerald" id="benchmark-header-badge">E. coli SOS (Gardner 2003)</span>
             </div>
             <p id="benchmark-header-desc" style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-              Genes: <code>recA, lexA, ssb, recF, dinI, umuDC, rpoD, rpoH, rpoS</code> &bull; Comparing 12 causal reverse-engineering algorithms against experimentally verified interactions.
+              Genes: <code>recA, lexA, ssb, recF, dinI, umuDC, rpoD, rpoH, rpoS</code> &bull; Comparing the selected reverse-engineering algorithms (25 are available) against experimentally verified interactions.
             </p>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -6651,7 +6651,7 @@
         const hDesc = document.getElementById('benchmark-header-desc');
         if (hTitle) hTitle.textContent = `${data.pathway || datasetId}`;
         if (hBadge) hBadge.textContent = `${numGenes} Genes • ${trueEdges} True Edges`;
-        if (hDesc) hDesc.innerHTML = `Genes: <code>${(data.gene_names || []).join(', ')}</code> &bull; Comparing 12 causal reverse-engineering algorithms against experimentally verified interactions.`;
+        if (hDesc) hDesc.innerHTML = `Genes: <code>${(data.gene_names || []).join(', ')}</code> &bull; Comparing the selected reverse-engineering algorithms (25 are available) against experimentally verified interactions.`;
 
         const tTitle = document.getElementById('sos-true-title');
         const tBadge = document.getElementById('sos-true-badge');
