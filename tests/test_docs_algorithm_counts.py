@@ -12,7 +12,9 @@ from grn_sim.inference import registry
 
 ROOT = Path(__file__).resolve().parent.parent
 LIVE_DOCS = ["README.md", "SPECIFICATION.md", "docs/README.md", "docs/algorithms/README.md", "docs/ARCHITECTURE.md",
-             "docs/WORKFLOW_STEPS_PIPELINE.md", "docs/REAL_WORLD_BENCHMARK_PROVENANCE_AND_USAGE.md", "docs/PERTURBSEQ.md"]
+             "docs/WORKFLOW_STEPS_PIPELINE.md", "docs/REAL_WORLD_BENCHMARK_PROVENANCE_AND_USAGE.md", "docs/PERTURBSEQ.md",
+             "docs/papers/WHITE_PAPER.md", "docs/papers/MANUSCRIPT.md",
+             "wiki/Home.md", "wiki/How-to-use-RegNetLab.md", "wiki/Algorithms.md", "wiki/Naming-and-Rename-Plan.md"]
 PATTERN = re.compile(r"(?<![\d.])(\d{2})[ -](?:registered |reverse-engineering |inference |comparative |re-engineering )?(?:algorithms?|methods)\b"
                      r"|\ball (\d{2}) (?:reverse-engineering |inference )?(?:algorithms|methods)\b", re.I)
 HISTORICAL = re.compile(r"histor|original|first|earlier|previous|at the time|snapshot|then|until|before|was |were |used to|not all|"

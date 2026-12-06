@@ -48,3 +48,26 @@ def test_relative_links_in_the_pages_resolve():
             if target.startswith("http"):
                 continue
             assert (page.parent / target).resolve().exists(), (page.name, target)
+
+
+def test_wiki_algorithm_pages_are_up_to_date():
+    """wiki/Algorithms.md and wiki/Algorithm-<key>.md are written by the same generator as docs/algorithms/."""
+    out = ROOT / "wiki"
+    if not out.is_dir():                                       # the Docker image ships no wiki/
+        pytest.skip("wiki/ is not available (installed package or Docker image)")
+    files = _generator().render_wiki()
+    stale = [n for n, t in files.items() if not (out / n).exists() or (out / n).read_text() != t]
+    assert not stale, f"run python scripts/generate_algorithm_docs.py (out of date: {stale})"
+    assert {p.name for p in out.glob("Algorithm-*.md")} | ({"Algorithms.md"} if (out / "Algorithms.md").exists() else set()) == set(files)
+
+
+def test_wiki_algorithm_pages_link_to_each_other_by_wiki_name():
+    import re
+    out = ROOT / "wiki"
+    if not out.is_dir():
+        pytest.skip("wiki/ is not available (installed package or Docker image)")
+    names = {p.stem for p in out.glob("*.md")}
+    for page in list(out.glob("Algorithm-*.md")) + [out / "Algorithms.md"]:
+        for target in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", page.read_text()):
+            if not target.startswith("http"):
+                assert target in names, (page.name, target)

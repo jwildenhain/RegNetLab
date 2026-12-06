@@ -1,5 +1,5 @@
 """
-Record a captioned video tour of the GRN-Sim (IoRN) studio: all six tabs, a 50-gene simulation, the algorithms and the results.
+Record a captioned video tour of the RegNetLab studio (earlier IoRN / GRN-Sim): all six tabs, a 50-gene simulation, the algorithms and the results.
 
     python scripts/record_studio_tour.py --url http://localhost:8098 --out-dir docs/tour [--pace 1.0] [--genes 50]
 
@@ -74,7 +74,7 @@ def run(a: argparse.Namespace) -> Path:
             page.click("#theme-toggle-btn")
         page.wait_for_timeout(800)
 
-        t.say("IoRN / GRN-Sim: simulate a gene regulatory network, perturb its genes, and see which reverse-engineering algorithms can recover it. Six tabs, left to right.", 6)
+        t.say("RegNetLab: simulate, infer, score. Simulate a gene regulatory network, perturb its genes, and see which reverse-engineering algorithms can recover it. Six tabs, left to right.", 6)
 
         # ---- Tab 1
         t.say("Tab 1 - Simulation & Inference Studio. Six steps: mode, topology and noise, the network, perturbation time-courses, algorithms, and the scored result.", 5)
@@ -175,7 +175,7 @@ def run(a: argparse.Namespace) -> Path:
     if not vids:
         sys.exit("no video was recorded")
     stamp = time.strftime("%Y%m%d")
-    webm = out / f"iorn_studio_tour_{stamp}.webm"
+    webm = out / f"regnetlab_studio_tour_{stamp}.webm"
     shutil.move(str(vids[-1]), webm)
     shutil.rmtree(tmp, ignore_errors=True)
     if shutil.which("ffmpeg"):
