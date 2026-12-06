@@ -1,7 +1,7 @@
 """
 DeepRIG: Graph Autoencoder-based Model for Regulatory Networks Inference among Genes.
-Based on PLOS Computational Biology 2024 ("DeepRIG: A deep learning-based model for regulatory
-networks inference among genes using graph autoencoders").
+Based on Wang, Chen & Zou, PLOS Genetics 2023 ("Inferring gene regulatory network from single-cell transcriptomes
+with graph autoencoder model", which introduces DeepRIG).
 Enhanced with covariance-shrunk prior graphs and adaptive low-rank bottleneck scaling.
 """
 

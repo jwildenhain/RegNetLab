@@ -1,7 +1,7 @@
 """
 SFINN-style scoring: perturbation sensitivity weighted by a shared-factor neighborhood association.
-Inspired by SFINN (Briefings in Bioinformatics 2024, "Shared factor neighborhood and integrated neural network
-for gene regulatory network inference"); this is a deterministic scoring rule, not a neural network.
+Inspired by SFINN (Wang, Zhou & Guan, Bioinformatics 2024, "SFINN: inferring gene regulatory network from single-cell and
+spatial transcriptomic data with shared factor neighborhood and integrated neural network"); this is a deterministic scoring rule, not a neural network.
 """
 
 import time

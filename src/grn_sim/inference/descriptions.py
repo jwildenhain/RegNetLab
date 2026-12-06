@@ -105,7 +105,7 @@ D: List[AlgorithmDescription] = [
         "R[a, j] = effect of perturbing a on gene j relative to its own effect. ADMM finds V with R V = I and L1 sparsity; "
         "direct effects G = I - V diag(1/diag V). Per-node weights, optional per-edge penalties (priors) and per-entry weights. On partial "
         "screens it fits the perturbed block and scores edges to unperturbed genes as V R. Assumes stable feedback (reports `unstable` otherwise).",
-        "Brown, Morris, Lappalainen & Knowles (Nat. Commun. 2024)", "inference/inspre.py",
+        "Brown, Tokolyi, Morris, Lappalainen et al. (Nat. Commun. 2025; bioRxiv 2023)", "inference/inspre.py",
         "100-gene screens: direct AUPR 0.24 raw, 0.31 on denoised effects. Partial (native): 0.53 / 0.22 at 30 perturbed, 0.28 / 0.28 at 100. "
         "Real data: E. coli SOS 0.63 (random 0.57), Norman 16 TFs 0.23 (random 0.11)."),
     AlgorithmDescription(
@@ -193,19 +193,19 @@ D: List[AlgorithmDescription] = [
         "Fits x_i = phi(sum_j W_ij x_j + u_i) / alpha_i to the steady states with an L1 penalty on W.",
         "Needs PyTorch (a SciPy fallback exists for up to 200 genes). Inputs are rescaled by 1/std(X): log fold changes of ~0.1 otherwise leave "
         "tanh in its linear range and the fit learns nothing (AUPR 0.03-0.06 before, 0.45-0.60 after on 100-gene screens). Optional GPU.",
-        "CellBox (Sander lab), Cell Systems", "inference/cellbox.py",
+        "Yuan et al. (Sander lab), Cell Syst. 2021 (CellBox)", "inference/cellbox.py",
         "100-gene screens: direct AUPR 0.45-0.60. Partial (native): 0.52 / 0.25 at 30 perturbed, 0.15 / 0.03 at 100 (varies between seeds)."),
     AlgorithmDescription(
         "deeprig", "DeepRIG (graph autoencoder)", FAMILIES[4], "extended",
         "Scores gene pairs with a graph autoencoder (GCN encoder, inner-product decoder) on a co-expression prior graph.",
-        "Covariance-shrunk prior graph, low-rank bottleneck.", "DeepRIG, PLoS Comput. Biol. 2024", "inference/deeprig.py",
+        "Covariance-shrunk prior graph, low-rank bottleneck.", "Wang, Chen & Zou, PLoS Genet. 2023 (DeepRIG)", "inference/deeprig.py",
         "Partial (native): 0.022 / 0.16 at 30 perturbed, 0.043 / 0.10 at 100."),
     AlgorithmDescription(
         "sfinn", "SFINN-style scoring", FAMILIES[4], "extended",
         "Perturbation sensitivity weighted by a shared-factor association between genes.",
         "A deterministic rule, not a neural network: |S| (1 + |G|) with S = -X pinv(U) and G the correlation after smoothing conditions over "
         "their nearest neighbours. On partial screens S is read from the perturbed genes' columns.",
-        "SFINN, Briefings in Bioinformatics 2024 (inspired by)", "inference/sfinn.py",
+        "Wang, Zhou & Guan, Bioinformatics 2024 (SFINN; inspired by)", "inference/sfinn.py",
         "Partial (native): 0.27 / 0.19 at 30 perturbed, 0.23 / 0.20 at 100."),
     AlgorithmDescription(
         "cpa_lite", "CPA-Lite (latent perturbation autoencoder)", FAMILIES[4], "extended",
@@ -233,7 +233,7 @@ D: List[AlgorithmDescription] = [
         "x_j = sum_i W[i, j] x_i + noise with W = U V^T (zero diagonal); a cell whose gene g was perturbed contributes no term for g. "
         "NOTEARS acyclicity by augmented Lagrangian, L1 penalty, full-batch Adam. Fits cells, not an (X, U) pair, so it cannot be registered. "
         "Needs torch.",
-        "Lopez, Hao, Regev et al., NeurIPS 2022 (simplified)", "inference/experimental/dcdfg.py",
+        "Lopez, Hütter, Pritchard & Regev, NeurIPS 2022 (simplified)", "inference/experimental/dcdfg.py",
         "100-gene screens: direct AUPR 0.06-0.25, below NOTEARS (0.21-0.55) and the other methods; about 31 s per fit at 100 genes (dense matrix "
         "exponential), so it was not run above 150. results/paper_algorithms.md."),
     AlgorithmDescription(

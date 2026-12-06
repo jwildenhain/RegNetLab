@@ -23,7 +23,7 @@ Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. S
 
 ## Reference and code
 
-- DeepRIG, PLoS Comput. Biol. 2024
+- Wang, Chen & Zou, PLoS Genet. 2023 (DeepRIG)
 - Code: [`src/grn_sim/inference/deeprig.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/deeprig.py)
 
 ---

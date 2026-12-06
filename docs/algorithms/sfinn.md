@@ -23,5 +23,5 @@ Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. S
 
 ## Reference and code
 
-- SFINN, Briefings in Bioinformatics 2024 (inspired by)
+- Wang, Zhou & Guan, Bioinformatics 2024 (SFINN; inspired by)
 - Code: [`src/grn_sim/inference/sfinn.py`](../../src/grn_sim/inference/sfinn.py)

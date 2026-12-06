@@ -23,5 +23,5 @@ Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. S
 
 ## Reference and code
 
-- Brown, Morris, Lappalainen & Knowles (Nat. Commun. 2024)
+- Brown, Tokolyi, Morris, Lappalainen et al. (Nat. Commun. 2025; bioRxiv 2023)
 - Code: [`src/grn_sim/inference/inspre.py`](../../src/grn_sim/inference/inspre.py)
