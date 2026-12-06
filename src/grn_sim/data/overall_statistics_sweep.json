@@ -1,10 +1,10 @@
 {
   "status": "success",
-  "timestamp": "2026-11-13 20:40:13",
+  "timestamp": "2026-12-06 13:52:22",
   "source": "archive: 69 sweep networks, every registered algorithm, read from the stored metrics",
   "total_sweep_runs": 69,
-  "total_algorithmic_evaluations": 1656,
-  "algorithms_evaluated_count": 24,
+  "total_algorithmic_evaluations": 1725,
+  "algorithms_evaluated_count": 25,
   "architectures_evaluated": [
     "random",
     "power_law",
@@ -24,7 +24,7 @@
       "mean_signed_ppv_pct": 3.1,
       "mean_fdr_pct": 46.2,
       "mean_total_errors": 55.7,
-      "mean_runtime_seconds": 0.025,
+      "mean_runtime_seconds": 0.0013,
       "rank": 1
     },
     {
@@ -40,7 +40,7 @@
       "mean_signed_ppv_pct": 96.2,
       "mean_fdr_pct": 48.5,
       "mean_total_errors": 34.9,
-      "mean_runtime_seconds": 0.1753,
+      "mean_runtime_seconds": 0.1475,
       "rank": 2
     },
     {
@@ -56,8 +56,24 @@
       "mean_signed_ppv_pct": 94.4,
       "mean_fdr_pct": 52.2,
       "mean_total_errors": 48.9,
-      "mean_runtime_seconds": 0.0001,
+      "mean_runtime_seconds": 0.0003,
       "rank": 3
+    },
+    {
+      "algorithm_key": "fast",
+      "algorithm_name": "FAST (SVD Inversion)",
+      "method_type": "SVD Truncation",
+      "standing_badge": "SVD Regularized",
+      "runs_evaluated": 69,
+      "mean_f1": 0.536,
+      "mean_power_pct": 53.9,
+      "mean_specificity_pct": 94.2,
+      "mean_ppv_pct": 53.9,
+      "mean_signed_ppv_pct": 95.9,
+      "mean_fdr_pct": 46.1,
+      "mean_total_errors": 32.7,
+      "mean_runtime_seconds": 0.004,
+      "rank": 4
     },
     {
       "algorithm_key": "score_vote",
@@ -72,8 +88,8 @@
       "mean_signed_ppv_pct": 98.0,
       "mean_fdr_pct": 52.0,
       "mean_total_errors": 38.0,
-      "mean_runtime_seconds": 0.9838,
-      "rank": 4
+      "mean_runtime_seconds": 0.7788,
+      "rank": 5
     },
     {
       "algorithm_key": "vote",
@@ -88,8 +104,104 @@
       "mean_signed_ppv_pct": 97.6,
       "mean_fdr_pct": 42.4,
       "mean_total_errors": 30.6,
-      "mean_runtime_seconds": 0.8982,
-      "rank": 5
+      "mean_runtime_seconds": 0.5729,
+      "rank": 6
+    },
+    {
+      "algorithm_key": "cellbox",
+      "algorithm_name": "CellBox Neural ODE",
+      "method_type": "Adjoint Gradient Optimizer",
+      "standing_badge": "Deep Neural ODE",
+      "runs_evaluated": 69,
+      "mean_f1": 0.501,
+      "mean_power_pct": 55.2,
+      "mean_specificity_pct": 91.5,
+      "mean_ppv_pct": 46.1,
+      "mean_signed_ppv_pct": 94.0,
+      "mean_fdr_pct": 53.9,
+      "mean_total_errors": 39.8,
+      "mean_runtime_seconds": 0.0505,
+      "rank": 7
+    },
+    {
+      "algorithm_key": "s2g",
+      "algorithm_name": "Simple-to-General (S2G)",
+      "method_type": "Forward Stepwise AIC",
+      "standing_badge": "Top Single Stepwise",
+      "runs_evaluated": 69,
+      "mean_f1": 0.484,
+      "mean_power_pct": 47.0,
+      "mean_specificity_pct": 94.1,
+      "mean_ppv_pct": 50.4,
+      "mean_signed_ppv_pct": 95.4,
+      "mean_fdr_pct": 49.6,
+      "mean_total_errors": 35.6,
+      "mean_runtime_seconds": 0.1052,
+      "rank": 8
+    },
+    {
+      "algorithm_key": "dmdgrn",
+      "algorithm_name": "DMD-GRN",
+      "method_type": "Dynamic Mode Decomposition",
+      "standing_badge": "Koopman Dynamics",
+      "runs_evaluated": 69,
+      "mean_f1": 0.481,
+      "mean_power_pct": 52.7,
+      "mean_specificity_pct": 91.4,
+      "mean_ppv_pct": 44.4,
+      "mean_signed_ppv_pct": 97.0,
+      "mean_fdr_pct": 55.6,
+      "mean_total_errors": 41.5,
+      "mean_runtime_seconds": 0.0014,
+      "rank": 9
+    },
+    {
+      "algorithm_key": "causalgrn",
+      "algorithm_name": "CausalGRN",
+      "method_type": "Interventional Causal Discovery",
+      "standing_badge": "Causal Do-Calculus",
+      "runs_evaluated": 69,
+      "mean_f1": 0.469,
+      "mean_power_pct": 51.5,
+      "mean_specificity_pct": 91.3,
+      "mean_ppv_pct": 43.2,
+      "mean_signed_ppv_pct": 3.5,
+      "mean_fdr_pct": 56.8,
+      "mean_total_errors": 60.9,
+      "mean_runtime_seconds": 0.1222,
+      "rank": 10
+    },
+    {
+      "algorithm_key": "cpa_lite",
+      "algorithm_name": "CPA-Lite Autoencoder",
+      "method_type": "Latent Perturbation AE",
+      "standing_badge": "Latent Autoencoder",
+      "runs_evaluated": 69,
+      "mean_f1": 0.458,
+      "mean_power_pct": 50.3,
+      "mean_specificity_pct": 91.1,
+      "mean_ppv_pct": 42.3,
+      "mean_signed_ppv_pct": 95.4,
+      "mean_fdr_pct": 57.7,
+      "mean_total_errors": 43.3,
+      "mean_runtime_seconds": 0.0006,
+      "rank": 11
+    },
+    {
+      "algorithm_key": "ridge_cv",
+      "algorithm_name": "Multi-Output RidgeCV",
+      "method_type": "L2 Regularized Inverse",
+      "standing_badge": "L2 Ridge Baseline",
+      "runs_evaluated": 69,
+      "mean_f1": 0.457,
+      "mean_power_pct": 50.2,
+      "mean_specificity_pct": 91.0,
+      "mean_ppv_pct": 42.1,
+      "mean_signed_ppv_pct": 95.5,
+      "mean_fdr_pct": 57.9,
+      "mean_total_errors": 44.5,
+      "mean_runtime_seconds": 0.0052,
+      "rank": 12
     },
     {
       "algorithm_key": "inspre",
@@ -104,8 +216,8 @@
       "mean_signed_ppv_pct": 94.8,
       "mean_fdr_pct": 51.6,
       "mean_total_errors": 37.8,
-      "mean_runtime_seconds": 0.0232,
-      "rank": 6
+      "mean_runtime_seconds": 0.0187,
+      "rank": 13
     },
     {
       "algorithm_key": "deeprig",
@@ -120,40 +232,8 @@
       "mean_signed_ppv_pct": 4.3,
       "mean_fdr_pct": 58.3,
       "mean_total_errors": 61.0,
-      "mean_runtime_seconds": 0.0157,
-      "rank": 7
-    },
-    {
-      "algorithm_key": "s2g",
-      "algorithm_name": "Simple-to-General (S2G)",
-      "method_type": "Forward Stepwise AIC",
-      "standing_badge": "Top Single Stepwise",
-      "runs_evaluated": 69,
-      "mean_f1": 0.403,
-      "mean_power_pct": 53.9,
-      "mean_specificity_pct": 86.0,
-      "mean_ppv_pct": 33.9,
-      "mean_signed_ppv_pct": 92.4,
-      "mean_fdr_pct": 66.1,
-      "mean_total_errors": 62.8,
-      "mean_runtime_seconds": 0.081,
-      "rank": 8
-    },
-    {
-      "algorithm_key": "causalgrn",
-      "algorithm_name": "CausalGRN",
-      "method_type": "Interventional Causal Discovery",
-      "standing_badge": "Causal Do-Calculus",
-      "runs_evaluated": 69,
-      "mean_f1": 0.4,
-      "mean_power_pct": 44.1,
-      "mean_specificity_pct": 90.7,
-      "mean_ppv_pct": 36.9,
-      "mean_signed_ppv_pct": 3.9,
-      "mean_fdr_pct": 63.1,
-      "mean_total_errors": 64.0,
-      "mean_runtime_seconds": 0.1586,
-      "rank": 9
+      "mean_runtime_seconds": 0.0023,
+      "rank": 14
     },
     {
       "algorithm_key": "g2s",
@@ -168,8 +248,8 @@
       "mean_signed_ppv_pct": 95.9,
       "mean_fdr_pct": 62.5,
       "mean_total_errors": 45.5,
-      "mean_runtime_seconds": 0.67,
-      "rank": 10
+      "mean_runtime_seconds": 0.3177,
+      "rank": 15
     },
     {
       "algorithm_key": "mean_difference",
@@ -185,55 +265,55 @@
       "mean_fdr_pct": 63.9,
       "mean_total_errors": 48.6,
       "mean_runtime_seconds": 0.0007,
-      "rank": 11
+      "rank": 16
     },
     {
-      "algorithm_key": "fast",
-      "algorithm_name": "FAST (SVD Inversion)",
-      "method_type": "SVD Truncation",
-      "standing_badge": "SVD Regularized",
+      "algorithm_key": "llc_mean",
+      "algorithm_name": "LLC mean-shift equations (Hyttinen et al. 2012)",
+      "method_type": "Per-target Regression on Shifts",
+      "standing_badge": "Linear Cyclic Shift Regression",
       "runs_evaluated": 69,
-      "mean_f1": 0.387,
-      "mean_power_pct": 40.0,
-      "mean_specificity_pct": 92.4,
-      "mean_ppv_pct": 37.9,
-      "mean_signed_ppv_pct": 91.8,
-      "mean_fdr_pct": 62.1,
-      "mean_total_errors": 44.1,
-      "mean_runtime_seconds": 0.0374,
-      "rank": 12
+      "mean_f1": 0.374,
+      "mean_power_pct": 41.3,
+      "mean_specificity_pct": 90.2,
+      "mean_ppv_pct": 34.4,
+      "mean_signed_ppv_pct": 93.8,
+      "mean_fdr_pct": 65.6,
+      "mean_total_errors": 50.0,
+      "mean_runtime_seconds": 0.0029,
+      "rank": 17
     },
     {
-      "algorithm_key": "dmdgrn",
-      "algorithm_name": "DMD-GRN",
-      "method_type": "Dynamic Mode Decomposition",
-      "standing_badge": "Koopman Dynamics",
+      "algorithm_key": "genie3",
+      "algorithm_name": "GENIE3",
+      "method_type": "Random Forest Tree Importance",
+      "standing_badge": "ML Tree Ensemble",
       "runs_evaluated": 69,
-      "mean_f1": 0.325,
-      "mean_power_pct": 35.2,
-      "mean_specificity_pct": 89.6,
-      "mean_ppv_pct": 30.4,
-      "mean_signed_ppv_pct": 5.3,
-      "mean_fdr_pct": 69.6,
-      "mean_total_errors": 66.1,
-      "mean_runtime_seconds": 0.0434,
-      "rank": 13
+      "mean_f1": 0.364,
+      "mean_power_pct": 40.1,
+      "mean_specificity_pct": 90.0,
+      "mean_ppv_pct": 33.5,
+      "mean_signed_ppv_pct": 88.5,
+      "mean_fdr_pct": 66.5,
+      "mean_total_errors": 51.6,
+      "mean_runtime_seconds": 0.5114,
+      "rank": 18
     },
     {
-      "algorithm_key": "ridge_cv",
-      "algorithm_name": "Multi-Output RidgeCV",
-      "method_type": "L2 Regularized Inverse",
-      "standing_badge": "L2 Ridge Baseline",
+      "algorithm_key": "netdeconv",
+      "algorithm_name": "Network Deconvolution",
+      "method_type": "Direct-Indirect Deconvolution",
+      "standing_badge": "Spectral Deconvolution",
       "runs_evaluated": 69,
-      "mean_f1": 0.304,
-      "mean_power_pct": 22.8,
-      "mean_specificity_pct": 96.9,
-      "mean_ppv_pct": 53.1,
-      "mean_signed_ppv_pct": 90.3,
-      "mean_fdr_pct": 46.9,
-      "mean_total_errors": 36.5,
-      "mean_runtime_seconds": 0.8488,
-      "rank": 14
+      "mean_f1": 0.357,
+      "mean_power_pct": 38.5,
+      "mean_specificity_pct": 90.0,
+      "mean_ppv_pct": 33.4,
+      "mean_signed_ppv_pct": 95.5,
+      "mean_fdr_pct": 66.6,
+      "mean_total_errors": 49.7,
+      "mean_runtime_seconds": 0.0015,
+      "rank": 19
     },
     {
       "algorithm_key": "notears",
@@ -241,15 +321,31 @@
       "method_type": "Differentiable Acyclic DAG",
       "standing_badge": "Continuous DAG Optimization",
       "runs_evaluated": 69,
-      "mean_f1": 0.304,
-      "mean_power_pct": 27.8,
-      "mean_specificity_pct": 93.4,
-      "mean_ppv_pct": 37.8,
-      "mean_signed_ppv_pct": 91.8,
-      "mean_fdr_pct": 57.8,
-      "mean_total_errors": 45.1,
-      "mean_runtime_seconds": 0.2713,
-      "rank": 15
+      "mean_f1": 0.34,
+      "mean_power_pct": 36.2,
+      "mean_specificity_pct": 90.2,
+      "mean_ppv_pct": 32.3,
+      "mean_signed_ppv_pct": 94.2,
+      "mean_fdr_pct": 67.7,
+      "mean_total_errors": 50.3,
+      "mean_runtime_seconds": 0.0469,
+      "rank": 20
+    },
+    {
+      "algorithm_key": "grnboost",
+      "algorithm_name": "GRNBoost (gradient-boosted importances)",
+      "method_type": "Boosted Tree Importance",
+      "standing_badge": "Boosted Trees",
+      "runs_evaluated": 69,
+      "mean_f1": 0.335,
+      "mean_power_pct": 36.9,
+      "mean_specificity_pct": 89.6,
+      "mean_ppv_pct": 30.8,
+      "mean_signed_ppv_pct": 36.2,
+      "mean_fdr_pct": 69.2,
+      "mean_total_errors": 61.5,
+      "mean_runtime_seconds": 0.6604,
+      "rank": 21
     },
     {
       "algorithm_key": "pearson",
@@ -265,87 +361,23 @@
       "mean_fdr_pct": 73.1,
       "mean_total_errors": 57.7,
       "mean_runtime_seconds": 0.0007,
-      "rank": 16
+      "rank": 22
     },
     {
-      "algorithm_key": "cellbox",
-      "algorithm_name": "CellBox Neural ODE",
-      "method_type": "Adjoint Gradient Optimizer",
-      "standing_badge": "Deep Neural ODE",
+      "algorithm_key": "arachne",
+      "algorithm_name": "ARACNE",
+      "method_type": "Information Theoretic (MI + DPI)",
+      "standing_badge": "Mutual Info & DPI",
       "runs_evaluated": 69,
-      "mean_f1": 0.28,
-      "mean_power_pct": 33.2,
-      "mean_specificity_pct": 88.0,
-      "mean_ppv_pct": 30.7,
-      "mean_signed_ppv_pct": 84.8,
-      "mean_fdr_pct": 69.3,
-      "mean_total_errors": 93.0,
-      "mean_runtime_seconds": 0.9536,
-      "rank": 17
-    },
-    {
-      "algorithm_key": "netdeconv",
-      "algorithm_name": "Network Deconvolution",
-      "method_type": "Direct-Indirect Deconvolution",
-      "standing_badge": "Spectral Deconvolution",
-      "runs_evaluated": 69,
-      "mean_f1": 0.25,
-      "mean_power_pct": 27.3,
-      "mean_specificity_pct": 88.7,
-      "mean_ppv_pct": 23.2,
-      "mean_signed_ppv_pct": 84.2,
-      "mean_fdr_pct": 76.8,
-      "mean_total_errors": 61.8,
-      "mean_runtime_seconds": 0.0242,
-      "rank": 18
-    },
-    {
-      "algorithm_key": "grnboost",
-      "algorithm_name": "GRNBoost (gradient-boosted importances)",
-      "method_type": "Boosted Tree Importance",
-      "standing_badge": "Boosted Trees",
-      "runs_evaluated": 69,
-      "mean_f1": 0.227,
-      "mean_power_pct": 25.1,
-      "mean_specificity_pct": 88.3,
-      "mean_ppv_pct": 20.9,
-      "mean_signed_ppv_pct": 41.4,
-      "mean_fdr_pct": 79.1,
-      "mean_total_errors": 67.3,
-      "mean_runtime_seconds": 0.571,
-      "rank": 19
-    },
-    {
-      "algorithm_key": "genie3",
-      "algorithm_name": "GENIE3",
-      "method_type": "Random Forest Tree Importance",
-      "standing_badge": "ML Tree Ensemble",
-      "runs_evaluated": 69,
-      "mean_f1": 0.216,
-      "mean_power_pct": 79.7,
-      "mean_specificity_pct": 31.6,
-      "mean_ppv_pct": 12.6,
-      "mean_signed_ppv_pct": 75.4,
-      "mean_fdr_pct": 87.4,
-      "mean_total_errors": 222.1,
-      "mean_runtime_seconds": 0.6552,
-      "rank": 20
-    },
-    {
-      "algorithm_key": "cpa_lite",
-      "algorithm_name": "CPA-Lite Autoencoder",
-      "method_type": "Latent Perturbation AE",
-      "standing_badge": "Latent Autoencoder",
-      "runs_evaluated": 69,
-      "mean_f1": 0.189,
-      "mean_power_pct": 65.1,
-      "mean_specificity_pct": 38.7,
-      "mean_ppv_pct": 11.4,
-      "mean_signed_ppv_pct": 64.9,
-      "mean_fdr_pct": 88.6,
-      "mean_total_errors": 266.3,
-      "mean_runtime_seconds": 1.0073,
-      "rank": 21
+      "mean_f1": 0.263,
+      "mean_power_pct": 23.4,
+      "mean_specificity_pct": 94.0,
+      "mean_ppv_pct": 31.8,
+      "mean_signed_ppv_pct": 61.1,
+      "mean_fdr_pct": 68.2,
+      "mean_total_errors": 49.6,
+      "mean_runtime_seconds": 0.0018,
+      "rank": 23
     },
     {
       "algorithm_key": "gene_features",
@@ -361,23 +393,7 @@
       "mean_fdr_pct": 85.5,
       "mean_total_errors": 72.6,
       "mean_runtime_seconds": 0.0007,
-      "rank": 22
-    },
-    {
-      "algorithm_key": "arachne",
-      "algorithm_name": "ARACNE",
-      "method_type": "Information Theoretic (MI + DPI)",
-      "standing_badge": "Mutual Info & DPI",
-      "runs_evaluated": 69,
-      "mean_f1": 0.147,
-      "mean_power_pct": 12.5,
-      "mean_specificity_pct": 93.6,
-      "mean_ppv_pct": 19.6,
-      "mean_signed_ppv_pct": 58.3,
-      "mean_fdr_pct": 80.4,
-      "mean_total_errors": 54.8,
-      "mean_runtime_seconds": 0.0315,
-      "rank": 23
+      "rank": 24
     },
     {
       "algorithm_key": "by_chance",
@@ -392,8 +408,8 @@
       "mean_signed_ppv_pct": 45.8,
       "mean_fdr_pct": 88.2,
       "mean_total_errors": 73.7,
-      "mean_runtime_seconds": 0.0004,
-      "rank": 24
+      "mean_runtime_seconds": 0.0005,
+      "rank": 25
     }
   ],
   "architecture_summary": {
@@ -401,21 +417,21 @@
       "key": "random",
       "label": "Random (Erd\u0151s-R\u00e9nyi)",
       "runs_evaluated": 23,
-      "mean_f1": 0.371,
-      "mean_power_pct": 43.9,
-      "mean_fdr_pct": 63.5,
-      "mean_specificity_pct": 85.7,
-      "mean_total_errors": 71.1,
+      "mean_f1": 0.439,
+      "mean_power_pct": 46.7,
+      "mean_fdr_pct": 57.6,
+      "mean_specificity_pct": 90.8,
+      "mean_total_errors": 50.0,
       "best_algorithm_key": "sfinn",
       "best_algorithm_name": "SFINN",
       "best_algorithm_f1": 0.577,
       "algorithms": {
         "s2g": {
-          "mean_f1": 0.368,
-          "mean_power": 54.2,
-          "mean_fdr": 70.2,
-          "mean_specificity": 82.9,
-          "mean_errors": 76.8
+          "mean_f1": 0.488,
+          "mean_power": 47.5,
+          "mean_fdr": 49.3,
+          "mean_specificity": 93.6,
+          "mean_errors": 38.9
         },
         "g2s": {
           "mean_f1": 0.399,
@@ -446,11 +462,11 @@
           "mean_errors": 35.5
         },
         "fast": {
-          "mean_f1": 0.402,
-          "mean_power": 40.7,
-          "mean_fdr": 59.8,
-          "mean_specificity": 92.1,
-          "mean_errors": 46.1
+          "mean_f1": 0.536,
+          "mean_power": 52.7,
+          "mean_fdr": 45.2,
+          "mean_specificity": 93.8,
+          "mean_errors": 34.9
         },
         "by_chance": {
           "mean_f1": 0.139,
@@ -467,60 +483,60 @@
           "mean_errors": 53.5
         },
         "cellbox": {
-          "mean_f1": 0.313,
-          "mean_power": 38.0,
-          "mean_fdr": 69.7,
-          "mean_specificity": 86.2,
-          "mean_errors": 94.3
+          "mean_f1": 0.522,
+          "mean_power": 56.3,
+          "mean_fdr": 51.2,
+          "mean_specificity": 91.2,
+          "mean_errors": 40.3
         },
         "genie3": {
-          "mean_f1": 0.227,
-          "mean_power": 81.1,
-          "mean_fdr": 86.6,
-          "mean_specificity": 30.3,
-          "mean_errors": 225.7
+          "mean_f1": 0.418,
+          "mean_power": 45.3,
+          "mean_fdr": 61.0,
+          "mean_specificity": 90.0,
+          "mean_errors": 49.7
         },
         "netdeconv": {
-          "mean_f1": 0.293,
-          "mean_power": 31.5,
-          "mean_fdr": 72.5,
-          "mean_specificity": 88.6,
-          "mean_errors": 62.0
+          "mean_f1": 0.377,
+          "mean_power": 40.1,
+          "mean_fdr": 64.2,
+          "mean_specificity": 89.5,
+          "mean_errors": 51.7
         },
         "ridge_cv": {
-          "mean_f1": 0.34,
-          "mean_power": 25.7,
-          "mean_fdr": 43.1,
-          "mean_specificity": 96.5,
-          "mean_errors": 38.3
+          "mean_f1": 0.455,
+          "mean_power": 49.0,
+          "mean_fdr": 57.3,
+          "mean_specificity": 90.2,
+          "mean_errors": 45.9
         },
         "cpa_lite": {
-          "mean_f1": 0.197,
-          "mean_power": 61.6,
-          "mean_fdr": 88.0,
-          "mean_specificity": 40.4,
-          "mean_errors": 228.5
+          "mean_f1": 0.507,
+          "mean_power": 54.6,
+          "mean_fdr": 52.5,
+          "mean_specificity": 90.9,
+          "mean_errors": 41.9
         },
         "arachne": {
-          "mean_f1": 0.156,
-          "mean_power": 12.7,
-          "mean_fdr": 79.0,
-          "mean_specificity": 93.6,
-          "mean_errors": 57.3
+          "mean_f1": 0.289,
+          "mean_power": 25.9,
+          "mean_fdr": 66.7,
+          "mean_specificity": 93.5,
+          "mean_errors": 52.9
         },
         "causalgrn": {
-          "mean_f1": 0.431,
-          "mean_power": 46.5,
-          "mean_fdr": 59.7,
-          "mean_specificity": 90.3,
-          "mean_errors": 66.4
+          "mean_f1": 0.48,
+          "mean_power": 51.6,
+          "mean_fdr": 55.0,
+          "mean_specificity": 90.8,
+          "mean_errors": 64.4
         },
         "dmdgrn": {
-          "mean_f1": 0.365,
-          "mean_power": 38.8,
-          "mean_fdr": 65.4,
-          "mean_specificity": 89.4,
-          "mean_errors": 69.2
+          "mean_f1": 0.508,
+          "mean_power": 54.5,
+          "mean_fdr": 52.3,
+          "mean_specificity": 90.9,
+          "mean_errors": 41.8
         },
         "deeprig": {
           "mean_f1": 0.467,
@@ -537,11 +553,11 @@
           "mean_errors": 59.0
         },
         "notears": {
-          "mean_f1": 0.347,
-          "mean_power": 32.5,
-          "mean_fdr": 56.2,
-          "mean_specificity": 93.0,
-          "mean_errors": 46.3
+          "mean_f1": 0.377,
+          "mean_power": 40.1,
+          "mean_fdr": 64.2,
+          "mean_specificity": 89.7,
+          "mean_errors": 51.1
         },
         "inspre": {
           "mean_f1": 0.501,
@@ -549,6 +565,13 @@
           "mean_fdr": 48.0,
           "mean_specificity": 92.5,
           "mean_errors": 39.3
+        },
+        "llc_mean": {
+          "mean_f1": 0.418,
+          "mean_power": 45.2,
+          "mean_fdr": 61.1,
+          "mean_specificity": 90.1,
+          "mean_errors": 49.0
         },
         "mean_difference": {
           "mean_f1": 0.458,
@@ -565,11 +588,11 @@
           "mean_errors": 56.7
         },
         "grnboost": {
-          "mean_f1": 0.259,
-          "mean_power": 28.1,
-          "mean_fdr": 76.0,
-          "mean_specificity": 88.0,
-          "mean_errors": 68.8
+          "mean_f1": 0.398,
+          "mean_power": 43.2,
+          "mean_fdr": 63.0,
+          "mean_specificity": 89.7,
+          "mean_errors": 61.5
         },
         "gene_features": {
           "mean_f1": 0.155,
@@ -584,21 +607,21 @@
       "key": "power_law",
       "label": "Scale-Free (Barab\u00e1si-Albert)",
       "runs_evaluated": 23,
-      "mean_f1": 0.352,
-      "mean_power_pct": 41.7,
-      "mean_fdr_pct": 64.9,
-      "mean_specificity_pct": 86.3,
-      "mean_total_errors": 72.3,
+      "mean_f1": 0.418,
+      "mean_power_pct": 44.5,
+      "mean_fdr_pct": 59.7,
+      "mean_specificity_pct": 91.4,
+      "mean_total_errors": 48.4,
       "best_algorithm_key": "sfinn",
       "best_algorithm_name": "SFINN",
       "best_algorithm_f1": 0.571,
       "algorithms": {
         "s2g": {
-          "mean_f1": 0.406,
-          "mean_power": 52.7,
-          "mean_fdr": 65.8,
-          "mean_specificity": 87.0,
-          "mean_errors": 64.0
+          "mean_f1": 0.492,
+          "mean_power": 47.3,
+          "mean_fdr": 48.4,
+          "mean_specificity": 94.3,
+          "mean_errors": 35.4
         },
         "g2s": {
           "mean_f1": 0.399,
@@ -629,11 +652,11 @@
           "mean_errors": 34.5
         },
         "fast": {
-          "mean_f1": 0.393,
-          "mean_power": 40.2,
-          "mean_fdr": 61.2,
-          "mean_specificity": 92.6,
-          "mean_errors": 44.2
+          "mean_f1": 0.538,
+          "mean_power": 53.6,
+          "mean_fdr": 45.4,
+          "mean_specificity": 94.6,
+          "mean_errors": 32.3
         },
         "by_chance": {
           "mean_f1": 0.125,
@@ -650,60 +673,60 @@
           "mean_errors": 48.2
         },
         "cellbox": {
-          "mean_f1": 0.275,
-          "mean_power": 30.3,
-          "mean_fdr": 66.1,
-          "mean_specificity": 89.0,
-          "mean_errors": 107.7
+          "mean_f1": 0.486,
+          "mean_power": 53.2,
+          "mean_fdr": 55.0,
+          "mean_specificity": 91.4,
+          "mean_errors": 39.7
         },
         "genie3": {
-          "mean_f1": 0.21,
-          "mean_power": 78.0,
-          "mean_fdr": 87.7,
-          "mean_specificity": 30.5,
-          "mean_errors": 228.1
+          "mean_f1": 0.371,
+          "mean_power": 40.5,
+          "mean_fdr": 65.6,
+          "mean_specificity": 90.3,
+          "mean_errors": 51.3
         },
         "netdeconv": {
-          "mean_f1": 0.246,
-          "mean_power": 26.8,
-          "mean_fdr": 77.1,
-          "mean_specificity": 88.8,
-          "mean_errors": 62.1
+          "mean_f1": 0.351,
+          "mean_power": 37.6,
+          "mean_fdr": 67.0,
+          "mean_specificity": 90.1,
+          "mean_errors": 50.0
         },
         "ridge_cv": {
-          "mean_f1": 0.322,
-          "mean_power": 23.8,
-          "mean_fdr": 44.4,
-          "mean_specificity": 97.6,
-          "mean_errors": 35.1
+          "mean_f1": 0.472,
+          "mean_power": 51.5,
+          "mean_fdr": 56.3,
+          "mean_specificity": 91.4,
+          "mean_errors": 43.5
         },
         "cpa_lite": {
-          "mean_f1": 0.186,
-          "mean_power": 66.2,
-          "mean_fdr": 88.9,
-          "mean_specificity": 37.1,
-          "mean_errors": 293.0
+          "mean_f1": 0.462,
+          "mean_power": 50.3,
+          "mean_fdr": 57.0,
+          "mean_specificity": 91.3,
+          "mean_errors": 43.0
         },
         "arachne": {
-          "mean_f1": 0.151,
-          "mean_power": 13.0,
-          "mean_fdr": 78.8,
-          "mean_specificity": 93.4,
-          "mean_errors": 55.6
+          "mean_f1": 0.263,
+          "mean_power": 23.0,
+          "mean_fdr": 66.0,
+          "mean_specificity": 94.2,
+          "mean_errors": 49.3
         },
         "causalgrn": {
-          "mean_f1": 0.408,
-          "mean_power": 44.5,
-          "mean_fdr": 62.2,
-          "mean_specificity": 91.0,
-          "mean_errors": 64.2
+          "mean_f1": 0.478,
+          "mean_power": 52.1,
+          "mean_fdr": 55.6,
+          "mean_specificity": 91.6,
+          "mean_errors": 60.3
         },
         "dmdgrn": {
-          "mean_f1": 0.322,
-          "mean_power": 34.7,
-          "mean_fdr": 69.8,
-          "mean_specificity": 89.6,
-          "mean_errors": 66.1
+          "mean_f1": 0.487,
+          "mean_power": 52.8,
+          "mean_fdr": 54.6,
+          "mean_specificity": 91.6,
+          "mean_errors": 41.0
         },
         "deeprig": {
           "mean_f1": 0.437,
@@ -720,11 +743,11 @@
           "mean_errors": 55.9
         },
         "notears": {
-          "mean_f1": 0.305,
-          "mean_power": 27.3,
-          "mean_fdr": 58.1,
-          "mean_specificity": 93.7,
-          "mean_errors": 44.1
+          "mean_f1": 0.35,
+          "mean_power": 37.0,
+          "mean_fdr": 66.6,
+          "mean_specificity": 90.3,
+          "mean_errors": 49.0
         },
         "inspre": {
           "mean_f1": 0.458,
@@ -732,6 +755,13 @@
           "mean_fdr": 50.6,
           "mean_specificity": 93.7,
           "mean_errors": 36.7
+        },
+        "llc_mean": {
+          "mean_f1": 0.374,
+          "mean_power": 40.9,
+          "mean_fdr": 65.4,
+          "mean_specificity": 90.4,
+          "mean_errors": 49.5
         },
         "mean_difference": {
           "mean_f1": 0.384,
@@ -748,11 +778,11 @@
           "mean_errors": 58.2
         },
         "grnboost": {
-          "mean_f1": 0.226,
-          "mean_power": 24.8,
-          "mean_fdr": 79.2,
-          "mean_specificity": 88.5,
-          "mean_errors": 67.6
+          "mean_f1": 0.322,
+          "mean_power": 35.1,
+          "mean_fdr": 70.2,
+          "mean_specificity": 89.7,
+          "mean_errors": 62.4
         },
         "gene_features": {
           "mean_f1": 0.161,
@@ -767,21 +797,21 @@
       "key": "hierarchical",
       "label": "Hierarchical Modular (Ravasz-Barab\u00e1si)",
       "runs_evaluated": 23,
-      "mean_f1": 0.328,
-      "mean_power_pct": 40.5,
-      "mean_fdr_pct": 68.1,
-      "mean_specificity_pct": 86.4,
-      "mean_total_errors": 67.8,
+      "mean_f1": 0.39,
+      "mean_power_pct": 43.0,
+      "mean_fdr_pct": 63.4,
+      "mean_specificity_pct": 91.3,
+      "mean_total_errors": 47.5,
       "best_algorithm_key": "sfinn",
       "best_algorithm_name": "SFINN",
       "best_algorithm_f1": 0.564,
       "algorithms": {
         "s2g": {
-          "mean_f1": 0.437,
-          "mean_power": 54.6,
-          "mean_fdr": 62.1,
-          "mean_specificity": 88.0,
-          "mean_errors": 47.6
+          "mean_f1": 0.472,
+          "mean_power": 46.3,
+          "mean_fdr": 51.1,
+          "mean_specificity": 94.2,
+          "mean_errors": 32.6
         },
         "g2s": {
           "mean_f1": 0.381,
@@ -812,11 +842,11 @@
           "mean_errors": 34.7
         },
         "fast": {
-          "mean_f1": 0.364,
-          "mean_power": 39.1,
-          "mean_fdr": 65.4,
-          "mean_specificity": 92.4,
-          "mean_errors": 42.1
+          "mean_f1": 0.536,
+          "mean_power": 55.4,
+          "mean_fdr": 47.7,
+          "mean_specificity": 94.3,
+          "mean_errors": 30.9
         },
         "by_chance": {
           "mean_f1": 0.121,
@@ -833,60 +863,60 @@
           "mean_errors": 44.9
         },
         "cellbox": {
-          "mean_f1": 0.252,
-          "mean_power": 31.3,
-          "mean_fdr": 71.9,
-          "mean_specificity": 88.7,
-          "mean_errors": 77.1
+          "mean_f1": 0.495,
+          "mean_power": 56.2,
+          "mean_fdr": 55.4,
+          "mean_specificity": 91.9,
+          "mean_errors": 39.3
         },
         "genie3": {
-          "mean_f1": 0.21,
-          "mean_power": 80.0,
-          "mean_fdr": 87.7,
-          "mean_specificity": 34.1,
-          "mean_errors": 212.5
+          "mean_f1": 0.303,
+          "mean_power": 34.5,
+          "mean_fdr": 72.7,
+          "mean_specificity": 89.8,
+          "mean_errors": 53.9
         },
         "netdeconv": {
-          "mean_f1": 0.211,
-          "mean_power": 23.7,
-          "mean_fdr": 80.8,
-          "mean_specificity": 88.8,
-          "mean_errors": 61.2
+          "mean_f1": 0.342,
+          "mean_power": 37.7,
+          "mean_fdr": 68.5,
+          "mean_specificity": 90.3,
+          "mean_errors": 47.3
         },
         "ridge_cv": {
-          "mean_f1": 0.25,
-          "mean_power": 18.7,
-          "mean_fdr": 53.3,
-          "mean_specificity": 96.6,
-          "mean_errors": 36.1
+          "mean_f1": 0.443,
+          "mean_power": 50.2,
+          "mean_fdr": 60.1,
+          "mean_specificity": 91.4,
+          "mean_errors": 44.0
         },
         "cpa_lite": {
-          "mean_f1": 0.186,
-          "mean_power": 67.5,
-          "mean_fdr": 89.0,
-          "mean_specificity": 38.5,
-          "mean_errors": 277.5
+          "mean_f1": 0.405,
+          "mean_power": 45.9,
+          "mean_fdr": 63.5,
+          "mean_specificity": 91.1,
+          "mean_errors": 45.0
         },
         "arachne": {
-          "mean_f1": 0.133,
-          "mean_power": 11.8,
-          "mean_fdr": 83.4,
-          "mean_specificity": 93.8,
-          "mean_errors": 51.5
+          "mean_f1": 0.238,
+          "mean_power": 21.4,
+          "mean_fdr": 72.0,
+          "mean_specificity": 94.3,
+          "mean_errors": 46.6
         },
         "causalgrn": {
-          "mean_f1": 0.363,
-          "mean_power": 41.4,
-          "mean_fdr": 67.5,
-          "mean_specificity": 90.7,
-          "mean_errors": 61.4
+          "mean_f1": 0.448,
+          "mean_power": 50.9,
+          "mean_fdr": 59.7,
+          "mean_specificity": 91.4,
+          "mean_errors": 58.1
         },
         "dmdgrn": {
-          "mean_f1": 0.288,
-          "mean_power": 32.1,
-          "mean_fdr": 73.7,
-          "mean_specificity": 89.6,
-          "mean_errors": 63.0
+          "mean_f1": 0.447,
+          "mean_power": 50.8,
+          "mean_fdr": 59.8,
+          "mean_specificity": 91.6,
+          "mean_errors": 41.7
         },
         "deeprig": {
           "mean_f1": 0.456,
@@ -903,11 +933,11 @@
           "mean_errors": 52.1
         },
         "notears": {
-          "mean_f1": 0.261,
-          "mean_power": 23.6,
-          "mean_fdr": 59.2,
-          "mean_specificity": 93.5,
-          "mean_errors": 44.8
+          "mean_f1": 0.291,
+          "mean_power": 31.4,
+          "mean_fdr": 72.4,
+          "mean_specificity": 90.8,
+          "mean_errors": 50.8
         },
         "inspre": {
           "mean_f1": 0.404,
@@ -915,6 +945,13 @@
           "mean_fdr": 56.2,
           "mean_specificity": 93.3,
           "mean_errors": 37.3
+        },
+        "llc_mean": {
+          "mean_f1": 0.33,
+          "mean_power": 37.7,
+          "mean_fdr": 70.4,
+          "mean_specificity": 90.1,
+          "mean_errors": 51.6
         },
         "mean_difference": {
           "mean_f1": 0.329,
@@ -931,11 +968,11 @@
           "mean_errors": 58.3
         },
         "grnboost": {
-          "mean_f1": 0.198,
-          "mean_power": 22.5,
-          "mean_fdr": 82.2,
-          "mean_specificity": 88.4,
-          "mean_errors": 65.6
+          "mean_f1": 0.285,
+          "mean_power": 32.4,
+          "mean_fdr": 74.4,
+          "mean_specificity": 89.5,
+          "mean_errors": 60.7
         },
         "gene_features": {
           "mean_f1": 0.155,
@@ -955,49 +992,49 @@
     ],
     "summary_by_topology": {
       "random": {
-        "mean_f1": 0.371,
-        "mean_power": 43.9,
-        "mean_fdr": 63.5,
-        "mean_specificity": 85.7,
-        "mean_errors": 71.1
+        "mean_f1": 0.439,
+        "mean_power": 46.7,
+        "mean_fdr": 57.6,
+        "mean_specificity": 90.8,
+        "mean_errors": 50.0
       },
       "power_law": {
-        "mean_f1": 0.352,
-        "mean_power": 41.7,
-        "mean_fdr": 64.9,
-        "mean_specificity": 86.3,
-        "mean_errors": 72.3
+        "mean_f1": 0.418,
+        "mean_power": 44.5,
+        "mean_fdr": 59.7,
+        "mean_specificity": 91.4,
+        "mean_errors": 48.4
       },
       "hierarchical": {
-        "mean_f1": 0.328,
-        "mean_power": 40.5,
-        "mean_fdr": 68.1,
-        "mean_specificity": 86.4,
-        "mean_errors": 67.8
+        "mean_f1": 0.39,
+        "mean_power": 43.0,
+        "mean_fdr": 63.4,
+        "mean_specificity": 91.3,
+        "mean_errors": 47.5
       }
     },
     "algorithms_by_topology": {
       "s2g": {
         "random": {
-          "mean_f1": 0.368,
-          "mean_power": 54.2,
-          "mean_fdr": 70.2,
-          "mean_specificity": 82.9,
-          "mean_errors": 76.8
+          "mean_f1": 0.488,
+          "mean_power": 47.5,
+          "mean_fdr": 49.3,
+          "mean_specificity": 93.6,
+          "mean_errors": 38.9
         },
         "power_law": {
-          "mean_f1": 0.406,
-          "mean_power": 52.7,
-          "mean_fdr": 65.8,
-          "mean_specificity": 87.0,
-          "mean_errors": 64.0
+          "mean_f1": 0.492,
+          "mean_power": 47.3,
+          "mean_fdr": 48.4,
+          "mean_specificity": 94.3,
+          "mean_errors": 35.4
         },
         "hierarchical": {
-          "mean_f1": 0.437,
-          "mean_power": 54.6,
-          "mean_fdr": 62.1,
-          "mean_specificity": 88.0,
-          "mean_errors": 47.6
+          "mean_f1": 0.472,
+          "mean_power": 46.3,
+          "mean_fdr": 51.1,
+          "mean_specificity": 94.2,
+          "mean_errors": 32.6
         }
       },
       "g2s": {
@@ -1094,25 +1131,25 @@
       },
       "fast": {
         "random": {
-          "mean_f1": 0.402,
-          "mean_power": 40.7,
-          "mean_fdr": 59.8,
-          "mean_specificity": 92.1,
-          "mean_errors": 46.1
+          "mean_f1": 0.536,
+          "mean_power": 52.7,
+          "mean_fdr": 45.2,
+          "mean_specificity": 93.8,
+          "mean_errors": 34.9
         },
         "power_law": {
-          "mean_f1": 0.393,
-          "mean_power": 40.2,
-          "mean_fdr": 61.2,
-          "mean_specificity": 92.6,
-          "mean_errors": 44.2
+          "mean_f1": 0.538,
+          "mean_power": 53.6,
+          "mean_fdr": 45.4,
+          "mean_specificity": 94.6,
+          "mean_errors": 32.3
         },
         "hierarchical": {
-          "mean_f1": 0.364,
-          "mean_power": 39.1,
-          "mean_fdr": 65.4,
-          "mean_specificity": 92.4,
-          "mean_errors": 42.1
+          "mean_f1": 0.536,
+          "mean_power": 55.4,
+          "mean_fdr": 47.7,
+          "mean_specificity": 94.3,
+          "mean_errors": 30.9
         }
       },
       "by_chance": {
@@ -1163,186 +1200,186 @@
       },
       "cellbox": {
         "random": {
-          "mean_f1": 0.313,
-          "mean_power": 38.0,
-          "mean_fdr": 69.7,
-          "mean_specificity": 86.2,
-          "mean_errors": 94.3
+          "mean_f1": 0.522,
+          "mean_power": 56.3,
+          "mean_fdr": 51.2,
+          "mean_specificity": 91.2,
+          "mean_errors": 40.3
         },
         "power_law": {
-          "mean_f1": 0.275,
-          "mean_power": 30.3,
-          "mean_fdr": 66.1,
-          "mean_specificity": 89.0,
-          "mean_errors": 107.7
+          "mean_f1": 0.486,
+          "mean_power": 53.2,
+          "mean_fdr": 55.0,
+          "mean_specificity": 91.4,
+          "mean_errors": 39.7
         },
         "hierarchical": {
-          "mean_f1": 0.252,
-          "mean_power": 31.3,
-          "mean_fdr": 71.9,
-          "mean_specificity": 88.7,
-          "mean_errors": 77.1
+          "mean_f1": 0.495,
+          "mean_power": 56.2,
+          "mean_fdr": 55.4,
+          "mean_specificity": 91.9,
+          "mean_errors": 39.3
         }
       },
       "genie3": {
         "random": {
-          "mean_f1": 0.227,
-          "mean_power": 81.1,
-          "mean_fdr": 86.6,
-          "mean_specificity": 30.3,
-          "mean_errors": 225.7
+          "mean_f1": 0.418,
+          "mean_power": 45.3,
+          "mean_fdr": 61.0,
+          "mean_specificity": 90.0,
+          "mean_errors": 49.7
         },
         "power_law": {
-          "mean_f1": 0.21,
-          "mean_power": 78.0,
-          "mean_fdr": 87.7,
-          "mean_specificity": 30.5,
-          "mean_errors": 228.1
+          "mean_f1": 0.371,
+          "mean_power": 40.5,
+          "mean_fdr": 65.6,
+          "mean_specificity": 90.3,
+          "mean_errors": 51.3
         },
         "hierarchical": {
-          "mean_f1": 0.21,
-          "mean_power": 80.0,
-          "mean_fdr": 87.7,
-          "mean_specificity": 34.1,
-          "mean_errors": 212.5
+          "mean_f1": 0.303,
+          "mean_power": 34.5,
+          "mean_fdr": 72.7,
+          "mean_specificity": 89.8,
+          "mean_errors": 53.9
         }
       },
       "netdeconv": {
         "random": {
-          "mean_f1": 0.293,
-          "mean_power": 31.5,
-          "mean_fdr": 72.5,
-          "mean_specificity": 88.6,
-          "mean_errors": 62.0
+          "mean_f1": 0.377,
+          "mean_power": 40.1,
+          "mean_fdr": 64.2,
+          "mean_specificity": 89.5,
+          "mean_errors": 51.7
         },
         "power_law": {
-          "mean_f1": 0.246,
-          "mean_power": 26.8,
-          "mean_fdr": 77.1,
-          "mean_specificity": 88.8,
-          "mean_errors": 62.1
+          "mean_f1": 0.351,
+          "mean_power": 37.6,
+          "mean_fdr": 67.0,
+          "mean_specificity": 90.1,
+          "mean_errors": 50.0
         },
         "hierarchical": {
-          "mean_f1": 0.211,
-          "mean_power": 23.7,
-          "mean_fdr": 80.8,
-          "mean_specificity": 88.8,
-          "mean_errors": 61.2
+          "mean_f1": 0.342,
+          "mean_power": 37.7,
+          "mean_fdr": 68.5,
+          "mean_specificity": 90.3,
+          "mean_errors": 47.3
         }
       },
       "ridge_cv": {
         "random": {
-          "mean_f1": 0.34,
-          "mean_power": 25.7,
-          "mean_fdr": 43.1,
-          "mean_specificity": 96.5,
-          "mean_errors": 38.3
+          "mean_f1": 0.455,
+          "mean_power": 49.0,
+          "mean_fdr": 57.3,
+          "mean_specificity": 90.2,
+          "mean_errors": 45.9
         },
         "power_law": {
-          "mean_f1": 0.322,
-          "mean_power": 23.8,
-          "mean_fdr": 44.4,
-          "mean_specificity": 97.6,
-          "mean_errors": 35.1
+          "mean_f1": 0.472,
+          "mean_power": 51.5,
+          "mean_fdr": 56.3,
+          "mean_specificity": 91.4,
+          "mean_errors": 43.5
         },
         "hierarchical": {
-          "mean_f1": 0.25,
-          "mean_power": 18.7,
-          "mean_fdr": 53.3,
-          "mean_specificity": 96.6,
-          "mean_errors": 36.1
+          "mean_f1": 0.443,
+          "mean_power": 50.2,
+          "mean_fdr": 60.1,
+          "mean_specificity": 91.4,
+          "mean_errors": 44.0
         }
       },
       "cpa_lite": {
         "random": {
-          "mean_f1": 0.197,
-          "mean_power": 61.6,
-          "mean_fdr": 88.0,
-          "mean_specificity": 40.4,
-          "mean_errors": 228.5
+          "mean_f1": 0.507,
+          "mean_power": 54.6,
+          "mean_fdr": 52.5,
+          "mean_specificity": 90.9,
+          "mean_errors": 41.9
         },
         "power_law": {
-          "mean_f1": 0.186,
-          "mean_power": 66.2,
-          "mean_fdr": 88.9,
-          "mean_specificity": 37.1,
-          "mean_errors": 293.0
+          "mean_f1": 0.462,
+          "mean_power": 50.3,
+          "mean_fdr": 57.0,
+          "mean_specificity": 91.3,
+          "mean_errors": 43.0
         },
         "hierarchical": {
-          "mean_f1": 0.186,
-          "mean_power": 67.5,
-          "mean_fdr": 89.0,
-          "mean_specificity": 38.5,
-          "mean_errors": 277.5
+          "mean_f1": 0.405,
+          "mean_power": 45.9,
+          "mean_fdr": 63.5,
+          "mean_specificity": 91.1,
+          "mean_errors": 45.0
         }
       },
       "arachne": {
         "random": {
-          "mean_f1": 0.156,
-          "mean_power": 12.7,
-          "mean_fdr": 79.0,
-          "mean_specificity": 93.6,
-          "mean_errors": 57.3
+          "mean_f1": 0.289,
+          "mean_power": 25.9,
+          "mean_fdr": 66.7,
+          "mean_specificity": 93.5,
+          "mean_errors": 52.9
         },
         "power_law": {
-          "mean_f1": 0.151,
-          "mean_power": 13.0,
-          "mean_fdr": 78.8,
-          "mean_specificity": 93.4,
-          "mean_errors": 55.6
+          "mean_f1": 0.263,
+          "mean_power": 23.0,
+          "mean_fdr": 66.0,
+          "mean_specificity": 94.2,
+          "mean_errors": 49.3
         },
         "hierarchical": {
-          "mean_f1": 0.133,
-          "mean_power": 11.8,
-          "mean_fdr": 83.4,
-          "mean_specificity": 93.8,
-          "mean_errors": 51.5
+          "mean_f1": 0.238,
+          "mean_power": 21.4,
+          "mean_fdr": 72.0,
+          "mean_specificity": 94.3,
+          "mean_errors": 46.6
         }
       },
       "causalgrn": {
         "random": {
-          "mean_f1": 0.431,
-          "mean_power": 46.5,
-          "mean_fdr": 59.7,
-          "mean_specificity": 90.3,
-          "mean_errors": 66.4
+          "mean_f1": 0.48,
+          "mean_power": 51.6,
+          "mean_fdr": 55.0,
+          "mean_specificity": 90.8,
+          "mean_errors": 64.4
         },
         "power_law": {
-          "mean_f1": 0.408,
-          "mean_power": 44.5,
-          "mean_fdr": 62.2,
-          "mean_specificity": 91.0,
-          "mean_errors": 64.2
+          "mean_f1": 0.478,
+          "mean_power": 52.1,
+          "mean_fdr": 55.6,
+          "mean_specificity": 91.6,
+          "mean_errors": 60.3
         },
         "hierarchical": {
-          "mean_f1": 0.363,
-          "mean_power": 41.4,
-          "mean_fdr": 67.5,
-          "mean_specificity": 90.7,
-          "mean_errors": 61.4
+          "mean_f1": 0.448,
+          "mean_power": 50.9,
+          "mean_fdr": 59.7,
+          "mean_specificity": 91.4,
+          "mean_errors": 58.1
         }
       },
       "dmdgrn": {
         "random": {
-          "mean_f1": 0.365,
-          "mean_power": 38.8,
-          "mean_fdr": 65.4,
-          "mean_specificity": 89.4,
-          "mean_errors": 69.2
+          "mean_f1": 0.508,
+          "mean_power": 54.5,
+          "mean_fdr": 52.3,
+          "mean_specificity": 90.9,
+          "mean_errors": 41.8
         },
         "power_law": {
-          "mean_f1": 0.322,
-          "mean_power": 34.7,
-          "mean_fdr": 69.8,
-          "mean_specificity": 89.6,
-          "mean_errors": 66.1
+          "mean_f1": 0.487,
+          "mean_power": 52.8,
+          "mean_fdr": 54.6,
+          "mean_specificity": 91.6,
+          "mean_errors": 41.0
         },
         "hierarchical": {
-          "mean_f1": 0.288,
-          "mean_power": 32.1,
-          "mean_fdr": 73.7,
-          "mean_specificity": 89.6,
-          "mean_errors": 63.0
+          "mean_f1": 0.447,
+          "mean_power": 50.8,
+          "mean_fdr": 59.8,
+          "mean_specificity": 91.6,
+          "mean_errors": 41.7
         }
       },
       "deeprig": {
@@ -1393,25 +1430,25 @@
       },
       "notears": {
         "random": {
-          "mean_f1": 0.347,
-          "mean_power": 32.5,
-          "mean_fdr": 56.2,
-          "mean_specificity": 93.0,
-          "mean_errors": 46.3
+          "mean_f1": 0.377,
+          "mean_power": 40.1,
+          "mean_fdr": 64.2,
+          "mean_specificity": 89.7,
+          "mean_errors": 51.1
         },
         "power_law": {
-          "mean_f1": 0.305,
-          "mean_power": 27.3,
-          "mean_fdr": 58.1,
-          "mean_specificity": 93.7,
-          "mean_errors": 44.1
+          "mean_f1": 0.35,
+          "mean_power": 37.0,
+          "mean_fdr": 66.6,
+          "mean_specificity": 90.3,
+          "mean_errors": 49.0
         },
         "hierarchical": {
-          "mean_f1": 0.261,
-          "mean_power": 23.6,
-          "mean_fdr": 59.2,
-          "mean_specificity": 93.5,
-          "mean_errors": 44.8
+          "mean_f1": 0.291,
+          "mean_power": 31.4,
+          "mean_fdr": 72.4,
+          "mean_specificity": 90.8,
+          "mean_errors": 50.8
         }
       },
       "inspre": {
@@ -1435,6 +1472,29 @@
           "mean_fdr": 56.2,
           "mean_specificity": 93.3,
           "mean_errors": 37.3
+        }
+      },
+      "llc_mean": {
+        "random": {
+          "mean_f1": 0.418,
+          "mean_power": 45.2,
+          "mean_fdr": 61.1,
+          "mean_specificity": 90.1,
+          "mean_errors": 49.0
+        },
+        "power_law": {
+          "mean_f1": 0.374,
+          "mean_power": 40.9,
+          "mean_fdr": 65.4,
+          "mean_specificity": 90.4,
+          "mean_errors": 49.5
+        },
+        "hierarchical": {
+          "mean_f1": 0.33,
+          "mean_power": 37.7,
+          "mean_fdr": 70.4,
+          "mean_specificity": 90.1,
+          "mean_errors": 51.6
         }
       },
       "mean_difference": {
@@ -1485,25 +1545,25 @@
       },
       "grnboost": {
         "random": {
-          "mean_f1": 0.259,
-          "mean_power": 28.1,
-          "mean_fdr": 76.0,
-          "mean_specificity": 88.0,
-          "mean_errors": 68.8
+          "mean_f1": 0.398,
+          "mean_power": 43.2,
+          "mean_fdr": 63.0,
+          "mean_specificity": 89.7,
+          "mean_errors": 61.5
         },
         "power_law": {
-          "mean_f1": 0.226,
-          "mean_power": 24.8,
-          "mean_fdr": 79.2,
-          "mean_specificity": 88.5,
-          "mean_errors": 67.6
+          "mean_f1": 0.322,
+          "mean_power": 35.1,
+          "mean_fdr": 70.2,
+          "mean_specificity": 89.7,
+          "mean_errors": 62.4
         },
         "hierarchical": {
-          "mean_f1": 0.198,
-          "mean_power": 22.5,
-          "mean_fdr": 82.2,
-          "mean_specificity": 88.4,
-          "mean_errors": 65.6
+          "mean_f1": 0.285,
+          "mean_power": 32.4,
+          "mean_fdr": 74.4,
+          "mean_specificity": 89.5,
+          "mean_errors": 60.7
         }
       },
       "gene_features": {
@@ -1543,44 +1603,44 @@
     "algorithms": {
       "s2g": {
         "power": [
-          79.2,
-          65.2,
-          58.9,
-          57.3,
-          59.5,
-          72.4
+          58.3,
+          56.0,
+          52.9,
+          55.9,
+          58.2,
+          68.7
         ],
         "fdr": [
-          63.3,
-          67.4,
-          67.9,
-          68.5,
-          70.8,
-          62.7
+          39.7,
+          43.9,
+          41.3,
+          40.0,
+          42.5,
+          34.6
         ],
         "f1": [
-          0.484,
-          0.433,
-          0.409,
-          0.403,
-          0.387,
-          0.479
+          0.592,
+          0.56,
+          0.556,
+          0.578,
+          0.578,
+          0.67
         ],
         "total_errors": [
-          44.7,
-          57.0,
-          94.3,
-          121.3,
-          158.7,
-          180.7
+          17.0,
+          29.0,
+          43.0,
+          56.0,
+          66.7,
+          65.3
         ],
         "runtime": [
-          0.0106,
-          0.0151,
-          0.0231,
-          0.4037,
-          0.6635,
-          0.5795
+          0.0065,
+          0.0075,
+          0.0109,
+          0.7365,
+          0.7323,
+          0.7886
         ]
       },
       "g2s": {
@@ -1617,12 +1677,12 @@
           94.0
         ],
         "runtime": [
-          0.1008,
-          0.6946,
-          1.8296,
-          3.2169,
-          3.2886,
-          1.9099
+          0.0929,
+          0.4586,
+          0.1861,
+          0.9806,
+          1.0489,
+          1.1759
         ]
       },
       "vote": {
@@ -1659,12 +1719,12 @@
           53.3
         ],
         "runtime": [
-          0.1236,
-          0.5933,
-          1.1915,
-          4.5114,
-          5.0531,
-          4.6879
+          0.1155,
+          0.4936,
+          0.2471,
+          2.6129,
+          2.7825,
+          3.0409
         ]
       },
       "score_vote": {
@@ -1701,12 +1761,12 @@
           76.3
         ],
         "runtime": [
-          0.2148,
-          0.6988,
-          0.4759,
-          4.8813,
-          5.9065,
-          4.4323
+          0.1858,
+          0.5844,
+          0.4074,
+          3.5594,
+          3.7612,
+          4.2512
         ]
       },
       "nir": {
@@ -1743,54 +1803,54 @@
           74.3
         ],
         "runtime": [
-          0.0139,
-          0.0338,
-          0.574,
-          0.8429,
-          1.1417,
-          0.9365
+          0.0121,
+          0.0227,
+          0.0419,
+          0.9277,
+          0.9788,
+          1.0395
         ]
       },
       "fast": {
         "power": [
-          43.8,
-          51.0,
-          45.8,
-          44.1,
-          54.9,
-          57.4
+          61.1,
+          68.4,
+          64.8,
+          63.5,
+          72.5,
+          69.9
         ],
         "fdr": [
-          58.7,
-          54.9,
-          58.1,
-          59.4,
-          56.3,
-          56.4
+          35.4,
+          34.8,
+          36.2,
+          41.3,
+          39.6,
+          39.1
         ],
         "f1": [
-          0.424,
-          0.478,
-          0.437,
-          0.423,
-          0.484,
-          0.492
+          0.627,
+          0.667,
+          0.642,
+          0.61,
+          0.655,
+          0.65
         ],
         "total_errors": [
-          24.7,
-          36.3,
-          60.0,
-          83.0,
-          90.7,
-          106.3
+          15.3,
+          22.3,
+          36.7,
+          55.7,
+          59.0,
+          69.0
         ],
         "runtime": [
-          0.0023,
-          0.0041,
-          0.007,
-          0.0213,
-          0.21,
-          0.559
+          0.0025,
+          0.0038,
+          0.0056,
+          0.0071,
+          0.0088,
+          0.011
         ]
       },
       "by_chance": {
@@ -1827,12 +1887,12 @@
           205.7
         ],
         "runtime": [
-          0.0002,
+          0.0003,
           0.0004,
-          0.0005,
-          0.0009,
-          0.0012,
-          0.0018
+          0.0006,
+          0.0011,
+          0.0013,
+          0.0014
         ]
       },
       "atlasshift": {
@@ -1869,348 +1929,348 @@
           71.3
         ],
         "runtime": [
-          0.0001,
-          0.0001,
           0.0002,
           0.0003,
-          0.0003,
-          0.0004
+          0.0004,
+          0.0005,
+          0.0006,
+          0.0007
         ]
       },
       "cellbox": {
         "power": [
-          59.2,
-          13.2,
-          2.6,
-          15.9,
-          8.3,
-          22.1
+          67.7,
+          75.5,
+          67.4,
+          58.4,
+          68.5,
+          68.6
         ],
         "fdr": [
-          63.3,
-          49.5,
-          85.6,
-          91.9,
-          96.9,
-          97.2
+          41.6,
+          38.3,
+          42.8,
+          49.6,
+          45.7,
+          49.5
         ],
         "f1": [
-          0.453,
-          0.155,
-          0.044,
-          0.071,
-          0.03,
-          0.05
+          0.626,
+          0.679,
+          0.619,
+          0.541,
+          0.603,
+          0.578
         ],
         "total_errors": [
-          30.3,
-          39.7,
-          56.3,
-          262.7,
-          238.0,
-          768.3
+          17.0,
+          23.3,
+          42.3,
+          68.3,
+          69.7,
+          90.0
         ],
         "runtime": [
-          0.0565,
-          0.7698,
-          2.8935,
-          4.2863,
-          6.3572,
-          6.5717
+          0.0463,
+          0.0457,
+          0.0473,
+          0.0558,
+          0.0604,
+          0.1453
         ]
       },
       "genie3": {
         "power": [
-          80.6,
-          75.3,
-          69.9,
-          52.0,
-          50.2,
-          42.1
+          51.3,
+          51.0,
+          45.0,
+          44.5,
+          41.2,
+          47.0
         ],
         "fdr": [
-          84.7,
-          88.1,
-          91.2,
-          92.0,
-          92.9,
-          91.4
+          55.6,
+          58.3,
+          61.7,
+          61.7,
+          66.7,
+          63.9
         ],
         "f1": [
-          0.257,
-          0.206,
-          0.156,
-          0.138,
-          0.123,
-          0.142
+          0.476,
+          0.458,
+          0.414,
+          0.411,
+          0.367,
+          0.406
         ],
         "total_errors": [
-          102.3,
-          193.7,
-          391.0,
-          441.7,
-          558.0,
-          457.7
+          25.0,
+          40.3,
+          67.3,
+          89.3,
+          112.0,
+          125.3
         ],
         "runtime": [
-          0.3538,
-          0.8015,
-          1.5622,
-          1.6262,
-          1.1933,
-          1.3654
+          0.3096,
+          0.5186,
+          0.8199,
+          1.0776,
+          1.1767,
+          1.2823
         ]
       },
       "netdeconv": {
         "power": [
-          31.9,
-          27.4,
-          28.0,
-          24.2,
-          25.8,
-          21.1
+          45.0,
+          53.9,
+          39.9,
+          43.1,
+          44.8,
+          49.6
         ],
         "fdr": [
-          72.2,
-          77.5,
-          75.2,
-          79.0,
-          79.9,
-          83.3
+          61.1,
+          53.1,
+          62.5,
+          59.1,
+          61.5,
+          55.3
         ],
         "f1": [
-          0.297,
-          0.247,
-          0.263,
-          0.225,
-          0.225,
-          0.186
+          0.417,
+          0.501,
+          0.386,
+          0.419,
+          0.409,
+          0.469
         ],
         "total_errors": [
-          33.3,
-          55.0,
-          81.3,
-          115.3,
-          139.7,
-          171.0
+          27.0,
+          35.7,
+          64.7,
+          82.0,
+          99.7,
+          102.0
         ],
         "runtime": [
-          0.001,
-          0.0288,
-          0.0443,
-          0.0781,
-          0.0795,
-          0.3024
+          0.0008,
+          0.0013,
+          0.0022,
+          0.0034,
+          0.0046,
+          0.0063
         ]
       },
       "ridge_cv": {
         "power": [
-          38.5,
-          22.4,
-          23.5,
-          15.9,
-          23.9,
-          12.7
+          53.3,
+          55.0,
+          49.8,
+          46.7,
+          57.5,
+          60.1
         ],
         "fdr": [
-          41.6,
-          26.1,
-          40.7,
-          45.9,
-          47.0,
-          31.4
+          54.2,
+          55.0,
+          57.8,
+          59.6,
+          54.0,
+          55.3
         ],
         "f1": [
-          0.464,
-          0.331,
-          0.334,
-          0.244,
-          0.319,
-          0.213
+          0.492,
+          0.495,
+          0.457,
+          0.433,
+          0.508,
+          0.509
         ],
         "total_errors": [
-          18.3,
-          28.0,
-          47.7,
-          67.3,
-          78.7,
-          85.0
+          22.7,
+          36.7,
+          60.7,
+          84.3,
+          86.3,
+          104.0
         ],
         "runtime": [
-          0.5282,
-          0.9721,
-          2.0971,
-          1.2648,
-          1.4192,
-          1.4521
+          0.0045,
+          0.0046,
+          0.006,
+          0.0074,
+          0.0097,
+          0.0116
         ]
       },
       "cpa_lite": {
         "power": [
-          67.7,
-          68.2,
-          65.4,
-          65.6,
-          52.7,
-          45.4
+          57.4,
+          58.0,
+          54.8,
+          58.5,
+          56.6,
+          57.5
         ],
         "fdr": [
-          85.4,
-          91.9,
-          93.9,
-          94.6,
-          95.8,
-          95.5
+          50.0,
+          52.5,
+          53.3,
+          49.6,
+          54.7,
+          56.4
         ],
         "f1": [
-          0.24,
-          0.145,
-          0.112,
-          0.1,
-          0.075,
-          0.081
+          0.534,
+          0.522,
+          0.504,
+          0.541,
+          0.501,
+          0.493
         ],
         "total_errors": [
-          94.0,
-          266.0,
-          543.3,
-          827.0,
-          950.7,
-          893.3
+          20.7,
+          34.7,
+          55.0,
+          68.7,
+          87.7,
+          106.7
         ],
         "runtime": [
-          0.0259,
-          0.4807,
-          7.8093,
-          4.2282,
-          6.1413,
-          4.0346
+          0.0004,
+          0.0005,
+          0.0007,
+          0.001,
+          0.0012,
+          0.0016
         ]
       },
       "arachne": {
         "power": [
-          13.2,
-          12.2,
-          16.3,
-          13.1,
-          13.3,
-          9.5
+          36.7,
+          31.6,
+          26.1,
+          26.0,
+          25.8,
+          33.0
         ],
         "fdr": [
-          76.3,
-          84.4,
-          79.6,
-          83.4,
-          85.6,
-          89.0
+          56.7,
+          64.1,
+          67.8,
+          68.6,
+          71.6,
+          65.4
         ],
         "f1": [
-          0.168,
-          0.137,
-          0.181,
-          0.146,
-          0.138,
-          0.102
+          0.397,
+          0.336,
+          0.289,
+          0.283,
+          0.27,
+          0.338
         ],
         "total_errors": [
-          27.3,
-          51.3,
-          77.0,
-          107.7,
-          134.0,
-          153.7
+          23.3,
+          43.3,
+          69.7,
+          92.7,
+          114.0,
+          125.3
         ],
         "runtime": [
+          0.0014,
+          0.0016,
           0.0023,
-          0.0047,
-          0.1173,
-          0.0319,
-          0.4832,
-          0.0512
+          0.0032,
+          0.0049,
+          0.0052
         ]
       },
       "causalgrn": {
         "power": [
-          53.3,
-          40.6,
-          47.6,
-          38.2,
-          47.0,
-          43.1
+          56.1,
+          60.1,
+          55.0,
+          53.7,
+          60.7,
+          62.1
         ],
         "fdr": [
-          54.2,
-          66.7,
-          59.4,
-          67.1,
-          63.5,
-          67.2
+          51.4,
+          50.8,
+          53.3,
+          53.7,
+          53.0,
+          54.2
         ],
         "f1": [
-          0.493,
-          0.366,
-          0.438,
-          0.354,
-          0.409,
-          0.37
+          0.521,
+          0.541,
+          0.505,
+          0.497,
+          0.527,
+          0.524
         ],
         "total_errors": [
-          33.7,
-          58.7,
-          86.7,
-          122.0,
-          141.7,
-          171.3
+          33.0,
+          52.7,
+          82.7,
+          111.3,
+          131.3,
+          155.7
         ],
         "runtime": [
-          0.0023,
-          0.003,
-          0.0855,
-          1.273,
-          1.5398,
-          0.703
+          0.0017,
+          0.0022,
+          0.0031,
+          0.9157,
+          0.897,
+          0.9601
         ]
       },
       "dmdgrn": {
         "power": [
-          36.6,
-          42.8,
-          39.2,
-          38.6,
-          33.5,
-          41.2
+          57.6,
+          60.2,
+          58.8,
+          62.4,
+          65.4,
+          57.1
         ],
         "fdr": [
-          65.7,
-          65.0,
-          65.0,
-          65.6,
-          72.6,
-          67.4
+          50.0,
+          50.8,
+          49.4,
+          46.2,
+          48.5,
+          56.5
         ],
         "f1": [
-          0.353,
-          0.385,
-          0.369,
-          0.364,
-          0.301,
-          0.364
+          0.535,
+          0.541,
+          0.544,
+          0.578,
+          0.573,
+          0.491
         ],
         "total_errors": [
-          36.0,
-          58.3,
-          88.0,
-          119.0,
-          147.0,
-          167.0
+          20.7,
+          33.3,
+          50.3,
+          63.0,
+          75.3,
+          106.3
         ],
         "runtime": [
-          0.001,
-          0.003,
-          0.0414,
-          0.3802,
-          0.1834,
-          0.3629
+          0.0011,
+          0.0013,
+          0.0015,
+          0.0023,
+          0.0026,
+          0.0034
         ]
       },
       "deeprig": {
@@ -2248,11 +2308,11 @@
         ],
         "runtime": [
           0.0016,
-          0.0048,
-          0.0629,
-          0.074,
-          0.0406,
-          0.1386
+          0.0019,
+          0.0028,
+          0.0044,
+          0.0059,
+          0.0075
         ]
       },
       "sfinn": {
@@ -2289,54 +2349,54 @@
           135.3
         ],
         "runtime": [
-          0.001,
-          0.003,
-          0.0515,
-          0.0144,
-          0.0396,
-          0.4408
+          0.0011,
+          0.0013,
+          0.0014,
+          0.0017,
+          0.0022,
+          0.0024
         ]
       },
       "notears": {
         "power": [
-          39.6,
-          33.5,
-          23.5,
-          16.8,
-          10.5,
-          5.1
+          29.8,
+          49.9,
+          33.3,
+          40.8,
+          36.1,
+          43.7
         ],
         "fdr": [
-          52.5,
-          51.6,
-          69.8,
-          65.1,
-          74.7,
-          50.8
+          75.0,
+          57.5,
+          69.1,
+          61.4,
+          66.3,
+          60.1
         ],
         "f1": [
-          0.43,
-          0.394,
-          0.264,
-          0.223,
-          0.134,
-          0.081
+          0.272,
+          0.459,
+          0.32,
+          0.396,
+          0.346,
+          0.417
         ],
         "total_errors": [
-          22.0,
-          34.0,
-          67.3,
-          80.7,
-          106.0,
-          101.0
+          33.0,
+          38.3,
+          73.0,
+          83.7,
+          110.0,
+          109.7
         ],
         "runtime": [
-          0.044,
-          0.0814,
-          1.0181,
-          1.8955,
-          1.3508,
-          1.0461
+          0.0183,
+          0.0363,
+          0.0577,
+          0.0772,
+          0.0839,
+          0.1739
         ]
       },
       "inspre": {
@@ -2373,12 +2433,54 @@
           81.7
         ],
         "runtime": [
-          0.0215,
-          0.0151,
-          0.0277,
-          0.0303,
-          0.0397,
-          0.0332
+          0.015,
+          0.0134,
+          0.0218,
+          0.0283,
+          0.03,
+          0.0294
+        ]
+      },
+      "llc_mean": {
+        "power": [
+          49.1,
+          51.9,
+          37.3,
+          42.8,
+          47.3,
+          48.6
+        ],
+        "fdr": [
+          56.9,
+          57.5,
+          68.3,
+          62.9,
+          62.0,
+          63.0
+        ],
+        "f1": [
+          0.458,
+          0.467,
+          0.342,
+          0.397,
+          0.42,
+          0.417
+        ],
+        "total_errors": [
+          24.3,
+          39.0,
+          73.0,
+          89.7,
+          102.7,
+          122.7
+        ],
+        "runtime": [
+          0.0018,
+          0.0027,
+          0.004,
+          0.0053,
+          0.0074,
+          0.01
         ]
       },
       "mean_difference": {
@@ -2416,11 +2518,11 @@
         ],
         "runtime": [
           0.0004,
-          0.0008,
-          0.0011,
-          0.0012,
+          0.0007,
+          0.0009,
+          0.0013,
           0.0015,
-          0.0019
+          0.0017
         ]
       },
       "pearson": {
@@ -2457,54 +2559,54 @@
           148.3
         ],
         "runtime": [
-          0.0004,
+          0.0005,
+          0.0006,
           0.0008,
-          0.0008,
-          0.0014,
-          0.0014,
-          0.0016
+          0.0012,
+          0.0013,
+          0.0018
         ]
       },
       "grnboost": {
         "power": [
-          30.1,
-          24.5,
-          23.5,
-          24.3,
-          23.3,
-          30.7
+          46.2,
+          40.7,
+          37.9,
+          39.1,
+          40.4,
+          43.4
         ],
         "fdr": [
-          73.6,
-          80.0,
-          80.0,
-          79.2,
-          81.3,
-          77.0
+          59.7,
+          66.7,
+          67.8,
+          66.3,
+          67.3,
+          66.7
         ],
         "f1": [
-          0.281,
-          0.22,
-          0.216,
-          0.224,
-          0.206,
-          0.262
+          0.43,
+          0.366,
+          0.348,
+          0.362,
+          0.36,
+          0.375
         ],
         "total_errors": [
-          35.3,
-          60.3,
-          94.0,
-          126.7,
-          150.3,
-          173.7
+          31.0,
+          55.0,
+          84.7,
+          111.3,
+          132.0,
+          155.3
         ],
         "runtime": [
-          0.3549,
-          0.6844,
-          0.9856,
-          0.8527,
-          0.9071,
-          1.0163
+          0.4389,
+          0.7672,
+          1.3012,
+          0.9382,
+          1.1303,
+          1.331
         ]
       },
       "gene_features": {
@@ -2541,11 +2643,11 @@
           199.3
         ],
         "runtime": [
-          0.0004,
+          0.0005,
           0.0007,
           0.001,
-          0.0013,
-          0.0016,
+          0.0012,
+          0.0015,
           0.0018
         ]
       }
@@ -2562,195 +2664,203 @@
     ],
     "algorithms": {
       "s2g": [
-        0.0106,
-        0.0151,
-        0.0231,
-        0.4037,
-        0.6635,
-        0.5795
+        0.0065,
+        0.0075,
+        0.0109,
+        0.7365,
+        0.7323,
+        0.7886
       ],
       "g2s": [
-        0.1008,
-        0.6946,
-        1.8296,
-        3.2169,
-        3.2886,
-        1.9099
+        0.0929,
+        0.4586,
+        0.1861,
+        0.9806,
+        1.0489,
+        1.1759
       ],
       "vote": [
-        0.1236,
-        0.5933,
-        1.1915,
-        4.5114,
-        5.0531,
-        4.6879
+        0.1155,
+        0.4936,
+        0.2471,
+        2.6129,
+        2.7825,
+        3.0409
       ],
       "score_vote": [
-        0.2148,
-        0.6988,
-        0.4759,
-        4.8813,
-        5.9065,
-        4.4323
+        0.1858,
+        0.5844,
+        0.4074,
+        3.5594,
+        3.7612,
+        4.2512
       ],
       "nir": [
-        0.0139,
-        0.0338,
-        0.574,
-        0.8429,
-        1.1417,
-        0.9365
+        0.0121,
+        0.0227,
+        0.0419,
+        0.9277,
+        0.9788,
+        1.0395
       ],
       "fast": [
-        0.0023,
-        0.0041,
-        0.007,
-        0.0213,
-        0.21,
-        0.559
+        0.0025,
+        0.0038,
+        0.0056,
+        0.0071,
+        0.0088,
+        0.011
       ],
       "by_chance": [
-        0.0002,
+        0.0003,
         0.0004,
-        0.0005,
-        0.0009,
-        0.0012,
-        0.0018
+        0.0006,
+        0.0011,
+        0.0013,
+        0.0014
       ],
       "atlasshift": [
-        0.0001,
-        0.0001,
         0.0002,
         0.0003,
-        0.0003,
-        0.0004
+        0.0004,
+        0.0005,
+        0.0006,
+        0.0007
       ],
       "cellbox": [
-        0.0565,
-        0.7698,
-        2.8935,
-        4.2863,
-        6.3572,
-        6.5717
+        0.0463,
+        0.0457,
+        0.0473,
+        0.0558,
+        0.0604,
+        0.1453
       ],
       "genie3": [
-        0.3538,
-        0.8015,
-        1.5622,
-        1.6262,
-        1.1933,
-        1.3654
+        0.3096,
+        0.5186,
+        0.8199,
+        1.0776,
+        1.1767,
+        1.2823
       ],
       "netdeconv": [
-        0.001,
-        0.0288,
-        0.0443,
-        0.0781,
-        0.0795,
-        0.3024
+        0.0008,
+        0.0013,
+        0.0022,
+        0.0034,
+        0.0046,
+        0.0063
       ],
       "ridge_cv": [
-        0.5282,
-        0.9721,
-        2.0971,
-        1.2648,
-        1.4192,
-        1.4521
+        0.0045,
+        0.0046,
+        0.006,
+        0.0074,
+        0.0097,
+        0.0116
       ],
       "cpa_lite": [
-        0.0259,
-        0.4807,
-        7.8093,
-        4.2282,
-        6.1413,
-        4.0346
+        0.0004,
+        0.0005,
+        0.0007,
+        0.001,
+        0.0012,
+        0.0016
       ],
       "arachne": [
+        0.0014,
+        0.0016,
         0.0023,
-        0.0047,
-        0.1173,
-        0.0319,
-        0.4832,
-        0.0512
+        0.0032,
+        0.0049,
+        0.0052
       ],
       "causalgrn": [
-        0.0023,
-        0.003,
-        0.0855,
-        1.273,
-        1.5398,
-        0.703
+        0.0017,
+        0.0022,
+        0.0031,
+        0.9157,
+        0.897,
+        0.9601
       ],
       "dmdgrn": [
-        0.001,
-        0.003,
-        0.0414,
-        0.3802,
-        0.1834,
-        0.3629
+        0.0011,
+        0.0013,
+        0.0015,
+        0.0023,
+        0.0026,
+        0.0034
       ],
       "deeprig": [
         0.0016,
-        0.0048,
-        0.0629,
-        0.074,
-        0.0406,
-        0.1386
+        0.0019,
+        0.0028,
+        0.0044,
+        0.0059,
+        0.0075
       ],
       "sfinn": [
-        0.001,
-        0.003,
-        0.0515,
-        0.0144,
-        0.0396,
-        0.4408
+        0.0011,
+        0.0013,
+        0.0014,
+        0.0017,
+        0.0022,
+        0.0024
       ],
       "notears": [
-        0.044,
-        0.0814,
-        1.0181,
-        1.8955,
-        1.3508,
-        1.0461
+        0.0183,
+        0.0363,
+        0.0577,
+        0.0772,
+        0.0839,
+        0.1739
       ],
       "inspre": [
-        0.0215,
-        0.0151,
-        0.0277,
-        0.0303,
-        0.0397,
-        0.0332
+        0.015,
+        0.0134,
+        0.0218,
+        0.0283,
+        0.03,
+        0.0294
+      ],
+      "llc_mean": [
+        0.0018,
+        0.0027,
+        0.004,
+        0.0053,
+        0.0074,
+        0.01
       ],
       "mean_difference": [
         0.0004,
-        0.0008,
-        0.0011,
-        0.0012,
+        0.0007,
+        0.0009,
+        0.0013,
         0.0015,
-        0.0019
+        0.0017
       ],
       "pearson": [
-        0.0004,
+        0.0005,
+        0.0006,
         0.0008,
-        0.0008,
-        0.0014,
-        0.0014,
-        0.0016
+        0.0012,
+        0.0013,
+        0.0018
       ],
       "grnboost": [
-        0.3549,
-        0.6844,
-        0.9856,
-        0.8527,
-        0.9071,
-        1.0163
+        0.4389,
+        0.7672,
+        1.3012,
+        0.9382,
+        1.1303,
+        1.331
       ],
       "gene_features": [
-        0.0004,
+        0.0005,
         0.0007,
         0.001,
-        0.0013,
-        0.0016,
+        0.0012,
+        0.0015,
         0.0018
       ]
     }
@@ -2769,48 +2879,48 @@
       "s2g": {
         "power": [
           97.9,
-          69.9,
-          63.5,
-          51.5,
-          46.2,
-          38.3,
-          39.3
+          62.7,
+          46.8,
+          45.9,
+          43.6,
+          31.0,
+          33.6
         ],
         "fdr": [
-          33.8,
-          65.9,
-          61.7,
-          63.6,
-          50.5,
-          64.8,
-          51.8
+          2.1,
+          41.4,
+          44.9,
+          54.3,
+          42.3,
+          56.6,
+          46.9
         ],
         "f1": [
-          0.768,
-          0.442,
-          0.471,
-          0.422,
-          0.477,
-          0.366,
-          0.429
+          0.979,
+          0.606,
+          0.505,
+          0.457,
+          0.495,
+          0.361,
+          0.41
         ],
         "total_errors": [
-          11.0,
-          46.3,
-          47.3,
-          53.3,
-          42.7,
-          69.0,
-          63.0
+          0.7,
+          19.3,
+          28.3,
+          39.3,
+          37.3,
+          55.3,
+          56.7
         ],
         "runtime": [
-          0.0061,
-          0.0123,
-          0.0118,
-          0.0106,
-          0.0083,
-          0.0117,
-          0.0097
+          0.0047,
+          0.0091,
+          0.0057,
+          0.0092,
+          0.0069,
+          0.0094,
+          0.0081
         ]
       },
       "g2s": {
@@ -2851,13 +2961,13 @@
           62.3
         ],
         "runtime": [
-          0.2508,
-          0.27,
-          0.2693,
-          0.2754,
-          0.278,
-          0.2769,
-          0.2627
+          0.2072,
+          0.2171,
+          0.2166,
+          0.215,
+          0.2157,
+          0.2124,
+          0.2201
         ]
       },
       "vote": {
@@ -2898,13 +3008,13 @@
           47.7
         ],
         "runtime": [
-          0.2452,
-          0.2868,
-          0.2824,
-          0.3047,
-          0.2963,
-          0.3184,
-          0.3399
+          0.2154,
+          0.2465,
+          0.2441,
+          0.2597,
+          0.2565,
+          0.2643,
+          0.2855
         ]
       },
       "score_vote": {
@@ -2945,13 +3055,13 @@
           57.0
         ],
         "runtime": [
-          0.3068,
-          0.3811,
-          0.391,
-          0.4094,
-          0.3947,
-          0.4571,
-          0.4607
+          0.2702,
+          0.3229,
+          0.3216,
+          0.3514,
+          0.3287,
+          0.3643,
+          0.3809
         ]
       },
       "nir": {
@@ -2992,60 +3102,60 @@
           55.3
         ],
         "runtime": [
-          0.0028,
-          0.0243,
-          0.0225,
-          0.0449,
-          0.0467,
-          0.0556,
-          0.0812
+          0.0026,
+          0.0182,
+          0.0178,
+          0.0349,
+          0.0331,
+          0.0406,
+          0.0552
         ]
       },
       "fast": {
         "power": [
-          8.3,
-          57.0,
-          32.3,
-          54.3,
-          41.1,
-          34.1,
-          47.8
+          83.3,
+          64.1,
+          52.4,
+          56.1,
+          50.1,
+          44.3,
+          47.5
         ],
         "fdr": [
-          91.7,
-          55.6,
-          65.1,
-          52.0,
-          54.2,
-          59.0,
-          46.7
+          16.7,
+          46.6,
+          42.0,
+          46.9,
+          43.3,
+          48.0,
+          42.9
         ],
         "f1": [
-          0.083,
-          0.499,
-          0.336,
-          0.508,
-          0.433,
-          0.372,
-          0.504
+          0.833,
+          0.582,
+          0.55,
+          0.545,
+          0.532,
+          0.478,
+          0.518
         ],
         "total_errors": [
-          29.3,
-          26.7,
-          38.7,
-          37.0,
-          44.3,
-          59.0,
-          53.7
+          5.3,
+          21.7,
+          26.0,
+          33.0,
+          36.3,
+          49.7,
+          51.0
         ],
         "runtime": [
-          0.0011,
-          0.0032,
+          0.0013,
           0.0029,
-          0.0044,
-          0.0044,
-          0.0054,
-          0.0061
+          0.003,
+          0.0042,
+          0.0042,
+          0.0046,
+          0.0055
         ]
       },
       "by_chance": {
@@ -3086,13 +3196,13 @@
           94.3
         ],
         "runtime": [
-          0.0002,
-          0.0003,
-          0.0003,
-          0.0003,
           0.0003,
           0.0004,
-          0.0004
+          0.0003,
+          0.0004,
+          0.0004,
+          0.0004,
+          0.0005
         ]
       },
       "atlasshift": {
@@ -3133,389 +3243,389 @@
           59.3
         ],
         "runtime": [
-          0.0001,
-          0.0001,
-          0.0001,
-          0.0001,
-          0.0001,
-          0.0001,
-          0.0001
+          0.0002,
+          0.0003,
+          0.0002,
+          0.0003,
+          0.0002,
+          0.0002,
+          0.0002
         ]
       },
       "cellbox": {
         "power": [
-          33.3,
-          41.3,
-          52.3,
-          38.1,
-          46.3,
-          47.6,
-          23.7
+          85.4,
+          71.4,
+          38.3,
+          65.8,
+          59.3,
+          48.1,
+          40.5
         ],
         "fdr": [
-          46.3,
-          57.3,
-          63.9,
-          44.8,
-          63.9,
+          14.6,
+          47.9,
           64.6,
-          73.7
+          52.1,
+          50.0,
+          55.4,
+          63.9
         ],
         "f1": [
-          0.366,
-          0.415,
-          0.427,
-          0.445,
-          0.373,
-          0.397,
-          0.249
+          0.854,
+          0.602,
+          0.368,
+          0.554,
+          0.542,
+          0.463,
+          0.381
         ],
         "total_errors": [
-          16.7,
-          27.3,
-          43.7,
-          34.0,
-          66.0,
-          73.7,
-          80.7
+          4.7,
+          22.3,
+          40.0,
+          37.0,
+          41.7,
+          57.0,
+          73.7
         ],
         "runtime": [
-          0.0586,
-          0.055,
-          0.0535,
-          0.0609,
-          0.0533,
-          0.0559,
-          0.052
+          0.0408,
+          0.0433,
+          0.0452,
+          0.0417,
+          0.0435,
+          0.0418,
+          0.0434
         ]
       },
       "genie3": {
         "power": [
-          66.6,
-          69.8,
-          83.0,
-          78.7,
-          86.6,
-          90.0,
-          89.6
+          31.3,
+          54.2,
+          42.2,
+          55.4,
+          42.8,
+          40.1,
+          42.3
         ],
         "fdr": [
-          93.4,
-          88.4,
-          87.5,
-          81.9,
-          83.1,
-          79.8,
-          77.4
+          68.7,
+          60.4,
+          60.4,
+          59.7,
+          63.9,
+          62.9,
+          62.3
         ],
         "f1": [
-          0.12,
-          0.199,
-          0.217,
-          0.292,
-          0.283,
-          0.33,
-          0.358
+          0.313,
+          0.458,
+          0.409,
+          0.466,
+          0.391,
+          0.386,
+          0.398
         ],
         "total_errors": [
-          153.7,
-          133.7,
-          182.3,
-          145.3,
-          189.0,
-          196.0,
-          197.0
+          22.0,
+          31.0,
+          37.0,
+          46.0,
+          57.3,
+          67.0,
+          78.0
         ],
         "runtime": [
-          0.5004,
-          0.4634,
-          0.4972,
-          0.506,
-          0.4715,
-          0.475,
-          0.4635
+          0.4066,
+          0.393,
+          0.3967,
+          0.4091,
+          0.3924,
+          0.3939,
+          0.4053
         ]
       },
       "netdeconv": {
         "power": [
-          20.9,
-          22.8,
-          27.7,
-          36.2,
+          45.8,
+          37.1,
+          33.5,
+          45.5,
+          43.4,
           31.8,
-          35.3,
-          29.0
+          42.0
         ],
         "fdr": [
-          78.7,
-          81.6,
-          74.0,
-          73.2,
+          54.2,
           72.9,
-          67.4,
-          74.2
+          68.7,
+          64.8,
+          60.9,
+          70.3,
+          62.5
         ],
         "f1": [
-          0.211,
-          0.202,
-          0.268,
+          0.458,
+          0.313,
+          0.323,
+          0.397,
+          0.412,
           0.307,
-          0.292,
-          0.339,
-          0.273
+          0.396
         ],
         "total_errors": [
-          26.3,
-          42.7,
-          46.3,
-          58.7,
-          64.3,
-          70.3,
-          90.3
+          17.3,
+          38.3,
+          42.0,
+          48.3,
+          52.7,
+          73.3,
+          76.7
         ],
         "runtime": [
-          0.0014,
-          0.0014,
-          0.0013,
-          0.0013,
-          0.0014,
-          0.0013,
-          0.0013
+          0.0009,
+          0.001,
+          0.001,
+          0.001,
+          0.0009,
+          0.001,
+          0.001
         ]
       },
       "ridge_cv": {
         "power": [
-          41.7,
-          25.5,
-          21.1,
-          28.9,
-          24.1,
-          31.8,
-          17.1
+          85.4,
+          60.2,
+          46.9,
+          64.0,
+          45.2,
+          44.3,
+          42.1
         ],
         "fdr": [
-          11.1,
-          38.0,
-          47.0,
-          32.1,
-          57.3,
-          51.0,
-          55.7
+          14.6,
+          56.3,
+          56.2,
+          53.5,
+          61.8,
+          59.0,
+          62.5
         ],
         "f1": [
-          0.537,
-          0.361,
-          0.299,
-          0.397,
-          0.287,
-          0.381,
-          0.242
+          0.854,
+          0.507,
+          0.453,
+          0.539,
+          0.413,
+          0.425,
+          0.396
         ],
         "total_errors": [
-          10.3,
-          20.7,
-          29.3,
-          30.3,
-          44.7,
+          4.7,
+          27.3,
+          34.3,
+          39.3,
           53.3,
-          59.7
+          61.7,
+          73.7
         ],
         "runtime": [
-          0.6517,
-          0.7068,
-          0.7002,
-          0.7247,
-          0.688,
-          0.7116,
-          0.686
+          0.0044,
+          0.0044,
+          0.0045,
+          0.0044,
+          0.0043,
+          0.0043,
+          0.0047
         ]
       },
       "cpa_lite": {
         "power": [
-          77.1,
-          68.9,
-          56.7,
-          61.8,
-          68.3,
-          74.6,
-          64.1
+          62.5,
+          61.4,
+          52.4,
+          59.9,
+          46.4,
+          46.6,
+          44.9
         ],
         "fdr": [
-          92.4,
-          87.2,
-          88.9,
-          86.1,
-          82.8,
-          79.8,
-          77.2
+          37.5,
+          55.2,
+          51.0,
+          56.2,
+          61.1,
+          56.8,
+          60.1
         ],
         "f1": [
-          0.138,
-          0.213,
-          0.185,
-          0.227,
-          0.274,
-          0.317,
-          0.335
+          0.625,
+          0.518,
+          0.506,
+          0.505,
+          0.422,
+          0.448,
+          0.422
         ],
         "total_errors": [
-          157.7,
-          129.3,
-          156.0,
-          155.3,
-          155.3,
-          171.3,
-          157.0
+          12.0,
+          26.7,
+          30.7,
+          41.7,
+          52.0,
+          58.7,
+          70.3
         ],
         "runtime": [
-          0.024,
-          0.0236,
-          0.026,
-          0.0242,
-          0.0246,
-          0.0237,
-          0.0243
+          0.0004,
+          0.0004,
+          0.0004,
+          0.0004,
+          0.0005,
+          0.0004,
+          0.0005
         ]
       },
       "arachne": {
         "power": [
-          10.4,
-          8.5,
-          11.3,
-          21.6,
-          13.5,
-          17.8,
-          11.0
+          18.8,
+          34.2,
+          15.8,
+          28.4,
+          20.2,
+          18.4,
+          14.6
         ],
         "fdr": [
-          87.1,
-          87.3,
-          77.2,
-          65.0,
-          77.2,
-          69.0,
-          74.6
+          68.3,
+          56.9,
+          71.1,
+          58.8,
+          67.2,
+          68.1,
+          72.8
         ],
         "f1": [
-          0.115,
-          0.101,
-          0.148,
-          0.263,
-          0.17,
-          0.225,
-          0.152
+          0.232,
+          0.379,
+          0.201,
+          0.336,
+          0.249,
+          0.233,
+          0.189
         ],
         "total_errors": [
-          27.0,
-          37.7,
-          38.0,
-          44.7,
-          54.7,
+          20.7,
+          28.3,
+          37.0,
+          41.7,
+          54.3,
           65.3,
-          70.7
+          73.0
         ],
         "runtime": [
-          0.0017,
-          0.0017,
-          0.0025,
-          0.0025,
-          0.0016,
-          0.002,
-          0.0018
+          0.0012,
+          0.0013,
+          0.0013,
+          0.0013,
+          0.0015,
+          0.0014,
+          0.0014
         ]
       },
       "causalgrn": {
         "power": [
-          18.8,
-          51.6,
-          45.3,
-          52.2,
-          49.5,
-          43.0,
-          45.9
+          64.6,
+          50.0,
+          50.0,
+          55.0,
+          55.1,
+          46.6,
+          49.2
         ],
         "fdr": [
-          81.2,
-          62.5,
-          57.3,
-          61.8,
-          58.3,
-          60.1,
-          59.2
+          35.4,
+          63.5,
+          53.1,
+          59.7,
+          53.5,
+          56.8,
+          56.4
         ],
         "f1": [
-          0.188,
-          0.434,
-          0.44,
-          0.441,
-          0.451,
-          0.414,
-          0.431
+          0.646,
+          0.422,
+          0.484,
+          0.465,
+          0.504,
+          0.448,
+          0.462
         ],
         "total_errors": [
-          29.0,
-          42.7,
-          48.3,
-          64.7,
-          68.3,
-          79.7,
-          93.7
+          21.7,
+          43.7,
+          47.0,
+          63.3,
+          65.3,
+          77.0,
+          91.0
         ],
         "runtime": [
-          0.0021,
-          0.0021,
-          0.0041,
-          0.0023,
+          0.0019,
+          0.0019,
           0.0018,
-          0.0024,
-          0.002
+          0.0018,
+          0.0018,
+          0.0018,
+          0.0019
         ]
       },
       "dmdgrn": {
         "power": [
-          35.4,
-          41.4,
-          39.0,
-          41.6,
-          35.4,
-          31.0,
-          32.4
+          66.6,
+          62.7,
+          53.5,
+          58.1,
+          51.2,
+          43.5,
+          43.3
         ],
         "fdr": [
-          54.9,
-          67.5,
-          62.9,
-          69.5,
-          70.2,
-          71.4,
-          71.5
+          29.6,
+          54.2,
+          50.0,
+          57.6,
+          56.9,
+          59.6,
+          61.4
         ],
         "f1": [
-          0.397,
-          0.364,
-          0.38,
-          0.352,
-          0.323,
-          0.298,
-          0.303
+          0.685,
+          0.53,
+          0.517,
+          0.49,
+          0.467,
+          0.419,
+          0.408
         ],
         "total_errors": [
-          23.0,
+          10.0,
+          26.0,
+          30.0,
           43.0,
-          49.0,
-          67.7,
-          73.3,
-          87.0,
-          98.7
+          47.7,
+          61.7,
+          71.7
         ],
         "runtime": [
+          0.0011,
+          0.0011,
+          0.0011,
           0.0012,
           0.0012,
-          0.0035,
-          0.0013,
-          0.001,
-          0.0013,
-          0.0013
+          0.0011,
+          0.0012
         ]
       },
       "deeprig": {
@@ -3556,13 +3666,13 @@
           93.7
         ],
         "runtime": [
-          0.0018,
-          0.0021,
-          0.0028,
-          0.0023,
-          0.002,
-          0.0023,
-          0.0023
+          0.0015,
+          0.0019,
+          0.0019,
+          0.0017,
+          0.0017,
+          0.0017,
+          0.0016
         ]
       },
       "sfinn": {
@@ -3603,60 +3713,60 @@
           88.0
         ],
         "runtime": [
+          0.0011,
           0.0012,
-          0.0015,
-          0.0023,
-          0.0013,
-          0.001,
+          0.0012,
+          0.0012,
+          0.0012,
           0.0012,
           0.0012
         ]
       },
       "notears": {
         "power": [
-          20.9,
-          32.8,
-          31.2,
-          40.8,
-          31.6,
-          29.6,
-          27.3
+          35.4,
+          55.6,
+          26.9,
+          43.7,
+          34.1,
+          33.1,
+          28.6
         ],
         "fdr": [
-          43.9,
-          47.6,
-          64.7,
-          51.0,
-          66.8,
+          60.8,
+          50.3,
+          72.2,
           66.6,
-          68.3
+          67.9,
+          68.9,
+          72.4
         ],
         "f1": [
-          0.291,
-          0.4,
-          0.328,
-          0.441,
-          0.322,
-          0.314,
-          0.293
+          0.372,
+          0.524,
+          0.273,
+          0.379,
+          0.33,
+          0.321,
+          0.279
         ],
         "total_errors": [
-          16.3,
-          23.0,
-          39.3,
-          37.0,
-          54.3,
-          66.3,
-          75.0
+          19.0,
+          23.3,
+          42.3,
+          52.0,
+          56.7,
+          70.0,
+          77.0
         ],
         "runtime": [
-          0.0197,
-          0.0267,
-          0.0733,
-          0.0543,
-          0.0465,
-          0.0687,
-          0.0523
+          0.0467,
+          0.0559,
+          0.0372,
+          0.0587,
+          0.0417,
+          0.0349,
+          0.0357
         ]
       },
       "inspre": {
@@ -3697,13 +3807,60 @@
           61.3
         ],
         "runtime": [
-          0.0086,
-          0.0103,
-          0.0258,
-          0.0152,
-          0.0262,
-          0.0246,
-          0.0229
+          0.0061,
+          0.0107,
+          0.018,
+          0.012,
+          0.0235,
+          0.0217,
+          0.0222
+        ]
+      },
+      "llc_mean": {
+        "power": [
+          31.3,
+          55.6,
+          33.6,
+          59.1,
+          40.1,
+          41.1,
+          45.7
+        ],
+        "fdr": [
+          68.7,
+          59.4,
+          68.8,
+          56.9,
+          66.0,
+          62.0,
+          59.3
+        ],
+        "f1": [
+          0.313,
+          0.469,
+          0.324,
+          0.498,
+          0.367,
+          0.395,
+          0.43
+        ],
+        "total_errors": [
+          22.0,
+          29.3,
+          42.7,
+          42.7,
+          57.3,
+          65.7,
+          68.0
+        ],
+        "runtime": [
+          0.0024,
+          0.002,
+          0.0021,
+          0.0021,
+          0.002,
+          0.0019,
+          0.0021
         ]
       },
       "mean_difference": {
@@ -3747,7 +3904,7 @@
           0.0005,
           0.0005,
           0.0005,
-          0.0006,
+          0.0005,
           0.0005,
           0.0005,
           0.0005
@@ -3791,60 +3948,60 @@
           84.3
         ],
         "runtime": [
-          0.0007,
+          0.0005,
+          0.0005,
+          0.0005,
           0.0005,
           0.0006,
-          0.0005,
-          0.0005,
           0.0005,
           0.0005
         ]
       },
       "grnboost": {
         "power": [
-          16.7,
-          21.4,
-          15.7,
-          40.0,
-          29.7,
-          30.6,
-          29.9
+          22.9,
+          41.3,
+          34.4,
+          48.4,
+          37.8,
+          38.1,
+          36.3
         ],
         "fdr": [
-          83.3,
-          84.4,
-          85.4,
-          70.8,
-          75.0,
-          71.7,
-          73.4
+          77.1,
+          69.8,
+          67.7,
+          64.6,
+          68.1,
+          64.7,
+          67.6
         ],
         "f1": [
-          0.167,
-          0.181,
-          0.151,
-          0.337,
-          0.271,
-          0.294,
-          0.281
+          0.229,
+          0.349,
+          0.333,
+          0.409,
+          0.345,
+          0.366,
+          0.343
         ],
         "total_errors": [
-          28.7,
-          47.7,
-          56.0,
-          63.0,
-          72.0,
-          80.7,
-          95.3
+          27.0,
+          40.7,
+          48.0,
+          60.0,
+          68.7,
+          76.3,
+          91.0
         ],
         "runtime": [
-          0.5366,
-          0.4757,
-          0.4683,
-          0.4969,
-          0.5085,
-          0.4823,
-          0.4887
+          0.5601,
+          0.5474,
+          0.5376,
+          0.5715,
+          0.5639,
+          0.5389,
+          0.5747
         ]
       },
       "gene_features": {
@@ -3885,12 +4042,12 @@
           97.7
         ],
         "runtime": [
-          0.0006,
-          0.0006,
+          0.0005,
           0.0006,
           0.0006,
           0.0005,
-          0.0006,
+          0.0005,
+          0.0005,
           0.0006
         ]
       }
@@ -3909,49 +4066,49 @@
     "algorithms": {
       "s2g": {
         "power": [
-          61.8,
-          43.2,
-          31.7,
-          39.1,
-          32.5,
-          39.6,
-          39.4
+          58.1,
+          38.6,
+          26.9,
+          31.6,
+          25.3,
+          33.2,
+          31.8
         ],
         "fdr": [
-          56.5,
-          71.2,
-          81.3,
-          78.7,
-          77.2,
-          75.9,
-          74.8
+          35.7,
+          57.4,
+          71.5,
+          68.5,
+          69.8,
+          66.4,
+          69.7
         ],
         "f1": [
-          0.497,
-          0.345,
-          0.233,
-          0.266,
-          0.267,
-          0.299,
-          0.303
+          0.61,
+          0.405,
+          0.277,
+          0.312,
+          0.275,
+          0.333,
+          0.31
         ],
         "total_errors": [
+          20.7,
+          30.3,
+          38.3,
+          35.3,
           37.0,
-          44.0,
-          58.7,
-          53.3,
-          49.7,
-          48.3,
-          47.0
+          34.7,
+          37.7
         ],
         "runtime": [
-          0.0111,
-          0.0104,
-          0.0109,
-          0.0093,
-          0.01,
-          0.0098,
-          0.0099
+          0.0252,
+          0.0058,
+          0.0076,
+          0.0077,
+          0.0075,
+          0.0065,
+          0.0068
         ]
       },
       "g2s": {
@@ -3992,13 +4149,13 @@
           44.0
         ],
         "runtime": [
-          0.3035,
-          0.3025,
-          0.3041,
-          0.2937,
-          0.3126,
-          0.3345,
-          0.3086
+          0.2189,
+          0.236,
+          0.2184,
+          0.222,
+          0.2306,
+          0.2242,
+          0.2313
         ]
       },
       "vote": {
@@ -4039,13 +4196,13 @@
           34.0
         ],
         "runtime": [
-          0.2799,
-          0.2874,
-          0.2886,
-          0.2939,
-          0.2891,
-          0.2982,
-          0.294
+          0.2441,
+          0.2614,
+          0.2459,
+          0.2481,
+          0.2562,
+          0.2503,
+          0.2571
         ]
       },
       "score_vote": {
@@ -4086,13 +4243,13 @@
           34.0
         ],
         "runtime": [
-          0.3543,
-          0.3749,
-          0.3806,
-          0.3697,
-          0.3736,
-          0.379,
-          0.3795
+          0.3107,
+          0.3289,
+          0.3403,
+          0.3199,
+          0.3436,
+          0.3233,
+          0.324
         ]
       },
       "nir": {
@@ -4133,60 +4290,60 @@
           35.7
         ],
         "runtime": [
-          0.0217,
-          0.0271,
-          0.0228,
-          0.0209,
-          0.0245,
-          0.0245,
-          0.0239
+          0.0167,
+          0.0172,
+          0.0181,
+          0.0174,
+          0.0171,
+          0.0181,
+          0.0177
         ]
       },
       "fast": {
         "power": [
-          53.3,
-          54.2,
-          29.4,
-          34.4,
-          26.4,
-          22.9,
-          26.3
+          63.2,
+          58.2,
+          37.8,
+          47.0,
+          33.7,
+          39.4,
+          42.4
         ],
         "fdr": [
-          52.0,
-          50.1,
-          70.5,
-          65.8,
-          73.7,
-          74.4,
-          72.0
+          34.5,
+          44.8,
+          61.8,
+          54.0,
+          61.5,
+          61.0,
+          57.5
         ],
         "f1": [
-          0.504,
-          0.519,
-          0.294,
-          0.34,
-          0.263,
-          0.241,
-          0.271
+          0.642,
+          0.565,
+          0.38,
+          0.462,
+          0.359,
+          0.39,
+          0.424
         ],
         "total_errors": [
-          28.7,
-          27.0,
-          38.7,
+          19.3,
+          24.0,
           34.3,
-          40.7,
-          37.0,
-          38.3
+          27.7,
+          33.7,
+          31.7,
+          30.7
         ],
         "runtime": [
-          0.003,
-          0.0035,
+          0.0031,
+          0.0029,
           0.0031,
           0.003,
-          0.0038,
-          0.0035,
-          0.0034
+          0.003,
+          0.0031,
+          0.003
         ]
       },
       "by_chance": {
@@ -4227,12 +4384,12 @@
           52.3
         ],
         "runtime": [
+          0.0004,
           0.0003,
           0.0003,
           0.0003,
           0.0003,
           0.0004,
-          0.0003,
           0.0003
         ]
       },
@@ -4274,388 +4431,388 @@
           70.0
         ],
         "runtime": [
-          0.0001,
-          0.0001,
-          0.0001,
-          0.0001,
-          0.0001,
-          0.0001,
-          0.0001
+          0.0002,
+          0.0002,
+          0.0002,
+          0.0002,
+          0.0002,
+          0.0002,
+          0.0002
         ]
       },
       "cellbox": {
         "power": [
-          27.1,
-          43.4,
-          31.4,
-          8.8,
-          37.3,
-          41.5,
-          29.2
+          65.8,
+          64.8,
+          31.3,
+          54.5,
+          32.5,
+          38.5,
+          38.5
         ],
         "fdr": [
-          66.4,
-          59.8,
-          75.7,
-          61.7,
-          81.2,
-          70.3,
-          64.4
+          44.8,
+          44.8,
+          72.9,
+          57.3,
+          71.9,
+          68.7,
+          67.7
         ],
         "f1": [
-          0.291,
-          0.377,
-          0.271,
-          0.136,
-          0.245,
-          0.312,
-          0.289
+          0.6,
+          0.595,
+          0.29,
+          0.478,
+          0.301,
+          0.345,
+          0.351
         ],
         "total_errors": [
-          37.3,
-          34.7,
-          47.7,
-          27.7,
-          62.7,
-          46.7,
-          37.0
+          24.0,
+          23.7,
+          42.7,
+          31.0,
+          42.0,
+          38.0,
+          38.3
         ],
         "runtime": [
-          0.0665,
-          0.0624,
-          0.0583,
-          0.0573,
-          0.0746,
-          0.0694,
-          0.0607
+          0.0433,
+          0.0441,
+          0.0604,
+          0.0447,
+          0.0432,
+          0.0428,
+          0.0487
         ]
       },
       "genie3": {
         "power": [
-          73.0,
-          89.9,
-          91.5,
-          93.7,
-          94.0,
-          94.7,
-          95.0
+          43.0,
+          41.4,
+          30.5,
+          35.8,
+          26.5,
+          32.2,
+          29.9
         ],
         "fdr": [
-          88.6,
-          89.5,
-          88.4,
-          89.7,
-          88.4,
-          89.6,
-          89.4
+          63.6,
+          63.5,
+          74.0,
+          71.9,
+          77.1,
+          74.0,
+          75.0
         ],
         "f1": [
-          0.194,
-          0.188,
-          0.206,
-          0.185,
-          0.207,
-          0.188,
-          0.191
+          0.394,
+          0.387,
+          0.281,
+          0.314,
+          0.246,
+          0.288,
+          0.272
         ],
         "total_errors": [
-          164.0,
-          216.0,
-          198.7,
-          218.3,
-          207.0,
-          215.7,
-          224.0
+          37.7,
+          37.0,
+          43.0,
+          40.7,
+          45.7,
+          41.7,
+          44.0
         ],
         "runtime": [
-          0.5516,
-          0.5105,
-          0.5361,
-          0.4988,
-          0.5636,
-          0.5778,
-          0.526
+          0.396,
+          0.3996,
+          0.4244,
+          0.4115,
+          0.4005,
+          0.4152,
+          0.4224
         ]
       },
       "netdeconv": {
         "power": [
-          31.4,
-          28.2,
-          21.8,
-          19.2,
-          22.7,
-          24.8,
-          24.6
+          43.8,
+          35.4,
+          29.2,
+          31.6,
+          26.4,
+          37.8,
+          27.0
         ],
         "fdr": [
-          74.0,
-          76.0,
-          81.2,
-          84.4,
-          80.2,
-          80.2,
-          79.2
+          63.2,
+          68.3,
+          75.0,
+          74.7,
+          77.1,
+          69.8,
+          77.1
         ],
         "f1": [
-          0.285,
-          0.259,
-          0.202,
-          0.172,
-          0.212,
-          0.22,
-          0.225
+          0.4,
+          0.334,
+          0.269,
+          0.28,
+          0.245,
+          0.335,
+          0.248
         ],
         "total_errors": [
-          44.0,
-          44.7,
-          47.7,
-          49.3,
-          48.0,
-          45.3,
-          46.7
+          35.3,
+          39.0,
+          43.7,
+          41.3,
+          45.0,
+          38.3,
+          44.0
         ],
         "runtime": [
-          0.0016,
-          0.0013,
-          0.0014,
-          0.0016,
-          0.0014,
-          0.0021,
-          0.0014
+          0.0011,
+          0.001,
+          0.001,
+          0.001,
+          0.0009,
+          0.001,
+          0.001
         ]
       },
       "ridge_cv": {
         "power": [
-          29.7,
-          44.0,
-          7.4,
-          11.5,
-          13.1,
-          15.6,
-          17.4
+          54.1,
+          61.1,
+          41.9,
+          43.2,
+          25.4,
+          41.2,
+          41.2
         ],
         "fdr": [
-          36.9,
-          35.7,
+          54.2,
+          47.9,
+          64.6,
           66.7,
-          58.9,
-          80.7,
-          51.3,
-          57.2
+          78.1,
+          66.7,
+          65.6
         ],
         "f1": [
-          0.391,
-          0.505,
-          0.121,
-          0.167,
-          0.148,
-          0.224,
-          0.246
+          0.495,
+          0.561,
+          0.384,
+          0.375,
+          0.235,
+          0.368,
+          0.374
         ],
         "total_errors": [
-          24.7,
-          21.3,
-          32.3,
-          27.3,
-          36.7,
-          27.7,
-          28.7
+          30.0,
+          25.7,
+          37.0,
+          36.3,
+          46.3,
+          36.3,
+          37.0
         ],
         "runtime": [
-          0.7675,
-          0.7844,
-          0.7408,
-          0.7689,
-          0.8104,
-          0.7932,
-          0.7628
+          0.0045,
+          0.0045,
+          0.0043,
+          0.0044,
+          0.0042,
+          0.0044,
+          0.0045
         ]
       },
       "cpa_lite": {
         "power": [
-          53.6,
-          79.8,
-          47.6,
-          67.9,
-          65.0,
-          68.4,
-          65.6
+          51.9,
+          58.2,
+          49.0,
+          34.8,
+          33.7,
+          37.1,
+          46.4
         ],
         "fdr": [
-          90.5,
-          88.4,
-          90.5,
-          90.0,
-          89.9,
-          89.7,
-          90.0
+          56.2,
+          50.0,
+          58.3,
+          72.9,
+          70.8,
+          69.8,
+          61.5
         ],
         "f1": [
-          0.161,
-          0.202,
-          0.157,
-          0.174,
-          0.174,
-          0.179,
-          0.173
+          0.474,
+          0.537,
+          0.45,
+          0.304,
+          0.313,
+          0.333,
+          0.421
         ],
         "total_errors": [
-          155.7,
-          176.7,
-          143.3,
-          170.3,
-          178.3,
-          168.3,
-          176.7
+          31.3,
+          27.0,
+          33.7,
+          40.0,
+          41.3,
+          38.3,
+          34.3
         ],
         "runtime": [
-          0.0348,
-          0.0257,
-          0.0286,
-          0.0284,
-          0.0306,
-          0.0291,
-          0.0248
+          0.0005,
+          0.0004,
+          0.0004,
+          0.0004,
+          0.0004,
+          0.0004,
+          0.0004
         ]
       },
       "arachne": {
         "power": [
-          13.7,
-          19.0,
-          7.2,
-          9.1,
-          8.4,
-          11.5,
-          11.4
+          19.7,
+          28.8,
+          9.6,
+          33.1,
+          14.3,
+          24.5,
+          24.7
         ],
         "fdr": [
-          75.7,
-          76.1,
-          77.8,
-          86.9,
-          85.0,
-          83.1,
-          88.2
+          70.7,
+          65.7,
+          81.9,
+          64.1,
+          78.7,
+          63.8,
+          74.9
         ],
         "f1": [
-          0.174,
-          0.209,
-          0.108,
-          0.104,
-          0.105,
-          0.135,
-          0.115
+          0.235,
+          0.312,
+          0.12,
+          0.339,
+          0.169,
+          0.286,
+          0.248
         ],
         "total_errors": [
-          35.3,
-          40.3,
+          35.0,
+          37.7,
+          36.0,
+          36.7,
+          39.0,
           34.0,
-          42.0,
-          39.3,
-          38.7,
-          48.7
+          45.0
         ],
         "runtime": [
           0.0016,
-          0.0025,
-          0.0022,
-          0.0027,
-          0.002,
-          0.0018,
-          0.0017
+          0.0014,
+          0.0013,
+          0.0014,
+          0.0014,
+          0.0014,
+          0.0014
         ]
       },
       "causalgrn": {
         "power": [
-          39.3,
-          54.4,
-          47.5,
-          44.7,
+          47.4,
+          54.7,
+          46.3,
+          51.5,
           39.8,
-          48.4,
-          33.2
+          57.5,
+          43.3
         ],
         "fdr": [
-          66.7,
-          53.1,
+          60.4,
+          53.2,
+          60.4,
           59.4,
-          64.6,
           65.6,
-          61.4,
-          71.9
+          54.1,
+          63.5
         ],
         "f1": [
-          0.36,
-          0.502,
-          0.438,
-          0.394,
+          0.431,
+          0.504,
+          0.427,
+          0.453,
           0.369,
-          0.429,
-          0.304
+          0.509,
+          0.396
         ],
         "total_errors": [
-          48.3,
+          46.0,
           44.0,
-          45.7,
-          45.7,
-          48.3,
-          44.7,
-          49.7
+          46.3,
+          44.0,
+          48.0,
+          42.7,
+          47.0
         ],
         "runtime": [
-          0.002,
-          0.0023,
-          0.0023,
-          0.0049,
-          0.0022,
-          0.0022,
-          0.002
+          0.0021,
+          0.0019,
+          0.0019,
+          0.0018,
+          0.0019,
+          0.0019,
+          0.0019
         ]
       },
       "dmdgrn": {
         "power": [
-          38.4,
-          36.3,
-          27.0,
-          19.5,
-          26.4,
-          31.2,
-          27.6
+          56.7,
+          59.9,
+          49.0,
+          37.4,
+          32.6,
+          49.8,
+          49.0
         ],
         "fdr": [
-          67.7,
-          68.7,
-          77.1,
-          84.4,
-          77.1,
-          75.0,
-          77.1
+          51.5,
+          49.0,
+          58.3,
+          70.9,
+          71.9,
+          60.4,
+          59.4
         ],
         "f1": [
-          0.351,
-          0.335,
-          0.248,
-          0.173,
-          0.245,
-          0.277,
-          0.25
+          0.522,
+          0.55,
+          0.45,
+          0.327,
+          0.302,
+          0.44,
+          0.443
         ],
         "total_errors": [
-          48.3,
-          49.0,
-          51.3,
-          52.0,
-          52.0,
-          49.0,
-          51.3
+          28.3,
+          26.3,
+          33.3,
+          39.0,
+          41.7,
+          32.7,
+          33.0
         ],
         "runtime": [
+          0.0013,
+          0.0013,
+          0.0013,
+          0.0011,
           0.0012,
-          0.0013,
           0.0012,
-          0.0037,
-          0.0013,
-          0.0013,
           0.0012
         ]
       },
@@ -4697,13 +4854,13 @@
           48.0
         ],
         "runtime": [
-          0.0033,
-          0.0024,
-          0.0021,
-          0.0032,
-          0.0025,
-          0.0021,
-          0.0021
+          0.0016,
+          0.0017,
+          0.0017,
+          0.0016,
+          0.0016,
+          0.0017,
+          0.0017
         ]
       },
       "sfinn": {
@@ -4744,60 +4901,60 @@
           46.0
         ],
         "runtime": [
-          0.002,
-          0.0013,
           0.0012,
-          0.0023,
-          0.0013,
-          0.0011,
+          0.0012,
+          0.0012,
+          0.0012,
+          0.0012,
+          0.0012,
           0.0012
         ]
       },
       "notears": {
         "power": [
-          24.8,
-          36.8,
+          47.8,
+          52.7,
           28.3,
-          30.4,
-          32.4,
+          36.2,
+          31.2,
           33.4,
-          32.6
+          37.8
         ],
         "fdr": [
-          63.5,
-          45.6,
-          74.1,
-          53.8,
-          69.5,
-          71.6,
-          64.5
+          58.9,
+          55.2,
+          74.4,
+          71.9,
+          69.6,
+          72.9,
+          68.8
         ],
         "f1": [
-          0.284,
-          0.408,
-          0.269,
-          0.364,
-          0.314,
-          0.306,
-          0.339
+          0.442,
+          0.483,
+          0.268,
+          0.316,
+          0.305,
+          0.299,
+          0.342
         ],
         "total_errors": [
-          33.7,
-          27.0,
-          41.7,
-          28.0,
+          33.0,
+          30.3,
+          42.0,
           39.7,
-          39.3,
-          34.3
+          39.7,
+          40.3,
+          38.7
         ],
         "runtime": [
-          0.075,
-          0.0405,
-          0.0347,
-          0.0529,
-          0.0695,
-          0.0718,
-          0.0332
+          0.022,
+          0.0457,
+          0.0228,
+          0.051,
+          0.0242,
+          0.0495,
+          0.0473
         ]
       },
       "inspre": {
@@ -4838,13 +4995,60 @@
           35.0
         ],
         "runtime": [
-          0.0107,
-          0.0138,
-          0.0451,
-          0.0191,
-          0.0314,
-          0.0328,
-          0.0196
+          0.0098,
+          0.0114,
+          0.0333,
+          0.0159,
+          0.0226,
+          0.0255,
+          0.015
+        ]
+      },
+      "llc_mean": {
+        "power": [
+          45.3,
+          54.7,
+          22.0,
+          40.5,
+          27.7,
+          28.3,
+          38.2
+        ],
+        "fdr": [
+          61.5,
+          53.1,
+          81.2,
+          68.8,
+          76.0,
+          77.1,
+          68.7
+        ],
+        "f1": [
+          0.416,
+          0.504,
+          0.202,
+          0.352,
+          0.257,
+          0.253,
+          0.344
+        ],
+        "total_errors": [
+          34.7,
+          29.0,
+          47.7,
+          37.7,
+          45.0,
+          44.0,
+          39.0
+        ],
+        "runtime": [
+          0.002,
+          0.0022,
+          0.0021,
+          0.002,
+          0.0024,
+          0.002,
+          0.0022
         ]
       },
       "mean_difference": {
@@ -4886,12 +5090,12 @@
         ],
         "runtime": [
           0.0005,
-          0.0006,
-          0.0006,
-          0.0006,
+          0.0005,
+          0.0005,
+          0.0005,
           0.0005,
           0.0006,
-          0.0006
+          0.0005
         ]
       },
       "pearson": {
@@ -4932,60 +5136,60 @@
           42.0
         ],
         "runtime": [
-          0.0006,
-          0.0006,
-          0.0006,
           0.0005,
           0.0005,
+          0.0005,
+          0.0007,
+          0.0005,
           0.0006,
-          0.0005
+          0.0006
         ]
       },
       "grnboost": {
         "power": [
-          22.3,
-          18.7,
-          25.5,
-          22.4,
-          15.7,
-          27.1,
-          18.5
+          43.0,
+          37.4,
+          29.3,
+          36.7,
+          26.4,
+          33.1,
+          32.3
         ],
         "fdr": [
-          81.3,
-          84.4,
-          78.1,
-          82.3,
-          86.5,
-          78.1,
-          84.4
+          63.6,
+          67.7,
+          75.0,
+          70.8,
+          77.1,
+          72.9,
+          72.9
         ],
         "f1": [
-          0.203,
-          0.17,
-          0.236,
-          0.197,
-          0.145,
-          0.242,
-          0.169
+          0.394,
+          0.346,
+          0.27,
+          0.324,
+          0.245,
+          0.297,
+          0.294
         ],
         "total_errors": [
-          50.3,
-          52.3,
-          49.7,
-          49.3,
-          54.0,
-          48.0,
-          51.3
+          42.3,
+          45.7,
+          48.7,
+          45.7,
+          51.3,
+          46.7,
+          47.7
         ],
         "runtime": [
-          0.5889,
-          0.5307,
-          0.5044,
-          0.5395,
-          0.5377,
-          0.5071,
-          0.5987
+          0.5628,
+          0.543,
+          0.5992,
+          0.5898,
+          0.618,
+          0.5901,
+          0.5822
         ]
       },
       "gene_features": {
@@ -5026,12 +5230,12 @@
           55.0
         ],
         "runtime": [
+          0.0005,
           0.0006,
           0.0006,
-          0.0006,
-          0.0006,
-          0.0006,
-          0.0006,
+          0.0005,
+          0.0005,
+          0.0005,
           0.0006
         ]
       }

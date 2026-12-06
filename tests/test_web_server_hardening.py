@@ -262,6 +262,31 @@ def test_a_download_that_does_not_exist_for_the_run_is_a_404_with_a_reason_not_a
         assert code == 404 and f".{fmt}" in json.loads(body)["error"]
 
 
+def test_an_archived_run_without_stored_text_gets_its_msmt_and_pert_rebuilt_from_x_and_u(base_url, monkeypatch):
+    """Sweep runs are archived with X and U but no .msmt / .pert text: the download used to be an HTTP 200 with a 0-byte body."""
+    sid = "iorn-dl-rebuild"
+    x = [[0.5, -0.25, 0.0], [0.0, 1.0, 0.125], [2.0, 0.0, -1.0]]
+    u = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]]
+    sim = {"run_id": sid, "num_genes": 3, "gene_names": ["G1", "G2", "G3"], "true_matrix": [[0, 1, 0], [0, 0, 1], [0, 0, 0]], "X": x, "U": u}
+    database.save_simulation_to_db(run_id=sid, sim_payload=sim, inferred_payload={"metrics": {}}, history_entry={"run_id": sid})
+    server.SIMULATION_RUN_STORE.pop(sid, None)
+    for fmt, matrix in (("msmt", x), ("pert", u)):
+        code, headers, body = request(f"{base_url}/api/download?format={fmt}&run_id={sid}")
+        assert code == 200 and body, f".{fmt} of an archived run must not be an empty file"
+        assert body.decode() == "".join("\t".join(f"{v:.6f}" for v in row) + "\n" for row in matrix)
+        assert headers["Content-Disposition"] == f'attachment; filename="{sid}.{fmt}"'
+
+
+def test_a_run_with_no_measurements_at_all_has_no_msmt_download_rather_than_an_empty_one(base_url):
+    sid = "iorn-dl-nodata"
+    sim = {"run_id": sid, "num_genes": 3, "gene_names": ["G1", "G2", "G3"], "true_matrix": [[0, 1, 0], [0, 0, 1], [0, 0, 0]]}
+    database.save_simulation_to_db(run_id=sid, sim_payload=sim, inferred_payload={"metrics": {}}, history_entry={"run_id": sid})
+    server.SIMULATION_RUN_STORE.pop(sid, None)
+    for fmt in ("msmt", "pert"):
+        code, _, body = request(f"{base_url}/api/download?format={fmt}&run_id={sid}")
+        assert code == 404 and f".{fmt}" in json.loads(body)["error"]
+
+
 def test_downloads_of_other_runs_are_not_answered_with_the_current_run(base_url, monkeypatch):
     """A run id that is not in memory used to get the studio's current run's file; archived runs are loaded, unknown ids are 404."""
     sid = "iorn-dl-test"

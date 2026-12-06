@@ -24,7 +24,24 @@ pytestmark = pytest.mark.live_server
 from _live import DOCS_SCREENSHOTS
 
 
+def _curated_runs_available() -> int:
+    """Runs of the curated corpus (best 15 per dynamics set) that this studio's archive holds; a new, empty studio has far fewer than 45."""
+    import json
+    import urllib.request
+    try:
+        with urllib.request.urlopen(f"{BASE_URL}/api/history?set=all&page=1&page_size=100", timeout=30) as resp:
+            data = json.load(resp)
+    except Exception:
+        return -1
+    rows = data.get("history")
+    return len(rows) if isinstance(rows, list) else -1
+
+
 def test_overall_stats_and_best15_restricted_archive():
+    n_curated = _curated_runs_available()
+    if 0 <= n_curated < 45:
+        import pytest
+        pytest.skip(f"needs an archive with the 45 curated runs (15 per dynamics set); this studio shows {n_curated} (a new studio is empty of them)")
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(viewport={"width": 1600, "height": 1100})
@@ -295,11 +312,13 @@ def test_overall_stats_and_best15_restricted_archive():
         assert page.is_visible("#canvas-hist-pert-timecourse")
         assert page.is_visible("#canvas-hist-pert-matrix")
 
-        # Verify every algorithm of the run is available in the inspector dropdown
-        alg_options = page.locator("#hist-detail-alg option")
-        print(f"Algorithm options in Tab 3 detail selector: {alg_options.count()}")
+        # Verify every algorithm of the run is available in the inspector dropdown. The selector lists all registered algorithms; the ones this run
+        # has no result for (a sweep run stores 18 of the 25) are disabled with a note, because picking them silently changed nothing.
+        alg_options = page.locator("#hist-detail-alg option:not([disabled])")
+        print(f"Algorithm options in Tab 3 detail selector: {alg_options.count()} usable of {page.locator('#hist-detail-alg option').count()}")
         run_algs = page.locator("#tbl-hist-alg-comparison tbody tr").count()
-        assert alg_options.count() == run_algs >= 18, f"Expected all {run_algs} algorithms of the run (>= 18) in the detail selector, got {alg_options.count()}"
+        assert alg_options.count() == run_algs >= 18, f"Expected all {run_algs} algorithms of the run (>= 18) usable in the detail selector, got {alg_options.count()}"
+        assert page.locator("#hist-detail-alg option[disabled]").count() == page.locator("#hist-detail-alg option").count() - run_algs
 
         # Toggle to 3x3 Shift Bar Grid
         print("Testing 3x3 Shift Bar Grid toggle...")
