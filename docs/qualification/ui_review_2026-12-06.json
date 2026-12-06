@@ -1,0 +1,4305 @@
+{
+ "url": "http://localhost:8098",
+ "rows": [
+  {
+   "tab": "wizard",
+   "action": "open tab 1",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_00_open.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "theme toggle from light (state and button label agree)",
+   "status": "ok",
+   "seconds": 1.8,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_01_toggled.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "theme toggle back (state and button label agree)",
+   "status": "ok",
+   "seconds": 1.8,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_02_toggled_back.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step pill 1",
+   "status": "ok",
+   "seconds": 1.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_pill1.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step pill 2",
+   "status": "ok",
+   "seconds": 1.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_pill2.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step pill 3",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_pill3.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step pill 4",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_pill4.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step pill 5",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_pill5.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step pill 6",
+   "status": "ok",
+   "seconds": 1.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_pill6.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "wizard Next",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "wizard Prev",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "Step Focus on",
+   "status": "ok",
+   "seconds": 1.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_focus_on.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "Step Focus off",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step banner action",
+   "status": "ok",
+   "seconds": 0.7,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-topology = power_law",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-topology = random",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-topology = hierarchical",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-topology = modular",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-topology = cascade",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-topology = feedforward",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-topology = lineage",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-topology = regulon",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-kinetics-engine = hill_nonlinear",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-kinetics-engine = cellbox_neural_ode",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-kinetics-engine = linear_jacobian",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-kinetics-engine = perturb_seq_counts",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-dynamics-preset = responsive",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-dynamics-preset = flat",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-dynamics-preset = oscillating",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-num-genes = 6",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-num-genes = 2000",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-num-genes = 16",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-kav = 1",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-kav = 5",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-kav = 1.8",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-ratio = 0",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-ratio = 1",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-ratio = 0.5",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-noise = 0",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-noise = 0.3",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-noise = 0.05",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-biovar = 0",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-biovar = 0.3",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-biovar = 0.0",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "seed = 7",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "seed = 0 (edge)",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "seed = 123456789 (edge)",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "algorithms: All",
+   "status": "ok",
+   "seconds": 1.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_alg_all.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "algorithms: Clear",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "algorithms: Thesis Core",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox s2g toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox g2s toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox vote toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox score_vote toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox cellbox toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox genie3 toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox netdeconv toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox ridge_cv toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox cpa_lite toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox atlasshift toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox nir toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox fast toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox by_chance toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox arachne toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox causalgrn toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox dmdgrn toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox deeprig toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox sfinn toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox notears toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox inspre toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox llc_mean toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox mean_difference toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox pearson toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox grnboost toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "checkbox gene_features toggle",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "algorithms: All again",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "Step 3-4: Simulate Only (16 genes)",
+   "status": "ok",
+   "seconds": 2.7,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_sim_only.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 3 view after simulate",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_step3_after_sim.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 4 view after simulate",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_step4_after_sim.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 3 view btn-gt-canvas",
+   "status": "ok",
+   "seconds": 1.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_btn-gt-canvas.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 3 view btn-gt-dot",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_btn-gt-dot.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 3 view btn-gt-neato",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_btn-gt-neato.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 3 view btn-gt-source",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_btn-gt-source.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "quick-node-select = 0",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_node_inspector.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "quick-node-select = 1",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "quick-node-select = 2",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "quick-node-select = 15",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "quick-edge-select = 1-3",
+   "status": "ok",
+   "seconds": 1.2,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_edge_inspector.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "quick-edge-select = 2-3",
+   "status": "ok",
+   "seconds": 1.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_edge_inspector.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 4 btn-pert-plot-line",
+   "status": "ok",
+   "seconds": 1.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_btn-pert-plot-line.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 4 btn-pert-plot-bar",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_btn-pert-plot-bar.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 4 btn-pert-plot-line",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_btn-pert-plot-line.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "select-pert-gene = 0",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "select-pert-gene = 1",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "select-pert-gene = 15",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "download links respond",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "Step 5-6: Resolve Only (all 25)",
+   "status": "ok",
+   "seconds": 6.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_resolved.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = vote",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = score_vote",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = s2g",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_alg_s2g.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = g2s",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = cellbox",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_alg_cellbox.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = genie3",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = netdeconv",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = ridge_cv",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = cpa_lite",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = atlasshift",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = nir",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = fast",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = by_chance",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_alg_by_chance.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = arachne",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = causalgrn",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = dmdgrn",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = deeprig",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = sfinn",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = notears",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = inspre",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_alg_inspre.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = llc_mean",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = mean_difference",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = pearson",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = grnboost",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 algorithm = gene_features",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 view btn-inf-canvas",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_btn-inf-canvas.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 view btn-inf-dot",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_btn-inf-dot.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 view btn-inf-neato",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_btn-inf-neato.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "step 6 full page",
+   "status": "ok",
+   "seconds": 0.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_step6_full.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "Simulate & Re-Engineer Network (all)",
+   "status": "ok",
+   "seconds": 6.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_full_run.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "Queue: Generate only",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "Queue: Generate + Infer",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "queue count = 2",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "Queue: Generate only x2",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "Open Modal",
+   "status": "ok",
+   "seconds": 1.2,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_modal.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "Close (Esc) key",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "wizard",
+   "action": "mode change while a job runs is refused in words",
+   "status": "ok",
+   "seconds": 1.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_busy_refusal.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-mode = insilico",
+   "status": "ok",
+   "seconds": 5.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_mode_insilico.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-mode = sos",
+   "status": "ok",
+   "seconds": 5.7,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_mode_sos.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-mode = benchmark_norman_2019_real_16tf",
+   "status": "ok",
+   "seconds": 8.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_mode_benchmark_norman_2019_real_16tf.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-mode = benchmark_dream4_10gene",
+   "status": "ok",
+   "seconds": 6.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_mode_benchmark_dream4_10gene.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "sim-mode = benchmark_replogle_2022_p53",
+   "status": "ok",
+   "seconds": 6.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t1_mode_benchmark_replogle_2022_p53.png"
+  },
+  {
+   "tab": "wizard",
+   "action": "back to in silico",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "open tab 2",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_00_open.png"
+  },
+  {
+   "tab": "sos",
+   "action": "dataset pill-ds-ecoli_sos",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_pill-ds-ecoli_sos.png"
+  },
+  {
+   "tab": "sos",
+   "action": "dataset pill-ds-norman_2019_real_16tf",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_pill-ds-norman_2019_real_16tf.png"
+  },
+  {
+   "tab": "sos",
+   "action": "dataset pill-ds-dream4_10gene",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_pill-ds-dream4_10gene.png"
+  },
+  {
+   "tab": "sos",
+   "action": "dataset pill-ds-replogle_2022_p53",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_pill-ds-replogle_2022_p53.png"
+  },
+  {
+   "tab": "sos",
+   "action": "dataset pill-ds-norman_2019_tf16",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_pill-ds-norman_2019_tf16.png"
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = vote",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = score_vote",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = cellbox",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = genie3",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = s2g",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = g2s",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = netdeconv",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = ridge_cv",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = cpa_lite",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = atlasshift",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = nir",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = fast",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = by_chance",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = arachne",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = causalgrn",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = dmdgrn",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = deeprig",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = sfinn",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = notears",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = inspre",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = llc_mean",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = mean_difference",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = pearson",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = grnboost",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-alg-select = gene_features",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "graph view btn-sos_true-canvas",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "graph view btn-sos_true-hier",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "graph view btn-sos_true-spring",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "graph view btn-sos_diff-canvas",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "graph view btn-sos_diff-hier",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "graph view btn-sos_diff-spring",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "btn-traj-mode-grid",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_btn-traj-mode-grid.png"
+  },
+  {
+   "tab": "sos",
+   "action": "btn-traj-mode-focus",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_btn-traj-mode-focus.png"
+  },
+  {
+   "tab": "sos",
+   "action": "sos-gene-select = recA",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-gene-select = lexA",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "sos-gene-select = rpoS",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "Enlarge",
+   "status": "ok",
+   "seconds": 1.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_enlarge.png"
+  },
+  {
+   "tab": "sos",
+   "action": "close enlarge (Esc)",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "sos",
+   "action": "Download Raw Data menu",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_raw_menu.png"
+  },
+  {
+   "tab": "sos",
+   "action": "pill-ds-ecoli_sos: Load Wrangled (Direct Inference)",
+   "status": "ok",
+   "seconds": 3.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_wrangled_pill-ds-ecoli_sos.png"
+  },
+  {
+   "tab": "sos",
+   "action": "pill-ds-ecoli_sos: Fit ODE Parameters & Simulate",
+   "status": "ok",
+   "seconds": 2.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_biophys_pill-ds-ecoli_sos.png"
+  },
+  {
+   "tab": "sos",
+   "action": "pill-ds-norman_2019_real_16tf: Load Wrangled (Direct Inference)",
+   "status": "ok",
+   "seconds": 3.2,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_wrangled_pill-ds-norman_2019_real_16tf.png"
+  },
+  {
+   "tab": "sos",
+   "action": "pill-ds-norman_2019_real_16tf: Fit ODE Parameters & Simulate",
+   "status": "ok",
+   "seconds": 3.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_biophys_pill-ds-norman_2019_real_16tf.png"
+  },
+  {
+   "tab": "sos",
+   "action": "pill-ds-dream4_10gene: Load Wrangled (Direct Inference)",
+   "status": "ok",
+   "seconds": 3.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_wrangled_pill-ds-dream4_10gene.png"
+  },
+  {
+   "tab": "sos",
+   "action": "pill-ds-dream4_10gene: Fit ODE Parameters & Simulate",
+   "status": "ok",
+   "seconds": 3.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_biophys_pill-ds-dream4_10gene.png"
+  },
+  {
+   "tab": "sos",
+   "action": "pill-ds-replogle_2022_p53: Load Wrangled (Direct Inference)",
+   "status": "ok",
+   "seconds": 3.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_wrangled_pill-ds-replogle_2022_p53.png"
+  },
+  {
+   "tab": "sos",
+   "action": "pill-ds-replogle_2022_p53: Fit ODE Parameters & Simulate",
+   "status": "ok",
+   "seconds": 2.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_biophys_pill-ds-replogle_2022_p53.png"
+  },
+  {
+   "tab": "sos",
+   "action": "pill-ds-norman_2019_tf16: Load Wrangled (Direct Inference)",
+   "status": "ok",
+   "seconds": 3.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_wrangled_pill-ds-norman_2019_tf16.png"
+  },
+  {
+   "tab": "sos",
+   "action": "pill-ds-norman_2019_tf16: Fit ODE Parameters & Simulate",
+   "status": "ok",
+   "seconds": 3.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t2_biophys_pill-ds-norman_2019_tf16.png"
+  },
+  {
+   "tab": "history",
+   "action": "open tab 3",
+   "status": "ok",
+   "seconds": 1.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_00_open.png"
+  },
+  {
+   "tab": "history",
+   "action": "Refresh Archive",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "archive-filter-type = all",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_filter_all.png"
+  },
+  {
+   "tab": "history",
+   "action": "archive-filter-type = everything",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_filter_everything.png"
+  },
+  {
+   "tab": "history",
+   "action": "archive-filter-type = responsive",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_filter_responsive.png"
+  },
+  {
+   "tab": "history",
+   "action": "archive-filter-type = flat",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_filter_flat.png"
+  },
+  {
+   "tab": "history",
+   "action": "archive-filter-type = oscillating",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_filter_oscillating.png"
+  },
+  {
+   "tab": "history",
+   "action": "archive-filter-type = random",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_filter_random.png"
+  },
+  {
+   "tab": "history",
+   "action": "archive-filter-type = power_law",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_filter_power_law.png"
+  },
+  {
+   "tab": "history",
+   "action": "archive-filter-type = hierarchical",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_filter_hierarchical.png"
+  },
+  {
+   "tab": "history",
+   "action": "archive-filter-type = modular",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_filter_modular.png"
+  },
+  {
+   "tab": "history",
+   "action": "archive-filter-type = overall_top15",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_filter_overall_top15.png"
+  },
+  {
+   "tab": "history",
+   "action": "archive-filter-type back to all",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "search 'iorn'",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "search nonsense",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "search with quote and %",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "search cleared",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "archive-page-size = 25",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "archive-page-size = 50",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "archive-page-size = 100",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "archive-page-size = 200",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "archive-page-size back to 25",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "pager Next page",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "pager Previous page",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "pager Last page",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "pager First page",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "+ Simulate Responsive",
+   "status": "ok",
+   "seconds": 3.7,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_Responsive.png"
+  },
+  {
+   "tab": "history",
+   "action": "+ Simulate Flat",
+   "status": "ok",
+   "seconds": 3.7,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_ulate Flat.png"
+  },
+  {
+   "tab": "history",
+   "action": "+ Simulate Oscillating",
+   "status": "ok",
+   "seconds": 3.7,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_scillating.png"
+  },
+  {
+   "tab": "history",
+   "action": "View Details (first row)",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_details.png"
+  },
+  {
+   "tab": "history",
+   "action": "hist-detail-alg = vote",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "hist-detail-alg = s2g",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "hist-detail-alg = g2s",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "hist-detail-alg = atlasshift",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "hist-detail-alg = notears",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "btn-hist_gt-canvas",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "btn-hist_gt-hier",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "btn-hist_gt-spring",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "btn-hist_diff-canvas",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "btn-hist_diff-hier",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "btn-hist_diff-spring",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "btn-hist-pert-mode-dual",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_-mode-dual.png"
+  },
+  {
+   "tab": "history",
+   "action": "btn-hist-pert-mode-bar",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_t-mode-bar.png"
+  },
+  {
+   "tab": "history",
+   "action": "btn-hist-pert-mode-timecourse",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_timecourse.png"
+  },
+  {
+   "tab": "history",
+   "action": "btn-hist-pert-mode-matrix",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_ode-matrix.png"
+  },
+  {
+   "tab": "history",
+   "action": "btn-toggle-alg-breakdown",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_breakdown.png"
+  },
+  {
+   "tab": "history",
+   "action": "Layered / Grid views",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "Open Settings & Edit in Studio",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t3_open_in_studio.png"
+  },
+  {
+   "tab": "history",
+   "action": "Open in Studio (row)",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "download .msmt link",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "GET /api/download?format=msmt&run_id=sweep-conn-random-ran-n16-k10-s220",
+   "status": "ok",
+   "seconds": 0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "GET /api/download?format=pert&run_id=sweep-conn-random-ran-n16-k10-s220",
+   "status": "ok",
+   "seconds": 0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "GET /api/download?format=dot&run_id=sweep-conn-random-ran-n16-k10-s220",
+   "status": "ok",
+   "seconds": 0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "GET /api/download?format=svg&run_id=sweep-conn-random-ran-n16-k10-s220",
+   "status": "ok",
+   "seconds": 0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "GET /api/download?format=msmt&run_id=sweep-conn-power_law-pow-n16-k10-s221",
+   "status": "ok",
+   "seconds": 0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "GET /api/download?format=pert&run_id=sweep-conn-power_law-pow-n16-k10-s221",
+   "status": "ok",
+   "seconds": 0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "GET /api/download?format=dot&run_id=sweep-conn-power_law-pow-n16-k10-s221",
+   "status": "ok",
+   "seconds": 0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "history",
+   "action": "GET /api/download?format=svg&run_id=sweep-conn-power_law-pow-n16-k10-s221",
+   "status": "ok",
+   "seconds": 0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "open tab 4",
+   "status": "ok",
+   "seconds": 1.2,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t4_00_open.png"
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-cell-line = 0.05",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-cell-line = 0.15",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-cell-line = 0.30",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-generator = mechanistic",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-generator = linear_sem",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-generator = nonlinear_scm",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-num-genes = 8",
+   "status": "ok",
+   "seconds": 0.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-num-genes = 12",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-num-genes = 16",
+   "status": "ok",
+   "seconds": 0.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-kav = 1.5",
+   "status": "ok",
+   "seconds": 0.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-kav = 1.8",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-kav = 2.2",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-perturbation = input",
+   "status": "ok",
+   "seconds": 0.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-perturbation = knockdown",
+   "status": "ok",
+   "seconds": 0.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-bystanders = 0",
+   "status": "ok",
+   "seconds": 0.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-bystanders = 1000",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "Re-Simulate Virtual Cell",
+   "status": "ok",
+   "seconds": 41.6,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t4_resim.png"
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-generator = all",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-generator = boolean",
+   "status": "ok",
+   "seconds": 1.8,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-generator = linear_sem",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-generator = mechanistic",
+   "status": "ok",
+   "seconds": 1.6,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-generator = nb_copula",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-generator = nonlinear_scm",
+   "status": "ok",
+   "seconds": 1.7,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-noise = all",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-noise = high",
+   "status": "ok",
+   "seconds": 1.5,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-noise = low",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-noise = medium",
+   "status": "ok",
+   "seconds": 1.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-pathway = all",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-pathway = cascade",
+   "status": "ok",
+   "seconds": 1.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-pathway = feedforward",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-pathway = lineage",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-pathway = regulon",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-pathway = replogle_like",
+   "status": "ok",
+   "seconds": 1.2,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-n_genes = all",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-n_genes = 50",
+   "status": "ok",
+   "seconds": 1.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-n_genes = 100",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-n_genes = 200",
+   "status": "ok",
+   "seconds": 1.2,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-mode = all",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-mode = input",
+   "status": "ok",
+   "seconds": 0.6,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-mode = knockdown",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-mode = knockout",
+   "status": "ok",
+   "seconds": 0.5,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-pairs = all",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-pairs = 0",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-pairs = 50",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-pairs = 100",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-selection = all",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-selection = effective",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-selection = full",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-selection = random",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-family = all",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-family = mechanistic",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-family = interventional",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-family = causal",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-family = dynamical",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-family = deep learning",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-compare = generator",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-compare = noise",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-compare = pathway",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-compare = n_genes",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-compare = mode",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-compare = pairs",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "Reset filters",
+   "status": "ok",
+   "seconds": 1.2,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t4_filters_reset.png"
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-generator = all",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-generator = mechanistic",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-generator = linear_sem",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-generator = nonlinear_scm",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-generator = nb_copula",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-generator = boolean",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-noise = low",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-noise = medium",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-noise = high",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-pathway = replogle_like",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-pathway = thesis",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-pathway = cascade",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-pathway = feedforward",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-pathway = lineage",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-pathway = regulon",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-mode = knockdown",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-mode = knockout",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-mode = input",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-selection = full",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-selection = effective",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-selection = random",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-selection = expressed",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-selection = hubs",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-source = preset",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-source = current",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-genes = 12",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-genes = 200",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-genes = 30",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-pairs = 0",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-pairs = 3",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-cells = 5",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-cells = 40",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-bystanders = 0",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcs-new-bystanders = 100",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "Simulate once (30 genes)",
+   "status": "ok",
+   "seconds": 16.6,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t4_simulate_once.png"
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-mode = knockdown",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-mode = knockout",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-mode = input",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-noise = lna",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-noise = sde",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-noise = legacy",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-preset = current",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-preset = replogle_like",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-preset = thesis",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-preset = cascade",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-preset = feedforward",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-preset = lineage",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-preset = regulon",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-selection = effective",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-selection = random",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-selection = expressed",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-selection = hubs",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-pairs = 0",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-pairs = 2",
+   "status": "ok",
+   "seconds": 0.5,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-perturbed = 0",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-perturbed = 5",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-cells = 20",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-cells = 100",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-measurement off",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "ps-measurement on",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "Realism report on an archive-opened network (refused with a reason)",
+   "status": "ok",
+   "seconds": 4.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t4_realism_refused.png"
+  },
+  {
+   "tab": "vcc",
+   "action": "Simulate Only on tab 1 (so that the network is a simulation)",
+   "status": "ok",
+   "seconds": 2.6,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "Realism report on a simulated network",
+   "status": "ok",
+   "seconds": 3.9,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t4_realism.png"
+  },
+  {
+   "tab": "vcc",
+   "action": "Download .h5ad (zip) of a simulated network",
+   "status": "ok",
+   "seconds": 0.5,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-target-select = 0",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-target-select = 1",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-target-select = 2",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-target-select = 3",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-target-select = 4",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-method-select = hill",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-method-select = linear",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-method-select = transfer",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-model-select = atlas_mean",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-model-select = atlas_calibrated",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-model-select = transpert_style",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "vcc",
+   "action": "vcc-model-select = pseudobulk_ridge",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "open tab 5",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t5_00_open.png"
+  },
+  {
+   "tab": "figures",
+   "action": "Re-Fetch Stats",
+   "status": "ok",
+   "seconds": 1.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t5_refetch.png"
+  },
+  {
+   "tab": "figures",
+   "action": "Historical Figures Gallery",
+   "status": "ok",
+   "seconds": 1.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t5_historical.png"
+  },
+  {
+   "tab": "figures",
+   "action": "source: Stored MATLAB .mat",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t5_matlab.png"
+  },
+  {
+   "tab": "figures",
+   "action": "source: Compute Live Python Sweep",
+   "status": "ok",
+   "seconds": 1.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t5_live_python.png"
+  },
+  {
+   "tab": "figures",
+   "action": "sel-overall-iot = 1",
+   "status": "ok",
+   "seconds": 3.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "sel-overall-iot = 1.5",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "sel-overall-iot = 2",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "sel-overall-iot = 3",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "sel-overall-iot = 5",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "sel-overall-std = 0",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "sel-overall-std = 0.001",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "sel-overall-std = 0.0025",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "sel-overall-std = 0.005",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "sel-overall-std = 0.01",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "source: Stored MATLAB .mat again",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "Overall Statistics",
+   "status": "ok",
+   "seconds": 1.2,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t5_overall.png"
+  },
+  {
+   "tab": "figures",
+   "action": "leaderboard sort column 0",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "leaderboard sort column 1",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "leaderboard sort column 2",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "leaderboard sort column 3",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "leaderboard sort column 4",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "leaderboard sort column 5",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "leaderboard sort column 6",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "leaderboard sort column 7",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "leaderboard sort column 8",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "leaderboard sort column 9",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "leaderboard sort column 10",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "figures",
+   "action": "leaderboard sort column 11",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "jobs",
+   "action": "open tab 6",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t6_00_open.png"
+  },
+  {
+   "tab": "jobs",
+   "action": "Refresh",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "jobs",
+   "action": "jobs-infer-target = run:iorn-762258",
+   "status": "ok",
+   "seconds": 0.3,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "jobs",
+   "action": "algorithms: All",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "jobs",
+   "action": "algorithms: None",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "jobs",
+   "action": "algorithms: Thesis Core",
+   "status": "ok",
+   "seconds": 0.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "jobs",
+   "action": "Queue inference (thesis core)",
+   "status": "ok",
+   "seconds": 1.1,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t6_queued.png"
+  },
+  {
+   "tab": "jobs",
+   "action": "wait for the queue to drain",
+   "status": "ok",
+   "seconds": 2.4,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": ""
+  },
+  {
+   "tab": "jobs",
+   "action": "Clear finished",
+   "status": "ok",
+   "seconds": 1.0,
+   "error": "",
+   "events": [],
+   "artefacts": [],
+   "shot": "shots/t6_cleared.png"
+  }
+ ]
+}
