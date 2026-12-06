@@ -9,6 +9,15 @@ Evidence: the scale run (`replogle_like`, seed 7, 500 / 1000 / 2000 genes; archi
 `iorn-846813`) and `scripts/audit_algorithms.py` (every algorithm in its own process: time, peak memory, accuracy; run
 at 200 genes, 2026-11-12). Results of runs made before these fixes stay in the archive as they were; re-run to compare.
 
+### Open (2026-12-06: CellGemma pathway analysis, `docs/results/CELLGEMMA_PATHWAYS_FINDINGS.md`)
+- [ ] **Analyse the CAR T and GPNMB CellGemma knockdown runs** (finished 2026-12-06, not analysed). Data: `data/downloads/cellgemma/pilot/cart_gpnmb.jsonl` (git-ignored): 66 genes (the union of the `extended`
+  node lists of `car_t_signaling` and `gpnmb_thyroid`), K562 decoder and control cell, one cell each; 66 generations with the knowledge-graph prompt (26 at the 8,192-token limit) and 66 with shuffled partners
+  (21 at the limit); the gene sets are in `~/.venvs/cellgemma/pilot/cart_sets.json` (outside the repo). Needs new code: `scripts/cellgemma_pathway_graphs.py` expects a measured Replogle reference per set
+  and these have none, so score the 25 algorithms against the curated case edges (`src/grn_sim/data/cases/*.tsv`, `supported` and `extended`, with their evidence tier) and OmniPath, as for the four pathway sets;
+  split the 66 genes back into the two networks; use the shuffled-partner predictions as the control and compare with the simulated screens of the same curated networks (median 6.9 to 7.8 x chance, best 11.7 to 15.9 x).
+  No new downloads, CPU only; fix the shuffle seeds per source so a re-run agrees exactly; regenerate `docs/results/cellgemma_pathways.*` and the page together and update the findings document
+  (the SciPlex-decoder drug run, `drugs_sciplex.jsonl`, 39 drugs, is the other unanalysed output; see its "Open" section).
+
 ### Open (2026-12-05: from the CellGemma inducer ranking, `docs/results/cellgemma_inducers.md`)
 - [ ] **Sign convention of nine algorithms on ACE screens is the opposite of the edge sign** (`s2g`, `g2s`, `vote`, `score_vote`, `mean_difference`, `sfinn`, `causalgrn`, `deeprig`, `dmdgrn`: 0.00-0.05 of their recovered true edges have the right sign; `nir`, `ridge_cv`, `inspre`, `llc_mean`, `notears`, `cellbox` are right). `orientation` declares only the matrix orientation, so a signed display of these edges would be inverted. The inducer ranking fixes the sign per algorithm on a separate random network; a declared sign convention (like `declare_output_orientation`) would do it once.
 - [ ] Propagating an inferred network linearly does not predict the Hill-kinetics effects on the CAR T networks even with the true edges (AUROC 0.77-0.82, measured effects 0.88): a nonlinear propagation is the next thing to try.

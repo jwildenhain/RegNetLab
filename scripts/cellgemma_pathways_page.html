@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      const sys = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      const resolved = (saved === "dark" || saved === "light") ? saved : sys;
+      document.querySelector('meta[name="color-scheme"]').content = resolved;
+      document.documentElement.setAttribute("data-theme", resolved);
+    } catch (e) {}
+  </script>
+  <title>CellGemma pathway graphs</title>
+  <!-- the stylesheet below is the one of GRN-Sim's web app (src/grn_sim/web/static/index.html), copied unchanged -->
+  <style>
+/*IORN_CSS*/
+  </style>
+  <style>
+    /* additions of this page only */
+    .lede { font-size: 13.5px; line-height: 1.6; color: var(--text-main); max-width: 130ch; }
+    .lede + .lede { margin-top: 8px; color: var(--text-muted); }
+    .headline { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 6px; }
+    .step-section { margin-bottom: 16px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 4px 0 12px; font-size: 11.5px; color: var(--text-muted); }
+    .controls label { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+    .controls select { width: auto; padding: 4px 8px; font-size: 11.5px; font-weight: 700; }
+    .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .chip { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 5px; background: rgba(56,189,248,0.15); color: var(--ink-blue); border: 1px solid rgba(56,189,248,0.35); }
+    .graph-stage.tall { height: 520px; }
+    .graph-stage .note { padding: 18px; font-size: 12px; color: var(--text-muted); text-align: center; max-width: 60ch; }
+    table.data-table td.num, table.data-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.data-table tr.clickable { cursor: pointer; }
+    table.data-table tr.baseline td { color: var(--text-muted); font-style: italic; }
+    .cat { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+    .cat.known { background: rgba(16,185,129,0.15); color: var(--ink-emerald); border-color: rgba(16,185,129,0.35); }
+    .cat.new { background: rgba(56,189,248,0.15); color: var(--ink-blue); border-color: rgba(56,189,248,0.35); }
+    .cat.false { background: rgba(239,68,68,0.15); color: var(--ink-red); border-color: rgba(239,68,68,0.35); }
+    .cat.related { background: rgba(245,158,11,0.15); color: var(--ink-amber); border-color: rgba(245,158,11,0.35); }
+    .cat.likely_false { background: var(--bg-card); color: var(--text-muted); }
+    .scroll { max-height: 380px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .foot { font-size: 11.5px; color: var(--text-muted); line-height: 1.6; }
+    .foot li { margin-left: 18px; margin-bottom: 4px; }
+    .ring-legend { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid #0284c7; vertical-align: -2px; }
+    :root[data-theme="dark"] .ring-legend { border-color: #38bdf8; }
+    @media (max-width: 1100px) { .two-col-grid { grid-template-columns: 1fr; } .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="brand-badge">GRN-Sim</span>
+        <div class="brand-title">
+          <h1>CellGemma pathway graphs</h1>
+          <p>Inferred edges vs OmniPath and the Replogle K562 measurements &middot; generated /*DATE*/</p>
+        </div>
+      </div>
+      <button class="btn btn-secondary" id="theme-btn" type="button" aria-label="Switch colour scheme">Light / dark</button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="panel step-section">
+      <div class="headline">/*TITLE*/</div>
+      <p class="lede">/*LEDE*/</p>
+      <p class="lede">/*DATA_NOTE*/</p>
+    </section>
+
+    <div class="nav-tabs step-section" id="tabs" role="tablist"></div>
+    <div id="pane"></div>
+
+    <section class="panel step-section">
+      <div class="panel-title" style="margin-bottom:8px;">Definitions and caveats</div>
+      <ul class="foot" id="notes"></ul>
+    </section>
+  </main>
+
+  <script id="data" type="application/json">/*DATA*/</script>
+  <script>
+/* ---- functions copied unchanged from GRN-Sim's web app (src/grn_sim/web/static/index.html), except where marked ---- */
+/*IORN_JS*/
+  </script>
+  <script>
+(() => {
+  'use strict';
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const R = D.res, ST = D.styles, CATS = R.categories;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const CAT_LABEL = { known: 'in OmniPath', related: 'reverse edge only', new: 'new, measured', false: 'contradicted', likely_false: 'unsupported' };
+  const REASON = {
+    db_signalling: 'OmniPath signalling edge', db_tf_target: 'OmniPath TF-target edge', db_signalling_tf_target: 'OmniPath signalling and TF-target edge',
+    tf_opposite: 'database TF-target edge has the opposite sign', no_effect: 'measured knockdown does not move the target (|z| < 1)',
+    opposite_effect: 'measured knockdown moves the target the other way (|z| >= 3)', reverse: 'OmniPath has only the reverse edge',
+    measured: 'measured knockdown moves the target in the predicted direction (|z| >= 3, also after removing its generic response)',
+    weak: 'knocked down in Replogle, effect weak or generic', untested: 'regulator not knocked down in Replogle, or target not measured',
+  };
+  const SRC_NAME = { cellgemma: 'CellGemma predicted knockdowns', measured: 'Replogle K562 measured knockdowns' };
+  const srcName = (s, X) => (X && X.label) || SRC_NAME[s] || s;     // drug sources carry their own label
+  const DRUGS = D.drugs || null;
+  const state = { set: Object.keys(R.sets)[0], drugSet: null, src: null, alg: null, gtView: null, infView: null, all: false };
+  const BIG = 30;   // above this many genes the circular canvas is unreadable (IoRN collapses graphs above 25 genes): start in the layered view
+  const W = 960, H = 624;
+
+  // ---------- colours (IoRN's theme colours) ----------
+  const tc = () => getThemeColors();
+
+  // ---------- 9-state comparison, the same rules as grn_sim.visualization.graph_export.compute_new_stats_9state ----------
+  const zeros = (n) => Array.from({ length: n }, () => new Array(n).fill(0));
+  function matrices(S, X, alg) {
+    const n = X.genes.length, p = {};
+    X.genes.forEach((g, i) => { p[g] = i; });
+    const P = zeros(n), T = zeros(n), NF = zeros(n), regs = X.regulators ? new Set(X.regulators) : null;   // partial screen: only edges of drugged regulators can be found
+    X.algorithms[alg].edges.slice(0, X.k).forEach((e) => { if (e[0] in p && e[1] in p) P[p[e[1]]][p[e[0]]] = e[2]; });
+    S.db.forEach((d) => {
+      if (d[0] in p && d[1] in p && d[0] !== d[1] && (!regs || regs.has(d[0]))) { const t = p[d[1]], r = p[d[0]]; T[t][r] = d[3] || (P[t][r] || 1); NF[t][r] = d[4]; }
+    });
+    return { n, T, P, NF };
+  }
+  function nineState(T, P) {
+    const n = T.length, a = zeros(n);
+    const c = { '+1': 0, '-1': 0, '+2': 0, '-2': 0, '+3': 0, '-3': 0, '+4': 0, '-4': 0, '0': 0 };
+    let trueEdges = 0, predEdges = 0;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const o = T[i][j], q = P[i][j];
+      if (o !== 0) trueEdges++;
+      if (q !== 0) predEdges++;
+      let s = 0;
+      if (o > 0 && q > 0) s = 1; else if (o < 0 && q < 0) s = -1;
+      else if (o > 0 && q === 0) s = 2; else if (o < 0 && q === 0) s = -2;
+      else if (o === 0 && q > 0) s = 3; else if (o === 0 && q < 0) s = -3;
+      else if (o > 0 && q < 0) s = 4; else if (o < 0 && q > 0) s = -4;
+      a[i][j] = s;
+      c[s === 0 ? '0' : (s > 0 ? '+' : '-') + Math.abs(s)]++;
+    }
+    const tpS = c['+1'] + c['-1'], err = c['+4'] + c['-4'], tpU = tpS + err, fn = c['+2'] + c['-2'], fp = c['+3'] + c['-3'];
+    const absent = n * n - trueEdges, r1 = (x) => Math.round(x * 10) / 10;
+    const power = trueEdges ? tpU / trueEdges * 100 : 0, fdr = predEdges ? fp / predEdges * 100 : 0, fpr = absent ? fp / absent * 100 : 0;
+    return { a, counts: c, stat: { power: r1(power), specificity: r1(100 - fpr), ppv: predEdges ? r1(100 - fdr) : 0, signed_ppv: tpU ? r1(tpS / tpU * 100) : 0,
+                                   fdr: r1(fdr), fpr: r1(fpr), fnr: r1(100 - power), errors: fp + fn + err } };
+  }
+
+  // ---------- graph objects in the format of IoRN's drawGraphOnCanvas ----------
+  function perturbedSet(S) { const s = new Set(); S.nodes.forEach((_, g) => { if (S.knocked_down[g] && S.measured[g]) s.add(g); }); return s; }
+  // genes perturbed in the selected data source: the drugged genes of a drug source, else the knocked-down genes measured in Replogle
+  function ringSet(S, X) { return X.regulators ? new Set(X.regulators) : perturbedSet(S); }
+  function pathwayGraph(S) {
+    const F = S.display_min_families, ids = [], idx = {};
+    const use = S.db.filter((d) => d[0] !== d[1] && d[4] >= F);
+    use.forEach((d) => { [d[0], d[1]].forEach((g) => { if (!(g in idx)) { idx[g] = ids.length; ids.push(g); } }); });
+    return {
+      ids, nodes: ids.map((g) => ({ label: S.nodes[g] })),
+      links: use.map((d) => {
+        const sg = d[3];
+        return { source_idx: idx[d[0]], target_idx: idx[d[1]], color: sg > 0 ? ST['1'].color : sg < 0 ? ST['-1'].color : ST['2'].color,
+                 style: 'solid', arrowhead: sg < 0 ? 'tee' : 'normal' };
+      }),
+      shown: use.length, total: S.db.filter((d) => d[0] !== d[1]).length,
+    };
+  }
+  function comparison(S, X, alg) {
+    const m = matrices(S, X, alg), ns = nineState(m.T, m.P), F = S.display_min_families;
+    const cat = {};
+    X.algorithms[alg].edges.slice(0, X.k).forEach((e) => { cat[e[0] + '>' + e[1]] = e; });
+    const keep = [], touched = new Set();
+    for (let i = 0; i < m.n; i++) for (let j = 0; j < m.n; j++) {
+      const code = ns.a[i][j];
+      if (!code || (Math.abs(code) === 2 && m.NF[i][j] < F)) continue;
+      keep.push([i, j, code]); touched.add(i); touched.add(j);
+    }
+    const ids = [...touched].sort((x, y) => x - y), idx = {};
+    ids.forEach((l, k) => { idx[l] = k; });
+    const links = keep.map(([i, j, code]) => {
+      const st = ST[String(code)];
+      return { source_idx: idx[j], target_idx: idx[i], color: st.color, style: st.style, arrowhead: st.arrowhead, code,
+               e: cat[X.genes[j] + '>' + X.genes[i]] || null };
+    });
+    return { ids: ids.map((l) => X.genes[l]), nodes: ids.map((l) => ({ label: S.nodes[X.genes[l]] })), links, counts: ns.counts, stat: ns.stat,
+             hiddenFN: (ns.counts['+2'] + ns.counts['-2']) - links.filter((l) => Math.abs(l.code) === 2).length };
+  }
+
+  // ---------- drawing (IoRN's functions; the ring on perturbed genes is the only addition) ----------
+  function ringPerturbed(canvas, graph, pos, pert) {
+    const ctx = canvas.getContext('2d');
+    graph.ids.forEach((g, k) => {
+      if (!pert.has(g) || !pos[k]) return;
+      ctx.save(); ctx.beginPath(); ctx.arc(pos[k].x, pos[k].y, 25, 0, Math.PI * 2);
+      ctx.lineWidth = 3; ctx.strokeStyle = tc().nodeSelStroke; ctx.stroke(); ctx.restore();
+    });
+  }
+  function drawCanvas(canvas, graph, pert, nodeStroke) {
+    canvas.width = W; canvas.height = H;
+    const pos = drawGraphOnCanvas(canvas, graph, { nodeStroke });
+    ringPerturbed(canvas, graph, pos, pert);
+  }
+  function markSvg(host, graph, pert) {
+    const names = new Set(graph.ids.filter((g) => pert.has(g)).map((g) => D.res.sets[state.set].nodes[g]));
+    host.querySelectorAll('g.node').forEach((n) => { const t = n.querySelector('title'); if (t && names.has(t.textContent)) n.classList.add('active-node'); });
+  }
+  function stage(id, hostHtml) { $(id).innerHTML = hostHtml; }
+  function viewBar(id, views, current, on) {
+    const bar = $(id); bar.classList.add('graph-view-bar');
+    bar.innerHTML = '<span class="gvb-label">Choose your view:</span>' + views.map(([v, label, tip]) =>
+      `<button type="button" class="btn btn-secondary btn-sm${v === current ? ' active' : ''}" data-view="${v}" title="${esc(tip)}">${label}</button>`).join('');
+    bar.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => on(b.dataset.view)));
+  }
+  const VIEWS = [['canvas', 'Canvas', 'Circular layout drawn on a canvas (IoRN canvas view)'],
+                 ['hier', 'Hierarchical', 'Layered layout, regulators on top (IoRN hierarchical view)'],
+                 ['grid', 'Grid', 'Compact grid, independent of edge direction (IoRN grid layout)'],
+                 ['source', 'Source', 'Graphviz DOT source of the view']];
+
+  function showGraph(stageId, view, graph, svgs, dot, pert, nodeStroke, what) {
+    const st = $(stageId);
+    st.innerHTML = '';
+    if (view === 'canvas') {
+      const c = document.createElement('canvas'); c.style.cssText = 'width:100%;height:100%;';
+      st.appendChild(c); drawCanvas(c, graph, pert, nodeStroke); return;
+    }
+    if (view === 'source') {
+      const pre = document.createElement('pre'); pre.className = 'mono-box'; pre.style.cssText = 'width:100%;height:100%;border:none;overflow:auto;';
+      pre.textContent = dot || ''; if (!dot) pre.textContent = what + ': no DOT source for this view.'; st.appendChild(pre); return;
+    }
+    const svg = svgs && svgs[view];
+    if (!svg) {
+      const d = document.createElement('div'); d.className = 'note';
+      d.textContent = svgs === undefined ? 'The layered and grid views are drawn for the five best algorithms of each data source; pick one of them, or use the canvas view.'
+        : 'More than 100 genes: as in GRN-Sim, only the canvas view is drawn.';
+      st.appendChild(d); return;
+    }
+    const host = document.createElement('div'); host.style.cssText = 'width:100%;height:100%;overflow:auto;padding:8px;'; host.innerHTML = svg;
+    st.appendChild(host); markSvg(host, graph, pert);
+    const el = host.querySelector('svg');
+    if (el && graph.nodes.length > BIG && el.viewBox && el.viewBox.baseVal && el.viewBox.baseVal.width) {   // big graph: natural size, scroll inside the stage
+      const vb = el.viewBox.baseVal;
+      el.style.cssText = `max-width:none;max-height:none;width:${Math.round(vb.width)}px;height:${Math.round(vb.height)}px;`;
+    }
+  }
+
+  // ---------- page ----------
+  function sets() { return Object.keys(R.sets); }
+  function curSet() { return R.sets[state.set]; }
+  function curSrc() { return curSet().sources[state.src]; }
+  function algOptions(X) {
+    const top = X.ranking.slice(0, 5), rest = X.ranking.slice(5).filter((k) => !R.random.includes(k)), rnd = X.ranking.filter((k) => R.random.includes(k) && !top.includes(k));
+    const o = (k) => `<option value="${k}"${k === state.alg ? ' selected' : ''}>${esc(R.labels[k] || k)}${R.random.includes(k) ? ' (baseline)' : ''}</option>`;
+    return `<optgroup label="Five best by AUPR">${top.map(o).join('')}</optgroup><optgroup label="Other algorithms">${rest.map(o).join('')}</optgroup><optgroup label="Random baselines">${rnd.map(o).join('')}</optgroup>`;
+  }
+
+  const DRUG_TAB = '__drugs__';
+  function buildTabs() {
+    $('tabs').innerHTML = sets().map((s) => `<button class="nav-tab${s === state.set ? ' active' : ''}" data-set="${s}" role="tab">${esc(R.sets[s].title)}</button>`).join('') +
+      (DRUGS ? `<button class="nav-tab${state.set === DRUG_TAB ? ' active' : ''}" data-set="${DRUG_TAB}" role="tab">Drugs as perturbations</button>` : '');
+    $('tabs').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { state.set = b.dataset.set; state.src = null; state.alg = null; state.gtView = null; state.infView = null; build(); }));
+  }
+
+  function build() {
+    if (state.set === DRUG_TAB) { buildDrugs(); return; }
+    const S = curSet(), srcs = Object.keys(S.sources);
+    if (!state.src || !(state.src in S.sources)) state.src = srcs[0];
+    const X = curSrc();
+    if (!state.alg || !(state.alg in X.algorithms) || X.algorithms[state.alg].error) state.alg = X.ranking[0];
+    buildTabs();
+    const pert = [...perturbedSet(S)].map((g) => S.nodes[g]);
+    $('pane').innerHTML = `
+      <div class="panel step-section">
+        <div class="panel-header"><div><div class="panel-title">${esc(S.title)} <span class="badge">${S.nodes.length} genes</span>
+          <span class="badge badge-emerald">${S.db.filter((d) => d[0] !== d[1]).length} OmniPath edges</span></div>
+          <div style="font-size:11px;color:var(--text-muted);">Knocked down and measured in Replogle K562 (${pert.length}): ${pert.length ? '' : 'none'}</div>
+          <div class="chips">${pert.map((g) => `<span class="chip">${esc(g)}</span>`).join('')}</div></div></div>
+        <div class="controls">
+          <label>Data source <select id="sel-src">${srcs.map((s) => `<option value="${s}"${s === state.src ? ' selected' : ''}>${esc(srcName(s, S.sources[s]))} (${S.sources[s].n_genes} genes${S.sources[s].regulators ? ', ' + S.sources[s].regulators.length + ' drugged' : ''})</option>`).join('')}</select></label>
+          <label>Algorithm <select id="sel-alg">${algOptions(X)}</select></label>
+          <span><span class="ring-legend"></span> <span id="ring-txt"></span></span>
+        </div>
+        <div class="two-col-grid">
+          <div class="panel">
+            <div class="panel-header"><div><div class="panel-title">Pathway graph (OmniPath) <span class="badge" id="gt-badge"></span></div>
+              <div style="font-size:11px;color:var(--text-muted);" id="gt-sub"></div></div><div class="graph-view-bar" id="gt-bar"></div></div>
+            <div class="graph-stage tall" id="gt-stage"></div>
+            <div style="margin-top:8px;font-size:11.5px;color:var(--text-muted);">
+              <span style="color:#10b981;font-weight:700;">&#9679; Activation (normal arrow)</span> &nbsp;&bull;&nbsp;
+              <span style="color:#ef4444;font-weight:700;">&#9679; Inhibition (tee arrow)</span> &nbsp;&bull;&nbsp;
+              <span style="color:#94a3b8;font-weight:700;">&#9679; Sign mixed or not annotated</span></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><div class="panel-title">9-state differential graph <span class="badge badge-emerald" id="alg-badge"></span></div>
+              <div style="font-size:11px;color:var(--text-muted);" id="inf-sub"></div></div><div class="graph-view-bar" id="inf-bar"></div></div>
+            <div class="graph-stage tall" id="inf-stage"></div>
+            <div class="legend-9state">
+              <div class="legend-item"><span class="legend-line" style="border-color:#10b981;border-top-style:solid;"></span> <b>+1</b> TP Activator</div>
+              <div class="legend-item"><span class="legend-line" style="border-color:#ef4444;border-top-style:solid;"></span> <b>-1</b> TP Inhibitor</div>
+              <div class="legend-item"><span class="legend-line" style="border-color:#94a3b8;border-top-style:solid;"></span> <b>+2</b> FN Missed (+)</div>
+              <div class="legend-item"><span class="legend-line" style="border-color:#fda4af;border-top-style:solid;"></span> <b>-2</b> FN Missed (-)</div>
+              <div class="legend-item"><span class="legend-line" style="border-color:#64748b;border-top-style:dotted;"></span> <b>+3</b> FP Activator</div>
+              <div class="legend-item"><span class="legend-line" style="border-color:#FA6378;border-top-style:dotted;"></span> <b>-3</b> FP Inhibitor</div>
+              <div class="legend-item"><span class="legend-line" style="border-color:#F5C491;border-top-style:dashed;"></span> <b>+4</b> Sign Err (+)</div>
+              <div class="legend-item"><span class="legend-line" style="border-color:#B7673C;border-top-style:dashed;"></span> <b>-4</b> Sign Err (-)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel step-section" style="padding:12px 16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div class="panel-title" style="font-size:13px;">Statistical summary of the top-${X.k} edges against OmniPath (8-metric ribbon)</div>
+          <span style="font-size:11.5px;color:var(--text-muted);" id="stat-sub"></span></div>
+        <div class="stat-grid" id="stat-grid"></div>
+      </div>
+      <div class="two-col-grid step-section">
+        <div class="panel">
+          <div class="panel-header"><div><div class="panel-title">Top algorithms <span class="badge">${X.ranking.length} ranked</span></div>
+            <div style="font-size:11px;color:var(--text-muted);">Ranked by AUPR against OmniPath; click a row or a bar to draw it</div></div>
+            <button class="btn btn-secondary btn-sm" id="btn-all"></button></div>
+          <div class="scroll"><table class="data-table" id="alg-table"></table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div><div class="panel-title">AUPR against chance, all algorithms</div>
+            <div style="font-size:11px;color:var(--text-muted);">1.0 = chance; dashed line = the best of 25 random rankings (95th percentile)</div></div></div>
+          <canvas id="canvas-bars" class="chart-canvas" width="720" height="560" style="width:100%;height:auto;"></canvas>
+        </div>
+      </div>
+      <div class="two-col-grid step-section">
+        <div class="panel">
+          <div class="panel-header"><div><div class="panel-title">Response matrix the algorithms were fitted on</div>
+            <div style="font-size:11px;color:var(--text-muted);" id="heat-sub"></div></div></div>
+          <canvas id="canvas-heat" class="chart-canvas" width="560" height="560" style="width:100%;height:auto;"></canvas>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div><div class="panel-title">Edges of the selected algorithm <span class="badge" id="edge-badge"></span></div>
+            <div style="font-size:11px;color:var(--text-muted);">Highest-ranked pairs first; effect = sign of the response in the fitted matrix</div></div></div>
+          <div class="scroll" style="max-height:560px;"><table class="data-table" id="edge-table"></table></div>
+        </div>
+      </div>`;
+    $('sel-src').addEventListener('change', (e) => { state.src = e.target.value; state.alg = null; build(); });
+    $('sel-alg').addEventListener('change', (e) => { state.alg = e.target.value; refresh(); });
+    $('btn-all').addEventListener('click', () => { state.all = !state.all; drawAlgTable(); });
+    drawGT();
+    refresh();
+  }
+
+  function drawGT() {
+    const S = curSet(), g = pathwayGraph(S), pert = ringSet(S, curSrc());
+    $('gt-badge').textContent = `${g.nodes.length} genes, ${g.shown} edges`;
+    $('gt-sub').textContent = g.shown < g.total ? `OmniPath edges supported by ${S.display_min_families} or more resource families (${g.shown} of ${g.total}); the analysis uses all ${g.total}` : `All ${g.total} OmniPath edges among the genes`;
+    const gv = S.views && S.views.gt;
+    const views = VIEWS.filter(([v]) => v !== 'source' || (gv && gv.dot));
+    const view = state.gtView || (g.nodes.length > BIG && gv && !gv.too_big ? 'hier' : 'canvas');
+    viewBar('gt-bar', views, view, (v) => { state.gtView = v; drawGT(); });
+    showGraph('gt-stage', view, g, gv && !gv.too_big ? gv : {}, gv && gv.dot, pert, null, 'Pathway graph');
+  }
+
+  function refresh() {
+    const S = curSet(), X = curSrc(), A = X.algorithms[state.alg], pert = ringSet(S, X);
+    $('ring-txt').textContent = X.regulators ? 'drugged gene (the first in-set target of a drug)' : 'knocked down and measured in Replogle';
+    const comp = comparison(S, X, state.alg);
+    $('alg-badge').textContent = R.labels[state.alg] || state.alg;
+    $('inf-sub').textContent = `${srcName(state.src, X)}: top-${X.k} edges of ${R.labels[state.alg] || state.alg} vs OmniPath` +
+      (comp.hiddenFN ? `; ${comp.hiddenFN} missed database edges with fewer than ${S.display_min_families} resource families are not drawn` : '');
+    const av = X.views && X.views[state.alg];
+    const views = VIEWS.filter(([v]) => v !== 'source' || (av && av.dot));
+    let view = state.infView || (comp.nodes.length > BIG && av && !av.too_big ? 'hier' : 'canvas');
+    if (!views.some(([v]) => v === view)) view = 'canvas';
+    viewBar('inf-bar', views, view, (v) => { state.infView = v; refresh(); });
+    showGraph('inf-stage', view, comp, av ? (av.too_big ? {} : av) : undefined, av && av.dot, pert, '#6366f1', 'Differential graph');
+    if (av && av.check) { const bad = Object.keys(av.check).filter((k) => av.check[k] !== comp.counts[k]); if (bad.length) console.warn('9-state counts differ from the Python build for', state.alg, bad); }
+    $('stat-sub').textContent = `Active algorithm: ${R.labels[state.alg] || state.alg}`;
+    const s = comp.stat, lbl = [['power', 'Power / Sens (%)'], ['specificity', 'Specificity (%)'], ['ppv', 'PPV (%)'], ['signed_ppv', 'Signed PPV (%)'], ['fdr', 'FDR (%)'], ['fpr', 'False Pos Rate (%)'], ['fnr', 'False Neg Rate (%)'], ['errors', 'Total Errors']];
+    $('stat-grid').innerHTML = lbl.map(([k, l]) => `<div class="stat-card"><div class="stat-val"${k === 'errors' ? ' style="color:var(--accent-amber);"' : ''}>${s[k]}</div><div class="stat-lbl">${l}</div></div>`).join('');
+    drawAlgTable(); drawBars(); drawHeat(); drawEdges();
+  }
+
+  function drawAlgTable() {
+    const S = curSet(), X = curSrc(), keys = state.all ? X.ranking : X.ranking.slice(0, 5);
+    $('btn-all').textContent = state.all ? 'Show top 5' : `Show all ${X.ranking.length}`;
+    const f2 = (v) => (v === null || v === undefined || Number.isNaN(v) ? '-' : v.toFixed(2));
+    const row = (k) => {
+      const a = X.algorithms[k], c = a.composition;
+      return `<tr class="clickable${k === state.alg ? ' selected-row' : ''}${R.random.includes(k) ? ' baseline' : ''}" data-alg="${k}"><td class="num">${a.rank}</td>
+        <td>${esc(R.labels[k] || k)}${R.random.includes(k) ? ' (baseline)' : ''}${a.seeds > 1 ? ` <span title="mean of ${a.seeds} training seeds; AUPR of the single seeds ${a.seed_aupr_lift_range ? a.seed_aupr_lift_range.join(' to ') : ''}">&#9432;</span>` : ''}</td>
+        <td class="num">${f2(a.auroc)}</td><td class="num">${f2(a.aupr_lift)}</td><td class="num">${a.hits_at_k} (${X.expected_hits.toFixed(1)})</td><td class="num">${a.p_hits.toFixed(3)}</td>
+        <td class="num" title="in OmniPath / reverse only / new / contradicted / unsupported">${CATS.map((q) => c[q]).join(' / ')}</td>${shuf ? `<td class="num" title="${a.shuffled ? a.shuffled.n + ' shuffles of which gene each drug acts on; hits in the top ' + X.k + ': mean ' + a.shuffled.hits_mean + ', max ' + a.shuffled.hits_max : ''}">${a.shuffled ? f2(a.shuffled.aupr_lift_mean) + ' (' + f2(a.shuffled.aupr_lift_max) + ')' : '-'}</td>` : ''}</tr>`;
+    };
+    const ch = X.chance_composition, shuf = !!X.shuffle_best_aupr_lift;
+    $('alg-table').innerHTML = `<thead><tr><th class="num">#</th><th>Algorithm</th><th class="num">AUROC</th><th class="num">AUPR &times;</th><th class="num">Known in top ${X.k} (exp.)</th><th class="num">p</th><th class="num">known / rev / new / false / unsupp.</th>${shuf ? '<th class="num" title="same responses, each drug attributed to a random gene of the set">AUPR &times; with shuffled targets: mean (max)</th>' : ''}</tr></thead><tbody>${keys.map(row).join('')}
+      <tr class="baseline"><td></td><td>best of 25 random rankings, 95th percentile</td><td></td><td class="num">${f2(X.null_best_aupr_lift_95)}</td><td class="num">${X.null_best_hits_95.toFixed(0)}</td><td></td><td></td></tr>
+      <tr class="baseline"><td></td><td>random pairs</td><td class="num">0.50</td><td class="num">1.00</td><td class="num">${X.expected_hits.toFixed(1)}</td><td></td><td class="num">${CATS.map((q) => (X.k * ch[q]).toFixed(1)).join(' / ')}</td>${shuf ? '<td></td>' : ''}</tr>
+      ${shuf ? `<tr class="baseline"><td></td><td>best of the ${R.algorithms.length - R.random.length} non-baseline algorithms, per shuffle</td><td></td><td class="num" colspan="2">${X.shuffle_best_aupr_lift.map((v) => (v === null ? '-' : v.toFixed(2))).join(', ')}</td><td></td><td></td><td></td></tr>` : ''}</tbody>`;
+    $('alg-table').querySelectorAll('tr[data-alg]').forEach((r) => r.addEventListener('click', () => { state.alg = r.dataset.alg; $('sel-alg').value = state.alg; refresh(); }));
+  }
+
+  let barRows = [];
+  function drawBars() {
+    const X = curSrc(), cv = $('canvas-bars'), ctx = cv.getContext('2d'), t = tc();
+    const keys = X.ranking, rowH = 20, pad = { l: 150, r: 24, t: 24, b: 24 };
+    cv.height = pad.t + pad.b + keys.length * rowH; cv.width = 720;
+    ctx.fillStyle = t.stageBg; ctx.fillRect(0, 0, cv.width, cv.height);
+    const vals = keys.map((k) => X.algorithms[k].aupr_lift || 0), max = Math.max(1.2, X.null_best_aupr_lift_95 * 1.1, ...vals) , x0 = pad.l, xw = cv.width - pad.l - pad.r;
+    const xs = (v) => x0 + v / max * xw;
+    ctx.font = '10.5px Inter, sans-serif'; ctx.textBaseline = 'middle';
+    ctx.strokeStyle = t.grid; ctx.fillStyle = t.textMuted; ctx.textAlign = 'center';
+    for (let v = 0; v <= max; v += 0.5) { ctx.beginPath(); ctx.moveTo(xs(v), pad.t - 4); ctx.lineTo(xs(v), cv.height - pad.b); ctx.stroke(); ctx.fillText(v.toFixed(1), xs(v), cv.height - pad.b + 12); }
+    barRows = [];
+    keys.forEach((k, i) => {
+      const y = pad.t + i * rowH, v = vals[i], base = R.random.includes(k);
+      ctx.fillStyle = t.textMain; ctx.textAlign = 'right'; ctx.globalAlpha = base ? 0.6 : 1;
+      ctx.fillText((R.labels[k] || k).slice(0, 24), x0 - 6, y + rowH / 2); ctx.globalAlpha = 1;
+      ctx.fillStyle = base ? t.textMuted : (v > X.null_best_aupr_lift_95 ? '#10b981' : '#38bdf8');
+      drawRoundRect(ctx, x0, y + 3, Math.max(1, xs(v) - x0), rowH - 6, 3); ctx.fill();
+      if (k === state.alg) { ctx.strokeStyle = t.nodeSelStroke; ctx.lineWidth = 2; drawRoundRect(ctx, x0 - 1, y + 2, Math.max(3, xs(v) - x0 + 2), rowH - 4, 4); ctx.stroke(); ctx.lineWidth = 1; }
+      ctx.fillStyle = t.textMuted; ctx.textAlign = 'left'; ctx.fillText(v.toFixed(2), xs(v) + 5, y + rowH / 2);
+      barRows.push([y, y + rowH, k]);
+    });
+    ctx.save(); ctx.setLineDash([2, 3]); ctx.strokeStyle = t.textMuted; ctx.beginPath(); ctx.moveTo(xs(1), pad.t - 4); ctx.lineTo(xs(1), cv.height - pad.b); ctx.stroke();
+    ctx.setLineDash([6, 4]); ctx.strokeStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(xs(X.null_best_aupr_lift_95), pad.t - 4); ctx.lineTo(xs(X.null_best_aupr_lift_95), cv.height - pad.b); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = t.textMuted; ctx.textAlign = 'left'; ctx.fillText('chance', xs(1) + 3, 10); ctx.fillStyle = '#ef4444'; ctx.fillText('best of 25 random', xs(X.null_best_aupr_lift_95) + 3, 10);
+    cv.onclick = (ev) => { const r = cv.getBoundingClientRect(), y = (ev.clientY - r.top) * (cv.height / r.height); const hit = barRows.find((b) => y >= b[0] && y < b[1]); if (hit) { state.alg = hit[2]; $('sel-alg').value = state.alg; refresh(); } };
+  }
+
+  function drawHeat() {
+    const S = curSet(), X = curSrc(), cv = $('canvas-heat');
+    cv.width = 560; cv.height = 560;
+    $('heat-sub').textContent = X.regulators ? `Rows: drugged gene (empty rows were not drugged), columns: responding gene; the drug responses of one target are averaged and centred on all drugs; the diagonal is the assumed knockdown of the target (see notes)`
+      : 'Rows: knockdown, columns: responding gene; green = up, red = down (IoRN expression heatmap)';
+    drawExpressionHeatmap(X.matrix, X.genes.map((g) => S.nodes[g]), 'canvas-heat', X.regulators ? `${X.regulators.length} drugged genes (rows) x ${X.n_genes} responses; own entry set` : `${srcName(state.src, X)}: ${X.n_genes} x ${X.n_genes}`);
+  }
+
+  function drawEdges() {
+    const S = curSet(), X = curSrc(), A = X.algorithms[state.alg], rows = A.edges.slice(0, X.k);
+    $('edge-badge').textContent = `${rows.length} edges`;
+    const z = (i, j) => { const r = S.z[String(i)]; return r && r[j] !== null && r[j] !== undefined ? r[j] : null; };
+    const m = matrices(S, X, state.alg), ns = nineState(m.T, m.P), p = {}; X.genes.forEach((g, i) => { p[g] = i; });
+    $('edge-table').innerHTML = '<thead><tr><th class="num">#</th><th>Regulator &rarr; target</th><th>Effect</th><th>IoRN state</th><th>Class</th><th class="num">Measured z</th><th>Why</th></tr></thead><tbody>' +
+      rows.map((e, r) => {
+        const code = ns.a[p[e[1]]][p[e[0]]], zz = z(e[0], e[1]);
+        return `<tr><td class="num">${r + 1}</td><td>${esc(S.nodes[e[0]])} &rarr; ${esc(S.nodes[e[1]])}</td><td>${e[2] > 0 ? 'activation' : 'inhibition'}</td>
+          <td title="${esc(ST[String(code)] ? ST[String(code)].label : '')}">${code > 0 ? '+' : ''}${code}</td><td><span class="cat ${CATS[e[3]]}">${CAT_LABEL[CATS[e[3]]]}</span></td>
+          <td class="num">${zz === null ? '-' : zz}</td><td style="font-size:11px;color:var(--text-muted);">${esc(REASON[e[4]] || e[4])}</td></tr>`;
+      }).join('') + '</tbody>';
+  }
+
+
+  // ---------- Drugs as perturbations ----------
+  const linkify = (t) => esc(t).replace(/(https?:\/\/[^\s;]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">link</a>');
+  const REFNAME = { cellgemma: 'CellGemma-predicted knockdowns (K562 decoder)', measured: 'Replogle K562 measured knockdowns' };
+  const DECNAME = { tahoe: 'A549 cells, tahoe decoder', k562: 'K562 cells, k562 decoder' };
+  function retrievalCell(e) {
+    if (!e) return '<td class="num" style="color:var(--text-muted);">-</td>';
+    const top = e.norm_rank <= 0.1;
+    return `<td class="num" title="best-matching true target ${esc(e.best_target)} (rho ${e.rho}); closest candidates: ${esc(e.top.join(', '))}"${top ? ' style="color:var(--ink-emerald);font-weight:700;"' : ''}>${e.rank}/${e.candidates}</td>`;
+  }
+  function buildDrugs() {
+    buildTabs();
+    const decs = Object.keys(DRUGS.decoders), setIds = Object.keys(DRUGS.sets);
+    const f2 = (v) => (v === null || v === undefined || Number.isNaN(v) ? '-' : Number(v).toFixed(2));
+    const sumRows = [];
+    setIds.forEach((sid) => Object.entries(DRUGS.sets[sid].summary).forEach(([key, v]) => {
+      const [dec, ref] = key.split('/');
+      sumRows.push(`<tr><td>${esc(DRUGS.sets[sid].title)}</td><td>${esc(DECNAME[dec] || dec)}</td><td>${esc(REFNAME[ref] || ref)}</td><td class="num">${v.drugs}</td>
+        <td class="num">${v.mean_norm_rank.toFixed(3)}</td><td class="num">${v.null_mean.toFixed(3)}</td><td class="num">${v.p.toFixed(4)}</td><td class="num">${v.top1} / ${v.top3}</td></tr>`);
+    }));
+    const infRows = [];
+    sets().forEach((sid) => Object.entries(R.sets[sid].sources).filter(([k]) => k.startsWith('drug_')).forEach(([k, X]) => {
+      const a = X.algorithms[X.ranking[0]], sb = X.shuffle_best_aupr_lift.filter((v) => v !== null);
+      infRows.push(`<tr class="clickable" data-set="${sid}" data-src="${k}"><td>${esc(R.sets[sid].title)}</td><td>${esc(srcName(k, X))}</td><td class="num">${X.regulators.length}</td><td class="num">${X.pairs}</td><td class="num">${X.db_edges}</td>
+        <td>${esc(R.labels[X.ranking[0]] || X.ranking[0])}</td><td class="num">${f2(a.aupr_lift)}</td><td class="num">${a.hits_at_k} (${X.expected_hits.toFixed(1)})</td>
+        <td class="num">${f2(X.null_best_aupr_lift_95)}</td><td class="num">${sb.length ? f2(sb.reduce((x, y) => x + y, 0) / sb.length) + ' (' + f2(Math.max(...sb)) + ')' : '-'}</td></tr>`);
+    }));
+    const dRows = DRUGS.table.map((d) => {
+      const cells = [];
+      d.pathways.split(',').forEach((sid) => {
+        const rec = DRUGS.sets[sid] && DRUGS.sets[sid].drugs[d.drug];
+        const tg = rec ? Object.values(rec)[0].targets.join(', ') : '';
+        const c = (dec, ref) => retrievalCell(rec && rec[dec] ? rec[dec][ref] : null);
+        cells.push(`<tr><td>${esc(d.drug)}</td><td>${esc(sid)}</td><td>${esc(tg || d.targets_in_set)}${d.secondary_targets_in_set ? ' <span style="color:var(--text-muted);">+ ' + esc(d.secondary_targets_in_set) + '</span>' : ''}</td>
+          <td style="font-size:11px;">${esc(d.action)}</td>${decs.map((dec) => c(dec, 'cellgemma') + c(dec, 'measured')).join('')}<td style="font-size:11px;">${linkify(d.evidence)}</td></tr>`);
+      });
+      return cells.join('');
+    });
+    $('pane').innerHTML = `
+      <div class="panel step-section">
+        <div class="panel-title">Drugs as perturbations <span class="badge">${DRUGS.table.length} drugs</span></div>
+        <p class="lede">${esc(DRUGS.intro)}</p>
+        <div class="stat-grid" style="margin-top:10px;">${decs.map((dec) => { const x = DRUGS.decoders[dec]; return `<div class="stat-card"><div class="stat-val">${x.drugs}</div><div class="stat-lbl">${esc(DECNAME[dec] || dec)}: drugs run (${x.cells} cell, ${Math.round(100 * x.hit_limit_share)}% hit the 8,192-token limit, median ${x.median_genes_listed} genes listed, response to another drug rho ${x.median_pairwise_spearman_raw})</div></div>`; }).join('')}</div>
+      </div>
+      <div class="panel step-section">
+        <div class="panel-title">Does the predicted drug response look like knocking down the drug's target?</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">${esc(DRUGS.retrieval_note)}</div>
+        <div class="scroll"><table class="data-table"><thead><tr><th>Pathway</th><th>Drug response from</th><th>Compared with</th><th class="num">Drugs</th><th class="num">Mean rank of target (0-1)</th><th class="num">Random target sets</th><th class="num">p</th><th class="num">Target ranked 1st / top 3</th></tr></thead><tbody>${sumRows.join('')}</tbody></table></div>
+      </div>
+      <div class="panel step-section">
+        <div class="panel-title">Network inference from the drug perturbations <span class="badge">partial screens</span></div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">${esc(DRUGS.inference_note)} Click a row to open it with its graphs.</div>
+        <div class="scroll"><table class="data-table" id="inf-table"><thead><tr><th>Pathway</th><th>Data source</th><th class="num">Drugged genes</th><th class="num">Pairs ranked</th><th class="num">OmniPath edges</th><th>Best algorithm</th><th class="num">AUPR &times;</th><th class="num">Known in top k (exp.)</th><th class="num">Best of 25 random</th><th class="num">Best algorithm, targets shuffled: mean (max)</th></tr></thead><tbody>${infRows.join('') || '<tr><td colspan="10">No drug source computed.</td></tr>'}</tbody></table></div>
+      </div>
+      <div class="panel step-section">
+        <div class="panel-title">Drug table and where the true target ranks</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">Rank of the drug's best-matching true target among all candidate genes of the pathway (1 = most similar knockdown; chance = middle; green = best tenth). Hover a cell for the candidates it matched best. SMILES and PubChem ids are in examples/cellgemma_pathways/pathway_drugs.tsv.</div>
+        <div class="scroll" style="max-height:640px;"><table class="data-table"><thead><tr><th>Drug</th><th>Pathway</th><th>Target in the pathway</th><th>Action</th>${decs.map((dec) => `<th class="num" title="${esc(DECNAME[dec] || dec)}">${esc(dec)}: vs CellGemma KD</th><th class="num">${esc(dec)}: vs measured KD</th>`).join('')}<th>Evidence for the target</th></tr></thead><tbody>${dRows.join('')}</tbody></table></div>
+      </div>`;
+    $('inf-table').querySelectorAll('tr[data-set]').forEach((r) => r.addEventListener('click', () => { state.set = r.dataset.set; state.src = r.dataset.src; state.alg = null; state.gtView = null; state.infView = null; build(); window.scrollTo(0, 0); }));
+  }
+
+  // ---------- theme ----------
+  $('theme-btn').addEventListener('click', () => {
+    const target = getResolvedScheme() === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('color-scheme', target); } catch (e) {}
+    document.querySelector('meta[name="color-scheme"]').content = target;
+    document.documentElement.setAttribute('data-theme', target);
+    if (state.set === DRUG_TAB) buildDrugs(); else { drawGT(); refresh(); }
+  });
+  $('notes').innerHTML = D.notes.map((n) => `<li>${esc(n)}</li>`).join('');
+  build();
+})();
+  </script>
+</body>
+</html>

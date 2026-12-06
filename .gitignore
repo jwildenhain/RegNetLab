@@ -68,3 +68,8 @@ data/overall_statistics_sweep.json
 
 # Scratch and temporary scripts
 scratch/
+
+# Studio tour videos (attach to a release instead of tracking)
+docs/tour/*.mp4
+docs/tour/*.webm
+docs/tour/_video_tmp/
