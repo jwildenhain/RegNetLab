@@ -1,0 +1,448 @@
+type	set	perturbation	targets	decoder	control	condition	cells	genes_listed	set_genes_listed	own_lowered	hit_limit	in_replogle_screen	own_z	n_de_z5	triggered	triggered_specifically	rho_generic
+knockdown	trna	VARS	VARS1	k562	k562	links	2	2071.0	14.0	1	0.5	1	-10.2	289	1	1	0.767
+knockdown	trna	VARS	VARS1	k562	k562	symbol	1	2521.0	16.0	1	1.0	1	-10.2	289	1	1	
+knockdown	trna	VARS	VARS1	k562	k562	shuffled	1	635.0	3.0	1	0.0	1	-10.2	289	1	1	
+knockdown	trna	ATF4	ATF4	k562	k562	links	2	1776.0	7.5	0	0.5	1	-8.51	16	0	0	0.282
+knockdown	trna	ATF4	ATF4	k562	k562	symbol	1	2857.0	14.0	0	1.0	1	-8.51	16	0	0	
+knockdown	trna	ATF4	ATF4	k562	k562	shuffled	1	3174.0	9.0	1	1.0	1	-8.51	16	0	0	
+knockdown	trna	AARS	AARS1	k562	k562	links	2	1928.5	17.5	0	0.5	1	-6.89	812	1	1	0.737
+knockdown	trna	AARS	AARS1	k562	k562	symbol	1	598.0	0.0	0	0.0	1	-6.89	812	1	1	
+knockdown	trna	AARS	AARS1	k562	k562	shuffled	1	3307.0	15.0	0	1.0	1	-6.89	812	1	1	
+knockdown	trna	DARS	DARS1	k562	k562	links	2	1967.0	13.5	0	0.5	1	-11.79	235	1	1	0.836
+knockdown	trna	DARS	DARS1	k562	k562	symbol	1	981.0	6.0	1	0.0	1	-11.79	235	1	1	
+knockdown	trna	DARS	DARS1	k562	k562	shuffled	1	2199.0	8.0	1	0.0	1	-11.79	235	1	1	
+knockdown	trna	EPRS	EPRS1	k562	k562	links	2	1395.0	14.5	0	0.0	1	-17.65	86	1	1	0.72
+knockdown	trna	EPRS	EPRS1	k562	k562	symbol	1	1412.0	9.0	1	0.0	1	-17.65	86	1	1	
+knockdown	trna	EPRS	EPRS1	k562	k562	shuffled	1	2951.0	14.0	1	1.0	1	-17.65	86	1	1	
+knockdown	trna	FARSA	FARSA	k562	k562	links	2	1842.0	13.0	1	0.5	1	-10.5	189	1	1	0.638
+knockdown	trna	FARSA	FARSA	k562	k562	symbol	1	536.0	1.0	0	0.0	1	-10.5	189	1	1	
+knockdown	trna	FARSA	FARSA	k562	k562	shuffled	1	2955.0	11.0	1	1.0	1	-10.5	189	1	1	
+knockdown	trna	FARSB	FARSB	k562	k562	links	2	2701.5	15.0	1	1.0	1	-11.74	240	1	1	0.819
+knockdown	trna	FARSB	FARSB	k562	k562	symbol	1	2966.0	14.0	1	1.0	1	-11.74	240	1	1	
+knockdown	trna	FARSB	FARSB	k562	k562	shuffled	1	542.0	1.0	1	0.0	1	-11.74	240	1	1	
+knockdown	trna	GARS	GARS1	k562	k562	links	2	2506.5	16.5	0	1.0	1	-6.48	4	0	0	0.908
+knockdown	trna	GARS	GARS1	k562	k562	symbol	1	2878.0	13.0	0	0.0	1	-6.48	4	0	0	
+knockdown	trna	GARS	GARS1	k562	k562	shuffled	1	280.0	2.0	1	0.0	1	-6.48	4	0	0	
+knockdown	trna	HARS	HARS1	k562	k562	links	2	2593.0	19.5	1	1.0	1	-7.77	447	1	1	0.943
+knockdown	trna	HARS	HARS1	k562	k562	symbol	1	1080.0	2.0	0	0.0	1	-7.77	447	1	1	
+knockdown	trna	HARS	HARS1	k562	k562	shuffled	1	1610.0	11.0	0	0.0	1	-7.77	447	1	1	
+knockdown	trna	IARS	IARS1	k562	k562	links	2	2535.0	18.0	0	1.0	1	-12.73	204	1	1	0.817
+knockdown	trna	IARS	IARS1	k562	k562	symbol	1	3353.0	11.0	0	1.0	1	-12.73	204	1	1	
+knockdown	trna	IARS	IARS1	k562	k562	shuffled	1	2905.0	14.0	1	1.0	1	-12.73	204	1	1	
+knockdown	trna	KARS	KARS1	k562	k562	links	2	1635.0	15.0	1	0.5	1	-7.81	127	1	1	0.853
+knockdown	trna	KARS	KARS1	k562	k562	symbol	1	746.0	2.0	0	0.0	1	-7.81	127	1	1	
+knockdown	trna	KARS	KARS1	k562	k562	shuffled	1	1533.0	7.0	1	0.0	1	-7.81	127	1	1	
+knockdown	trna	LARS	LARS1	k562	k562	links	2	1613.5	13.5	1	0.5	1	-12.74	163	1	1	0.911
+knockdown	trna	LARS	LARS1	k562	k562	symbol	1	636.0	1.0	0	0.0	1	-12.74	163	1	1	
+knockdown	trna	LARS	LARS1	k562	k562	shuffled	1	436.0	3.0	1	0.0	1	-12.74	163	1	1	
+knockdown	trna	MARS	MARS1	k562	k562	links	2	1200.5	4.0	0	0.5	1	-8.25	101	1	1	0.501
+knockdown	trna	MARS	MARS1	k562	k562	symbol	1	1616.0	8.0	0	0.0	1	-8.25	101	1	1	
+knockdown	trna	MARS	MARS1	k562	k562	shuffled	1	846.0	6.0	1	0.0	1	-8.25	101	1	1	
+knockdown	trna	NARS	NARS1	k562	k562	links	2	1681.5	14.0	0	0.0	1	-6.95	286	1	1	0.753
+knockdown	trna	NARS	NARS1	k562	k562	symbol	1	3280.0	14.0	0	1.0	1	-6.95	286	1	1	
+knockdown	trna	NARS	NARS1	k562	k562	shuffled	1	1274.0	11.0	1	0.0	1	-6.95	286	1	1	
+knockdown	trna	QARS	QARS1	k562	k562	links	2	1478.5	16.5	0	0.0	1	-9.03	353	1	1	0.777
+knockdown	trna	QARS	QARS1	k562	k562	symbol	1	2199.0	9.0	0	0.0	1	-9.03	353	1	1	
+knockdown	trna	QARS	QARS1	k562	k562	shuffled	1	2303.0	13.0	1	1.0	1	-9.03	353	1	1	
+knockdown	trna	RARS	RARS1	k562	k562	links	2	2099.0	17.5	1	0.5	1	-10.12	169	1	1	0.865
+knockdown	trna	RARS	RARS1	k562	k562	symbol	1	2660.0	17.0	1	1.0	1	-10.12	169	1	1	
+knockdown	trna	RARS	RARS1	k562	k562	shuffled	1	2842.0	18.0	1	1.0	1	-10.12	169	1	1	
+knockdown	trna	SARS	SARS1	k562	k562	links	2	1519.0	13.0	0	0.5	1	-5.75	814	1	1	0.852
+knockdown	trna	SARS	SARS1	k562	k562	symbol	1	651.0	2.0	0	0.0	1	-5.75	814	1	1	
+knockdown	trna	SARS	SARS1	k562	k562	shuffled	1	406.0	1.0	0	0.0	1	-5.75	814	1	1	
+knockdown	trna	TARS	TARS1	k562	k562	links	2	2632.0	18.5	0	1.0	1	-15.12	119	1	1	0.75
+knockdown	trna	TARS	TARS1	k562	k562	symbol	1	3070.0	16.0	0	1.0	1	-15.12	119	1	1	
+knockdown	trna	TARS	TARS1	k562	k562	shuffled	1	2358.0	13.0	1	0.0	1	-15.12	119	1	1	
+knockdown	trna	WARS	WARS1	k562	k562	links	2	2523.5	18.5	0	1.0	1	-6.16	2	0	0	0.868
+knockdown	trna	WARS	WARS1	k562	k562	symbol	1	3343.0	13.0	0	1.0	1	-6.16	2	0	0	
+knockdown	trna	WARS	WARS1	k562	k562	shuffled	1	3147.0	15.0	0	1.0	1	-6.16	2	0	0	
+knockdown	trna	YARS	YARS1	k562	k562	links	2	1946.0	15.0	0	0.5	1	-12.73	1	0	0	0.772
+knockdown	trna	YARS	YARS1	k562	k562	symbol	1	3166.0	10.0	0	1.0	1	-12.73	1	0	0	
+knockdown	trna	YARS	YARS1	k562	k562	shuffled	1	311.0	1.0	1	0.0	1	-12.73	1	0	0	
+knockdown	trna	EIF2S1	EIF2S1	k562	k562	links	2	2328.0	15.0	1	1.0	1	-10.87	928	1	1	0.777
+knockdown	trna	EIF2S1	EIF2S1	k562	k562	symbol	1	2751.0	16.0	1	1.0	1	-10.87	928	1	1	
+knockdown	trna	EIF2S1	EIF2S1	k562	k562	shuffled	1	2619.0	15.0	1	1.0	1	-10.87	928	1	1	
+knockdown	trna	EIF2B1	EIF2B1	k562	k562	links	2	292.0	7.0	1	0.0	1	-8.75	45	1	0	0.756
+knockdown	trna	EIF2B1	EIF2B1	k562	k562	symbol	1	293.0	6.0	1	0.0	1	-8.75	45	1	0	
+knockdown	trna	EIF2B1	EIF2B1	k562	k562	shuffled	1	327.0	1.0	0	0.0	1	-8.75	45	1	0	
+knockdown	trna	EIF2B2	EIF2B2	k562	k562	links	2	2114.5	16.5	1	1.0	1	-4.7	320	1	1	0.699
+knockdown	trna	EIF2B2	EIF2B2	k562	k562	symbol	1	2358.0	20.0	1	1.0	1	-4.7	320	1	1	
+knockdown	trna	EIF2B2	EIF2B2	k562	k562	shuffled	1	1162.0	10.0	0	0.0	1	-4.7	320	1	1	
+knockdown	trna	EIF2B3	EIF2B3	k562	k562	links	2	1777.0	10.0	1	0.5	1	-9.44	321	1	1	0.667
+knockdown	trna	EIF2B3	EIF2B3	k562	k562	symbol	1	2552.0	17.0	1	1.0	1	-9.44	321	1	1	
+knockdown	trna	EIF2B3	EIF2B3	k562	k562	shuffled	1	3098.0	11.0	1	1.0	1	-9.44	321	1	1	
+knockdown	trna	EIF2B4	EIF2B4	k562	k562	links	2	1752.0	17.5	1	0.5	1	-4.85	332	1	1	0.821
+knockdown	trna	EIF2B4	EIF2B4	k562	k562	symbol	1	2393.0	19.0	1	1.0	1	-4.85	332	1	1	
+knockdown	trna	EIF2B4	EIF2B4	k562	k562	shuffled	1	1418.0	9.0	0	0.0	1	-4.85	332	1	1	
+knockdown	trna	EIF2B5	EIF2B5	k562	k562	links	2	1991.0	16.0	1	0.5	1	-6.18	295	1	1	0.879
+knockdown	trna	EIF2B5	EIF2B5	k562	k562	symbol	1	1448.0	12.0	1	0.0	1	-6.18	295	1	1	
+knockdown	trna	EIF2B5	EIF2B5	k562	k562	shuffled	1	2898.0	16.0	1	1.0	1	-6.18	295	1	1	
+knockdown	trna	EIF2S2	EIF2S2	k562	k562	links	2	304.0	6.0	0	0.0	1	-11.87	86	1	1	0.687
+knockdown	trna	EIF2S2	EIF2S2	k562	k562	symbol	1	2031.0	9.0	1	1.0	1	-11.87	86	1	1	
+knockdown	trna	EIF2S2	EIF2S2	k562	k562	shuffled	1	378.0	1.0	1	0.0	1	-11.87	86	1	1	
+knockdown	trna	EIF2S3	EIF2S3	k562	k562	links	2	413.0	8.0	1	0.0	1	-14.89	970	1	1	0.781
+knockdown	trna	EIF2S3	EIF2S3	k562	k562	symbol	1	228.0	7.0	0	0.0	1	-14.89	970	1	1	
+knockdown	trna	EIF2S3	EIF2S3	k562	k562	shuffled	1	295.0	1.0	0	0.0	1	-14.89	970	1	1	
+drug	trna	halofuginone	EPRS	tahoe	tahoe	drug	2	304.0			0.0						
+drug	trna	borrelidin	TARS	tahoe	tahoe	drug	2	287.5			0.0						
+drug	trna	ISRIB	EIF2B1,EIF2B2,EIF2B3,EIF2B4,EIF2B5	tahoe	tahoe	drug	2	428.0			0.0						
+drug	trna	halofuginone	EPRS	k562	k562	drug	1	501.0			0.0						
+drug	trna	borrelidin	TARS	k562	k562	drug	1	715.0			0.0						
+drug	trna	ISRIB	EIF2B1,EIF2B2,EIF2B3,EIF2B4,EIF2B5	k562	k562	drug	1	3284.0			1.0						
+knockdown	nfkb	NFKB1	NFKB1	k562	k562	links	1	3060.0	15.0	0	1.0	0			0	0	0.788
+knockdown	nfkb	NFKB2	NFKB2	k562	k562	links	1	892.0	1.0	0	0.0	0			0	0	0.876
+knockdown	nfkb	RELA	RELA	k562	k562	links	1	2730.0	12.0	0	1.0	0			0	0	0.815
+knockdown	nfkb	RELB	RELB	k562	k562	links	1	849.0	4.0	0	0.0	0			0	0	0.819
+knockdown	nfkb	REL	REL	k562	k562	links	1	2970.0	18.0	0	1.0	0			0	0	0.655
+knockdown	nfkb	NFKBIA	NFKBIA	k562	k562	links	1	3254.0	12.0	1	1.0	0			0	0	0.728
+knockdown	nfkb	NFKBIE	NFKBIE	k562	k562	links	1	3195.0	15.0	0	1.0	1		110	1	1	0.702
+knockdown	nfkb	NFKBIZ	NFKBIZ	k562	k562	links	1	1081.0	5.0	0	0.0	0			0	0	0.771
+knockdown	nfkb	BCL3	BCL3	k562	k562	links	1	538.0	1.0	0	0.0	0			0	0	0.809
+knockdown	nfkb	CHUK	CHUK	k562	k562	links	1	694.0	2.0	0	0.0	0			0	0	0.807
+knockdown	nfkb	IKBKB	IKBKB	k562	k562	links	1	344.0	2.0	0	0.0	0			0	0	0.805
+knockdown	nfkb	IKBKG	IKBKG	k562	k562	links	1	1302.0	6.0	1	0.0	0			0	0	0.868
+knockdown	nfkb	IKBKE	IKBKE	k562	k562	links	1	499.0	8.0	0	0.0	0			0	0	0.748
+knockdown	nfkb	TBK1	TBK1	k562	k562	links	1	3022.0	16.0	1	1.0	0			0	0	0.803
+knockdown	nfkb	MAP3K7	MAP3K7	k562	k562	links	1	3363.0	15.0	1	1.0	0			0	0	0.553
+knockdown	nfkb	TAB1	TAB1	k562	k562	links	1	587.0	0.0	0	0.0	0			0	0	0.872
+knockdown	nfkb	TAB2	TAB2	k562	k562	links	1	980.0	4.0	0	0.0	0			0	0	0.801
+knockdown	nfkb	TAB3	TAB3	k562	k562	links	1	795.0	2.0	0	0.0	0			0	0	0.87
+knockdown	nfkb	MAP3K14	MAP3K14	k562	k562	links	1	448.0	1.0	0	0.0	0			0	0	0.871
+knockdown	nfkb	TRAF1	TRAF1	k562	k562	links	1	2913.0	24.0	0	1.0	0			0	0	0.634
+knockdown	nfkb	TRAF2	TRAF2	k562	k562	links	1	2784.0	20.0	1	1.0	0			0	0	0.56
+knockdown	nfkb	TRAF3	TRAF3	k562	k562	links	1	367.0	2.0	0	0.0	0			0	0	0.829
+knockdown	nfkb	TRAF5	TRAF5	k562	k562	links	1	1041.0	1.0	0	0.0	0			0	0	0.873
+knockdown	nfkb	TRAF6	TRAF6	k562	k562	links	1	3174.0	19.0	0	1.0	0			0	0	0.366
+knockdown	nfkb	RIPK1	RIPK1	k562	k562	links	1	1690.0	5.0	0	0.0	0			0	0	0.723
+knockdown	nfkb	TRADD	TRADD	k562	k562	links	1	1121.0	6.0	0	1.0	0			0	0	0.81
+knockdown	nfkb	FADD	FADD	k562	k562	links	1	2721.0	21.0	0	1.0	0			0	0	0.523
+knockdown	nfkb	TNFRSF1A	TNFRSF1A	k562	k562	links	1	392.0	2.0	0	0.0	0			0	0	0.867
+knockdown	nfkb	TNFRSF1B	TNFRSF1B	k562	k562	links	1	3007.0	25.0	0	1.0	0			0	0	0.699
+knockdown	nfkb	LTBR	LTBR	k562	k562	links	1	885.0	3.0	0	0.0	0			0	0	0.726
+knockdown	nfkb	CD40	CD40	k562	k562	links	1	821.0	8.0	0	0.0	0			0	0	0.717
+knockdown	nfkb	TNFAIP3	TNFAIP3	k562	k562	links	1	1177.0	3.0	0	0.0	0			0	0	0.856
+knockdown	nfkb	CYLD	CYLD	k562	k562	links	1	613.0	3.0	0	0.0	0			0	0	0.844
+knockdown	nfkb	OTULIN	OTULIN	k562	k562	links	1	3342.0	20.0	1	1.0	0			0	0	0.734
+knockdown	nfkb	BIRC2	BIRC2	k562	k562	links	1	2960.0	20.0	1	1.0	0			0	0	0.457
+knockdown	nfkb	BIRC3	BIRC3	k562	k562	links	1	2644.0	20.0	0	1.0	0			0	0	0.727
+knockdown	nfkb	XIAP	XIAP	k562	k562	links	1	2577.0	15.0	0	0.0	0			0	0	0.782
+knockdown	nfkb	RBCK1	RBCK1	k562	k562	links	1	1435.0	9.0	0	0.0	0			0	0	0.805
+knockdown	nfkb	SHARPIN	SHARPIN	k562	k562	links	1	2738.0	19.0	0	1.0	0			0	0	0.567
+knockdown	nfkb	MYD88	MYD88	k562	k562	links	1	1449.0	6.0	0	0.0	0			0	0	0.736
+knockdown	nfkb	IRAK1	IRAK1	k562	k562	links	1	345.0	2.0	0	0.0	0			0	0	0.791
+knockdown	nfkb	IRAK4	IRAK4	k562	k562	links	1	851.0	3.0	0	0.0	0			0	0	0.796
+knockdown	nfkb	TICAM1	TICAM1	k562	k562	links	1	2161.0	11.0	0	0.0	0			0	0	0.63
+knockdown	nfkb	CARD11	CARD11	k562	k562	links	1	1966.0	12.0	0	0.0	0			0	0	0.808
+knockdown	nfkb	BCL10	BCL10	k562	k562	links	1	653.0	2.0	0	0.0	0			0	0	0.799
+knockdown	nfkb	MALT1	MALT1	k562	k562	links	1	820.0	1.0	0	0.0	0			0	0	0.873
+knockdown	nfkb	PRKCB	PRKCB	k562	k562	links	1	1777.0	5.0	0	0.0	0			0	0	0.856
+knockdown	nfkb	UBE2N	UBE2N	k562	k562	links	1	2673.0	17.0	1	1.0	1	-9.59	2	0	0	0.573
+knockdown	nfkb	UBE2N	UBE2N	k562	k562	symbol	1	310.0	3.0	1	0.0	1	-9.59	2	0	0	
+knockdown	nfkb	UBE2V1	UBE2V1	k562	k562	links	1	665.0	4.0	0	0.0	0			0	0	0.766
+knockdown	nfkb	BTRC	BTRC	k562	k562	links	1	952.0	3.0	0	0.0	0			0	0	0.836
+knockdown	nfkb	FBXW11	FBXW11	k562	k562	links	1	3114.0	18.0	0	1.0	0			0	0	0.725
+knockdown	nfkb	CUL1	CUL1	k562	k562	links	1	1356.0	7.0	1	0.0	1	-6.54	1	0	0	0.748
+knockdown	nfkb	CUL1	CUL1	k562	k562	symbol	1	3286.0	17.0	1	1.0	1	-6.54	1	0	0	
+knockdown	nfkb	SKP1	SKP1	k562	k562	links	1	383.0	5.0	1	0.0	1	-20.93	136	1	1	0.804
+knockdown	nfkb	SKP1	SKP1	k562	k562	symbol	1	2543.0	13.0	0	1.0	1	-20.93	136	1	1	
+knockdown	nfkb	CASP8	CASP8	k562	k562	links	1	3233.0	13.0	0	1.0	0			0	0	0.706
+knockdown	nfkb	CFLAR	CFLAR	k562	k562	links	1	3061.0	21.0	0	1.0	0			0	0	0.528
+knockdown	nfkb	BCL2L1	BCL2L1	k562	k562	links	1	585.0	4.0	0	0.0	1	-3.63	2	0	0	0.725
+knockdown	nfkb	BCL2L1	BCL2L1	k562	k562	symbol	1	905.0	3.0	0	0.0	1	-3.63	2	0	0	
+knockdown	nfkb	ICAM1	ICAM1	k562	k562	links	1	775.0	1.0	0	0.0	0			0	0	0.868
+knockdown	nfkb	NFKBID	NFKBID	k562	k562	links	1	816.0	3.0	0	0.0	0			0	0	0.812
+knockdown	nfkb	COMMD1	COMMD1	k562	k562	links	1	864.0	2.0	0	0.0	0			0	0	0.873
+drug	nfkb	TPCA-1	IKBKB	tahoe	tahoe	drug	2	653.0			0.0						
+drug	nfkb	BMS-345541	IKBKB	tahoe	tahoe	drug	2	2285.5			1.0						
+drug	nfkb	amlexanox	TBK1,IKBKE	tahoe	tahoe	drug	2	2056.0			1.0						
+drug	nfkb	BX795	TBK1,IKBKE	tahoe	tahoe	drug	2	893.5			0.0						
+drug	nfkb	takinib	MAP3K7	tahoe	tahoe	drug	2	625.5			0.0						
+drug	nfkb	pevonedistat	CUL1,CUL4A	tahoe	tahoe	drug	2	494.5			0.0						
+drug	nfkb	birinapant	BIRC2,BIRC3	tahoe	tahoe	drug	2	412.0			0.0						
+drug	nfkb	LCL161	BIRC2,BIRC3,XIAP	tahoe	tahoe	drug	2	1884.0			1.0						
+drug	nfkb	navitoclax	BCL2L1	tahoe	tahoe	drug	2	1974.0			1.0						
+drug	nfkb	A-1331852	BCL2L1	tahoe	tahoe	drug	2	2156.5			1.0						
+drug	nfkb	necrostatin-1s	RIPK1	tahoe	tahoe	drug	2	294.0			0.0						
+drug	nfkb	zimlovisertib	IRAK4	tahoe	tahoe	drug	2	1352.0			0.5						
+drug	nfkb	enzastaurin	PRKCB	tahoe	tahoe	drug	2	2060.5			1.0						
+drug	nfkb	TPCA-1	IKBKB	k562	k562	drug	1	870.0			0.0						
+drug	nfkb	BMS-345541	IKBKB	k562	k562	drug	1	2126.0			0.0						
+drug	nfkb	amlexanox	TBK1,IKBKE	k562	k562	drug	1	766.0			0.0						
+drug	nfkb	BX795	TBK1,IKBKE	k562	k562	drug	1	741.0			0.0						
+drug	nfkb	takinib	MAP3K7	k562	k562	drug	1	619.0			0.0						
+drug	nfkb	pevonedistat	CUL1,CUL4A	k562	k562	drug	1	3281.0			1.0						
+drug	nfkb	birinapant	BIRC2,BIRC3	k562	k562	drug	1	2275.0			1.0						
+drug	nfkb	LCL161	BIRC2,BIRC3,XIAP	k562	k562	drug	1	866.0			0.0						
+drug	nfkb	navitoclax	BCL2L1	k562	k562	drug	1	3421.0			1.0						
+drug	nfkb	A-1331852	BCL2L1	k562	k562	drug	1	663.0			0.0						
+drug	nfkb	necrostatin-1s	RIPK1	k562	k562	drug	1	1534.0			0.0						
+drug	nfkb	zimlovisertib	IRAK4	k562	k562	drug	1	2551.0			0.0						
+drug	nfkb	enzastaurin	PRKCB	k562	k562	drug	1	507.0			0.0						
+knockdown	ddr	ATM	ATM	k562	k562	links	1	3283.0	17.0	0	1.0	0			0	0	0.814
+knockdown	ddr	ATR	ATR	k562	k562	links	1	933.0	7.0	0	0.0	1	-6.08	12	0	0	0.898
+knockdown	ddr	ATR	ATR	k562	k562	symbol	1	2598.0	34.0	0	1.0	1	-6.08	12	0	0	
+knockdown	ddr	ATRIP	ATRIP	k562	k562	links	1	901.0	0.0	0	0.0	1	-4.17	4	0	0	0.95
+knockdown	ddr	ATRIP	ATRIP	k562	k562	symbol	1	580.0	3.0	0	0.0	1	-4.17	4	0	0	
+knockdown	ddr	CHEK1	CHEK1	k562	k562	links	1	3181.0	19.0	1	1.0	1	-5.69	70	1	1	0.9
+knockdown	ddr	CHEK1	CHEK1	k562	k562	symbol	1	1135.0	8.0	0	0.0	1	-5.69	70	1	1	
+knockdown	ddr	CHEK2	CHEK2	k562	k562	links	1	3027.0	24.0	0	1.0	0			0	0	0.771
+knockdown	ddr	TP53	TP53	k562	k562	links	1	2801.0	27.0	0	1.0	0			0	0	0.858
+knockdown	ddr	TP53BP1	TP53BP1	k562	k562	links	1	1411.0	9.0	0	0.0	0			0	0	0.897
+knockdown	ddr	MDM2	MDM2	k562	k562	links	1	2971.0	23.0	0	1.0	0			0	0	0.824
+knockdown	ddr	MDM4	MDM4	k562	k562	links	1	754.0	10.0	0	0.0	0			0	0	0.906
+knockdown	ddr	CDKN1A	CDKN1A	k562	k562	links	1	3038.0	25.0	0	1.0	0			0	0	0.924
+knockdown	ddr	GADD45A	GADD45A	k562	k562	links	1	3020.0	16.0	0	1.0	0			0	0	0.909
+knockdown	ddr	PPM1D	PPM1D	k562	k562	links	1	718.0	4.0	0	0.0	0			0	0	0.938
+knockdown	ddr	H2AX	H2AX	k562	k562	links	1	2967.0	25.0	1	1.0	1	-7.19	0	0	0	0.823
+knockdown	ddr	H2AX	H2AX	k562	k562	symbol	1	1119.0	14.0	0	0.0	1	-7.19	0	0	0	
+knockdown	ddr	RNF8	RNF8	k562	k562	links	1	862.0	6.0	0	0.0	1	-7.64	1	0	0	0.912
+knockdown	ddr	RNF8	RNF8	k562	k562	symbol	1	2206.0	21.0	0	1.0	1	-7.64	1	0	0	
+knockdown	ddr	RNF168	RNF168	k562	k562	links	1	898.0	7.0	0	0.0	1	-3.27	2	0	0	0.905
+knockdown	ddr	RNF168	RNF168	k562	k562	symbol	1	570.0	4.0	0	0.0	1	-3.27	2	0	0	
+knockdown	ddr	BRCA1	BRCA1	k562	k562	links	1	2081.0	12.0	0	1.0	1	-8.17	2	0	0	0.881
+knockdown	ddr	BRCA1	BRCA1	k562	k562	symbol	1	2995.0	30.0	0	1.0	1	-8.17	2	0	0	
+knockdown	ddr	BRCA2	BRCA2	k562	k562	links	1	3082.0	18.0	1	1.0	1	-6.68	5	0	0	0.896
+knockdown	ddr	BRCA2	BRCA2	k562	k562	symbol	1	709.0	4.0	0	0.0	1	-6.68	5	0	0	
+knockdown	ddr	BARD1	BARD1	k562	k562	links	1	3269.0	26.0	0	1.0	1	-4.66	1	0	0	0.912
+knockdown	ddr	BARD1	BARD1	k562	k562	symbol	1	2597.0	29.0	0	1.0	1	-4.66	1	0	0	
+knockdown	ddr	PALB2	PALB2	k562	k562	links	1	483.0	2.0	0	0.0	1	-4.42	1	0	0	0.905
+knockdown	ddr	PALB2	PALB2	k562	k562	symbol	1	2536.0	25.0	0	1.0	1	-4.42	1	0	0	
+knockdown	ddr	BRIP1	BRIP1	k562	k562	links	1	315.0	2.0	0	0.0	1	-5.21	0	0	0	0.941
+knockdown	ddr	BRIP1	BRIP1	k562	k562	symbol	1	2691.0	32.0	0	1.0	1	-5.21	0	0	0	
+knockdown	ddr	RAD51	RAD51	k562	k562	links	1	373.0	2.0	1	0.0	1	-4.66	25	0	0	0.941
+knockdown	ddr	RAD51	RAD51	k562	k562	symbol	1	288.0	0.0	0	0.0	1	-4.66	25	0	0	
+knockdown	ddr	RAD51B	RAD51B	k562	k562	links	1	380.0	2.0	0	0.0	0			0	0	0.894
+knockdown	ddr	RAD51C	RAD51C	k562	k562	links	1	3143.0	31.0	0	1.0	1	-8.64	30	0	0	0.892
+knockdown	ddr	RAD51C	RAD51C	k562	k562	symbol	1	2705.0	24.0	1	1.0	1	-8.64	30	0	0	
+knockdown	ddr	RAD51D	RAD51D	k562	k562	links	1	720.0	4.0	0	0.0	1	-3.76	0	0	0	0.935
+knockdown	ddr	RAD51D	RAD51D	k562	k562	symbol	1	2970.0	33.0	0	1.0	1	-3.76	0	0	0	
+knockdown	ddr	XRCC2	XRCC2	k562	k562	links	1	3102.0	26.0	0	1.0	1	-7.69	0	0	0	0.769
+knockdown	ddr	XRCC2	XRCC2	k562	k562	symbol	1	1202.0	8.0	0	0.0	1	-7.69	0	0	0	
+knockdown	ddr	XRCC3	XRCC3	k562	k562	links	1	871.0	6.0	0	0.0	1	-3.28	56	1	0	0.895
+knockdown	ddr	XRCC3	XRCC3	k562	k562	symbol	1	674.0	4.0	0	0.0	1	-3.28	56	1	0	
+knockdown	ddr	RAD52	RAD52	k562	k562	links	1	344.0	0.0	0	0.0	0			0	0	0.951
+knockdown	ddr	RAD54L	RAD54L	k562	k562	links	1	2394.0	24.0	1	0.0	0			0	0	0.836
+knockdown	ddr	MRE11	MRE11	k562	k562	links	1	846.0	3.0	0	0.0	0			0	0	0.905
+knockdown	ddr	RAD50	RAD50	k562	k562	links	1	135.0	2.0	0	0.0	0			0	0	0.891
+knockdown	ddr	NBN	NBN	k562	k562	links	1	373.0	1.0	0	0.0	0			0	0	0.94
+knockdown	ddr	RBBP8	RBBP8	k562	k562	links	1	415.0	3.0	0	0.0	1	-4.67	8	0	0	0.906
+knockdown	ddr	RBBP8	RBBP8	k562	k562	symbol	1	2917.0	24.0	1	1.0	1	-4.67	8	0	0	
+knockdown	ddr	EXO1	EXO1	k562	k562	links	1	2885.0	22.0	1	1.0	0			0	0	0.919
+knockdown	ddr	DNA2	DNA2	k562	k562	links	1	3026.0	20.0	0	1.0	0			0	0	0.88
+knockdown	ddr	BLM	BLM	k562	k562	links	1	418.0	0.0	0	0.0	0			0	0	0.95
+knockdown	ddr	WRN	WRN	k562	k562	links	1	740.0	5.0	0	0.0	0			0	0	0.908
+knockdown	ddr	RMI1	RMI1	k562	k562	links	1	3140.0	22.0	1	1.0	1	-5.28	4	0	0	0.926
+knockdown	ddr	RMI1	RMI1	k562	k562	symbol	1	958.0	2.0	0	0.0	1	-5.28	4	0	0	
+knockdown	ddr	RMI2	RMI2	k562	k562	links	1	3020.0	19.0	0	1.0	0			0	0	0.854
+knockdown	ddr	PRKDC	PRKDC	k562	k562	links	1	264.0	5.0	1	0.0	0			0	0	0.885
+knockdown	ddr	XRCC4	XRCC4	k562	k562	links	1	3162.0	31.0	1	1.0	0			0	0	0.823
+knockdown	ddr	XRCC5	XRCC5	k562	k562	links	1	319.0	3.0	1	0.0	1	-18.2	84	1	1	0.904
+knockdown	ddr	XRCC5	XRCC5	k562	k562	symbol	1	2589.0	23.0	1	1.0	1	-18.2	84	1	1	
+knockdown	ddr	XRCC6	XRCC6	k562	k562	links	1	654.0	8.0	1	0.0	1	-16.92	378	1	1	0.871
+knockdown	ddr	XRCC6	XRCC6	k562	k562	symbol	1	702.0	4.0	1	0.0	1	-16.92	378	1	1	
+knockdown	ddr	LIG4	LIG4	k562	k562	links	1	1650.0	12.0	0	0.0	0			0	0	0.948
+knockdown	ddr	NHEJ1	NHEJ1	k562	k562	links	1	869.0	1.0	0	0.0	0			0	0	0.951
+knockdown	ddr	DCLRE1C	DCLRE1C	k562	k562	links	1	2976.0	20.0	0	1.0	0			0	0	0.898
+knockdown	ddr	PAXX	PAXX	k562	k562	links	1	698.0	9.0	0	0.0	0			0	0	0.8
+knockdown	ddr	POLQ	POLQ	k562	k562	links	1	1012.0	5.0	0	0.0	0			0	0	0.937
+knockdown	ddr	PARP1	PARP1	k562	k562	links	1	3128.0	32.0	1	1.0	0			0	0	0.774
+knockdown	ddr	XRCC1	XRCC1	k562	k562	links	1	3302.0	24.0	1	1.0	1	-5.05	1	0	0	0.868
+knockdown	ddr	XRCC1	XRCC1	k562	k562	symbol	1	3398.0	36.0	0	1.0	1	-5.05	1	0	0	
+knockdown	ddr	LIG3	LIG3	k562	k562	links	1	2935.0	25.0	0	1.0	0			0	0	0.878
+knockdown	ddr	POLB	POLB	k562	k562	links	1	762.0	4.0	1	0.0	0			0	0	0.946
+knockdown	ddr	OGG1	OGG1	k562	k562	links	1	1026.0	6.0	0	0.0	0			0	0	0.915
+knockdown	ddr	MUTYH	MUTYH	k562	k562	links	1	1293.0	13.0	0	1.0	0			0	0	0.834
+knockdown	ddr	UNG	UNG	k562	k562	links	1	2112.0	19.0	1	1.0	0			0	0	0.903
+knockdown	ddr	TDG	TDG	k562	k562	links	1	1037.0	7.0	1	0.0	0			0	0	0.856
+knockdown	ddr	NTHL1	NTHL1	k562	k562	links	1	1131.0	7.0	1	0.0	0			0	0	0.885
+knockdown	ddr	NEIL1	NEIL1	k562	k562	links	1	3070.0	31.0	0	1.0	0			0	0	0.768
+knockdown	ddr	MPG	MPG	k562	k562	links	1	734.0	4.0	0	0.0	0			0	0	0.871
+knockdown	ddr	MSH2	MSH2	k562	k562	links	1	2633.0	23.0	1	1.0	0			0	0	0.867
+knockdown	ddr	MSH3	MSH3	k562	k562	links	1	3030.0	26.0	1	1.0	0			0	0	0.811
+knockdown	ddr	MSH6	MSH6	k562	k562	links	1	2546.0	17.0	0	1.0	0			0	0	0.908
+knockdown	ddr	MLH1	MLH1	k562	k562	links	1	354.0	1.0	0	0.0	0			0	0	0.95
+knockdown	ddr	PMS2	PMS2	k562	k562	links	1	725.0	3.0	0	0.0	0			0	0	0.951
+knockdown	ddr	PMS1	PMS1	k562	k562	links	1	327.0	1.0	0	0.0	0			0	0	0.948
+knockdown	ddr	XPA	XPA	k562	k562	links	1	1192.0	6.0	1	0.0	0			0	0	0.95
+knockdown	ddr	XPC	XPC	k562	k562	links	1	1483.0	16.0	0	0.0	0			0	0	0.773
+knockdown	ddr	RAD23B	RAD23B	k562	k562	links	1	1035.0	11.0	1	0.0	0			0	0	0.919
+knockdown	ddr	ERCC1	ERCC1	k562	k562	links	1	993.0	6.0	0	0.0	0			0	0	0.933
+knockdown	ddr	ERCC2	ERCC2	k562	k562	links	1	1587.0	13.0	0	0.0	1	-5.42	41	1	0	0.844
+knockdown	ddr	ERCC2	ERCC2	k562	k562	symbol	1	2514.0	24.0	0	1.0	1	-5.42	41	1	0	
+knockdown	ddr	ERCC3	ERCC3	k562	k562	links	1	1353.0	17.0	0	0.0	1	-4.35	17	0	0	0.695
+knockdown	ddr	ERCC3	ERCC3	k562	k562	symbol	1	1920.0	23.0	0	0.0	1	-4.35	17	0	0	
+knockdown	ddr	ERCC4	ERCC4	k562	k562	links	1	2827.0	16.0	0	1.0	0			0	0	0.807
+knockdown	ddr	ERCC5	ERCC5	k562	k562	links	1	1642.0	24.0	0	0.0	0			0	0	0.71
+knockdown	ddr	ERCC6	ERCC6	k562	k562	links	1	981.0	10.0	0	0.0	0			0	0	0.917
+knockdown	ddr	ERCC8	ERCC8	k562	k562	links	1	1683.0	13.0	0	0.0	0			0	0	0.83
+knockdown	ddr	DDB1	DDB1	k562	k562	links	1	3015.0	21.0	1	1.0	1	-6.31	1	0	0	0.854
+knockdown	ddr	DDB1	DDB1	k562	k562	symbol	1	379.0	1.0	0	0.0	1	-6.31	1	0	0	
+knockdown	ddr	DDB2	DDB2	k562	k562	links	1	294.0	0.0	0	0.0	0			0	0	0.951
+knockdown	ddr	CUL4A	CUL4A	k562	k562	links	1	794.0	3.0	0	0.0	0			0	0	0.935
+knockdown	ddr	XAB2	XAB2	k562	k562	links	1	2643.0	29.0	1	1.0	1	-3.35	225	1	1	0.77
+knockdown	ddr	XAB2	XAB2	k562	k562	symbol	1	408.0	3.0	0	0.0	1	-3.35	225	1	1	
+knockdown	ddr	FANCA	FANCA	k562	k562	links	1	837.0	14.0	0	0.0	0			0	0	0.793
+knockdown	ddr	FANCB	FANCB	k562	k562	links	1	897.0	6.0	0	0.0	0			0	0	0.902
+knockdown	ddr	FANCC	FANCC	k562	k562	links	1	2798.0	24.0	0	1.0	0			0	0	0.861
+knockdown	ddr	FANCD2	FANCD2	k562	k562	links	1	568.0	4.0	0	0.0	0			0	0	0.903
+knockdown	ddr	FANCE	FANCE	k562	k562	links	1	222.0	1.0	0	0.0	0			0	0	0.939
+knockdown	ddr	FANCF	FANCF	k562	k562	links	1	3023.0	24.0	0	1.0	0			0	0	0.861
+knockdown	ddr	FANCG	FANCG	k562	k562	links	1	565.0	2.0	0	0.0	0			0	0	0.951
+knockdown	ddr	FANCI	FANCI	k562	k562	links	1	1124.0	9.0	0	0.0	0			0	0	0.894
+knockdown	ddr	FANCL	FANCL	k562	k562	links	1	3052.0	31.0	1	1.0	0			0	0	0.685
+knockdown	ddr	FANCM	FANCM	k562	k562	links	1	3126.0	17.0	0	1.0	0			0	0	0.798
+knockdown	ddr	UBE2T	UBE2T	k562	k562	links	1	2940.0	34.0	1	1.0	0			0	0	0.835
+knockdown	ddr	USP1	USP1	k562	k562	links	1	3013.0	25.0	1	1.0	0			0	0	0.826
+knockdown	ddr	WDR48	WDR48	k562	k562	links	1	543.0	4.0	0	0.0	0			0	0	0.901
+knockdown	ddr	SLX4	SLX4	k562	k562	links	1	2995.0	29.0	0	1.0	0			0	0	0.887
+knockdown	ddr	MUS81	MUS81	k562	k562	links	1	3153.0	17.0	0	1.0	0			0	0	0.771
+knockdown	ddr	EME1	EME1	k562	k562	links	1	2921.0	24.0	0	1.0	0			0	0	0.872
+knockdown	ddr	GEN1	GEN1	k562	k562	links	1	2984.0	32.0	0	1.0	0			0	0	0.85
+knockdown	ddr	RAD18	RAD18	k562	k562	links	1	2940.0	27.0	1	0.0	0			0	0	0.797
+knockdown	ddr	UBE2A	UBE2A	k562	k562	links	1	546.0	2.0	0	0.0	0			0	0	0.889
+knockdown	ddr	UBE2B	UBE2B	k562	k562	links	1	2229.0	26.0	1	1.0	0			0	0	0.65
+knockdown	ddr	PCNA	PCNA	k562	k562	links	1	1040.0	11.0	1	0.0	1	-9.49	391	1	1	0.876
+knockdown	ddr	PCNA	PCNA	k562	k562	symbol	1	2658.0	28.0	1	1.0	1	-9.49	391	1	1	
+knockdown	ddr	POLH	POLH	k562	k562	links	1	1323.0	12.0	0	0.0	0			0	0	0.894
+knockdown	ddr	POLK	POLK	k562	k562	links	1	1523.0	10.0	0	0.0	0			0	0	0.91
+knockdown	ddr	POLI	POLI	k562	k562	links	1	3011.0	18.0	0	1.0	0			0	0	0.871
+knockdown	ddr	REV1	REV1	k562	k562	links	1	2107.0	13.0	0	1.0	0			0	0	0.893
+knockdown	ddr	REV3L	REV3L	k562	k562	links	1	2967.0	22.0	0	1.0	1	-4.11	1	0	0	0.848
+knockdown	ddr	REV3L	REV3L	k562	k562	symbol	1	1493.0	22.0	0	0.0	1	-4.11	1	0	0	
+knockdown	ddr	MAD2L2	MAD2L2	k562	k562	links	1	769.0	8.0	1	0.0	1	-8.61	1	0	0	0.892
+knockdown	ddr	MAD2L2	MAD2L2	k562	k562	symbol	1	355.0	1.0	0	0.0	1	-8.61	1	0	0	
+knockdown	ddr	TOPBP1	TOPBP1	k562	k562	links	1	215.0	0.0	0	0.0	1	-6.82	40	0	0	0.952
+knockdown	ddr	TOPBP1	TOPBP1	k562	k562	symbol	1	3361.0	30.0	0	1.0	1	-6.82	40	0	0	
+knockdown	ddr	CLSPN	CLSPN	k562	k562	links	1	3240.0	30.0	0	1.0	1	-8.69	23	0	0	0.781
+knockdown	ddr	CLSPN	CLSPN	k562	k562	symbol	1	3254.0	30.0	0	1.0	1	-8.69	23	0	0	
+knockdown	ddr	TIMELESS	TIMELESS	k562	k562	links	1	1241.0	11.0	0	0.0	1	-6.88	44	1	0	0.864
+knockdown	ddr	TIMELESS	TIMELESS	k562	k562	symbol	1	2142.0	19.0	1	0.0	1	-6.88	44	1	0	
+knockdown	ddr	TIPIN	TIPIN	k562	k562	links	1	2515.0	21.0	1	1.0	1	-6.54	0	0	0	0.886
+knockdown	ddr	TIPIN	TIPIN	k562	k562	symbol	1	329.0	0.0	0	0.0	1	-6.54	0	0	0	
+knockdown	ddr	WEE1	WEE1	k562	k562	links	1	589.0	1.0	0	0.0	1	-2.59	124	1	1	0.952
+knockdown	ddr	WEE1	WEE1	k562	k562	symbol	1	1895.0	27.0	0	0.0	1	-2.59	124	1	1	
+knockdown	ddr	CDC25A	CDC25A	k562	k562	links	1	700.0	4.0	0	0.0	0			0	0	0.955
+knockdown	ddr	CDC25C	CDC25C	k562	k562	links	1	2368.0	26.0	0	0.0	0			0	0	0.704
+knockdown	ddr	RPA1	RPA1	k562	k562	links	1	2925.0	23.0	1	1.0	1	-3.9	27	0	0	0.869
+knockdown	ddr	RPA1	RPA1	k562	k562	symbol	1	231.0	2.0	0	0.0	1	-3.9	27	0	0	
+knockdown	ddr	RPA2	RPA2	k562	k562	links	1	2022.0	15.0	0	0.0	1	-9.43	199	1	1	0.819
+knockdown	ddr	RPA2	RPA2	k562	k562	symbol	1	2888.0	20.0	0	1.0	1	-9.43	199	1	1	
+knockdown	ddr	RPA3	RPA3	k562	k562	links	1	2394.0	19.0	1	1.0	1	-8.42	84	1	1	0.938
+knockdown	ddr	RPA3	RPA3	k562	k562	symbol	1	2628.0	26.0	1	1.0	1	-8.42	84	1	1	
+knockdown	ddr	FEN1	FEN1	k562	k562	links	1	2911.0	23.0	1	1.0	1	-9.44	1	0	0	0.869
+knockdown	ddr	FEN1	FEN1	k562	k562	symbol	1	3225.0	33.0	1	1.0	1	-9.44	1	0	0	
+knockdown	ddr	LIG1	LIG1	k562	k562	links	1	3061.0	24.0	0	1.0	0			0	0	0.705
+drug	ddr	pevonedistat	CUL1,CUL4A	tahoe	tahoe	drug	2	494.5			0.0						
+drug	ddr	olaparib	PARP1	tahoe	tahoe	drug	2	1579.5			1.0						
+drug	ddr	talazoparib	PARP1	tahoe	tahoe	drug	2	438.5			0.0						
+drug	ddr	ceralasertib	ATR	tahoe	tahoe	drug	2	1328.5			0.5						
+drug	ddr	berzosertib	ATR	tahoe	tahoe	drug	2	1380.0			0.5						
+drug	ddr	prexasertib	CHEK1	tahoe	tahoe	drug	2	406.5			0.0						
+drug	ddr	adavosertib	WEE1	tahoe	tahoe	drug	2	387.5			0.0						
+drug	ddr	AZD0156	ATM	tahoe	tahoe	drug	2	1246.5			0.5						
+drug	ddr	peposertib	PRKDC	tahoe	tahoe	drug	2	1452.5			0.5						
+drug	ddr	nutlin-3a	MDM2	tahoe	tahoe	drug	2	320.0			0.0						
+drug	ddr	mirin	MRE11	tahoe	tahoe	drug	2	523.5			0.0						
+drug	ddr	B02	RAD51	tahoe	tahoe	drug	2	639.5			0.0						
+drug	ddr	ML323	USP1	tahoe	tahoe	drug	2	2404.0			1.0						
+drug	ddr	pevonedistat	CUL1,CUL4A	k562	k562	drug	1	3281.0			1.0						
+drug	ddr	olaparib	PARP1	k562	k562	drug	1	2825.0			1.0						
+drug	ddr	talazoparib	PARP1	k562	k562	drug	1	672.0			0.0						
+drug	ddr	ceralasertib	ATR	k562	k562	drug	1	393.0			0.0						
+drug	ddr	berzosertib	ATR	k562	k562	drug	1	592.0			0.0						
+drug	ddr	prexasertib	CHEK1	k562	k562	drug	1	588.0			0.0						
+drug	ddr	adavosertib	WEE1	k562	k562	drug	1	419.0			0.0						
+drug	ddr	AZD0156	ATM	k562	k562	drug	1	827.0			0.0						
+drug	ddr	peposertib	PRKDC	k562	k562	drug	1	1282.0			0.0						
+drug	ddr	nutlin-3a	MDM2	k562	k562	drug	1	526.0			0.0						
+drug	ddr	mirin	MRE11	k562	k562	drug	1	2846.0			1.0						
+drug	ddr	B02	RAD51	k562	k562	drug	1	2481.0			0.0						
+drug	ddr	ML323	USP1	k562	k562	drug	1	984.0			0.0						
+knockdown	jakstat	JAK1	JAK1	k562	k562	links	1	1308.0	8.0	0	0.0	0			0	0	0.741
+knockdown	jakstat	JAK2	JAK2	k562	k562	links	1	3121.0	20.0	0	1.0	0			0	0	0.486
+knockdown	jakstat	JAK3	JAK3	k562	k562	links	1	811.0	9.0	0	0.0	0			0	0	0.767
+knockdown	jakstat	TYK2	TYK2	k562	k562	links	1	1802.0	14.0	0	0.0	0			0	0	0.777
+knockdown	jakstat	STAT1	STAT1	k562	k562	links	1	398.0	2.0	0	0.0	0			0	0	0.88
+knockdown	jakstat	STAT2	STAT2	k562	k562	links	1	725.0	5.0	0	0.0	0			0	0	0.832
+knockdown	jakstat	STAT3	STAT3	k562	k562	links	1	1764.0	11.0	0	0.0	0			0	0	0.72
+knockdown	jakstat	STAT4	STAT4	k562	k562	links	1	1513.0	10.0	0	0.0	0			0	0	0.627
+knockdown	jakstat	STAT5A	STAT5A	k562	k562	links	1	2929.0	22.0	1	1.0	1	-6.17	0	0	0	0.75
+knockdown	jakstat	STAT5A	STAT5A	k562	k562	symbol	1	1514.0	5.0	1	0.0	1	-6.17	0	0	0	
+knockdown	jakstat	STAT5B	STAT5B	k562	k562	links	1	2893.0	16.0	1	1.0	0			0	0	0.901
+knockdown	jakstat	STAT6	STAT6	k562	k562	links	1	304.0	2.0	1	0.0	0			0	0	0.885
+knockdown	jakstat	IRF1	IRF1	k562	k562	links	1	3291.0	18.0	0	1.0	0			0	0	0.515
+knockdown	jakstat	SOCS1	SOCS1	k562	k562	links	1	791.0	5.0	0	0.0	0			0	0	0.813
+knockdown	jakstat	SOCS2	SOCS2	k562	k562	links	1	3146.0	18.0	0	1.0	0			0	0	0.451
+knockdown	jakstat	SOCS3	SOCS3	k562	k562	links	1	3144.0	14.0	0	1.0	0			0	0	0.793
+knockdown	jakstat	CISH	CISH	k562	k562	links	1	3008.0	19.0	0	1.0	0			0	0	0.622
+knockdown	jakstat	PIAS1	PIAS1	k562	k562	links	1	2434.0	13.0	0	0.0	0			0	0	0.736
+knockdown	jakstat	PIAS3	PIAS3	k562	k562	links	1	373.0	1.0	0	0.0	0			0	0	0.878
+knockdown	jakstat	PIAS4	PIAS4	k562	k562	links	1	1707.0	10.0	1	0.0	1	-1.72	111	1	1	0.818
+knockdown	jakstat	PIAS4	PIAS4	k562	k562	symbol	1	2577.0	15.0	0	1.0	1	-1.72	111	1	1	
+knockdown	jakstat	PTPN1	PTPN1	k562	k562	links	1	432.0	4.0	0	0.0	0			0	0	0.823
+knockdown	jakstat	PTPN2	PTPN2	k562	k562	links	1	841.0	4.0	0	0.0	0			0	0	0.846
+knockdown	jakstat	PTPN6	PTPN6	k562	k562	links	1	948.0	9.0	0	0.0	0			0	0	0.754
+knockdown	jakstat	PTPN11	PTPN11	k562	k562	links	1	265.0	2.0	0	0.0	0			0	0	0.862
+knockdown	jakstat	EPOR	EPOR	k562	k562	links	1	2931.0	19.0	0	1.0	0			0	0	0.766
+knockdown	jakstat	EPO	EPO	k562	k562	links	1	720.0	4.0	0	0.0	0			0	0	0.802
+knockdown	jakstat	CSF2RB	CSF2RB	k562	k562	links	1	3534.0	19.0	0	1.0	0			0	0	0.67
+knockdown	jakstat	IL2RG	IL2RG	k562	k562	links	1	2852.0	21.0	0	1.0	0			0	0	0.763
+knockdown	jakstat	IL6ST	IL6ST	k562	k562	links	1	3034.0	24.0	0	1.0	0			0	0	0.796
+knockdown	jakstat	IL10RB	IL10RB	k562	k562	links	1	436.0	2.0	0	0.0	0			0	0	0.88
+knockdown	jakstat	IFNAR1	IFNAR1	k562	k562	links	1	2409.0	13.0	0	0.0	0			0	0	0.716
+knockdown	jakstat	IFNAR2	IFNAR2	k562	k562	links	1	2855.0	16.0	0	0.0	0			0	0	0.842
+knockdown	jakstat	IFNGR1	IFNGR1	k562	k562	links	1	1837.0	9.0	0	0.0	0			0	0	0.586
+knockdown	jakstat	IFNGR2	IFNGR2	k562	k562	links	1	1474.0	8.0	0	0.0	0			0	0	0.855
+knockdown	jakstat	LEPR	LEPR	k562	k562	links	1	3068.0	18.0	1	1.0	0			0	0	0.606
+knockdown	jakstat	MPL	MPL	k562	k562	links	1	2845.0	25.0	0	1.0	0			0	0	0.601
+knockdown	jakstat	GHR	GHR	k562	k562	links	1	2914.0	18.0	0	1.0	0			0	0	0.665
+knockdown	jakstat	PRLR	PRLR	k562	k562	links	1	337.0	2.0	0	0.0	0			0	0	0.783
+knockdown	jakstat	SH2B3	SH2B3	k562	k562	links	1	2902.0	23.0	0	1.0	0			0	0	0.527
+knockdown	jakstat	PIM1	PIM1	k562	k562	links	1	687.0	3.0	0	0.0	0			0	0	0.664
+knockdown	jakstat	MYC	MYC	k562	k562	links	1	480.0	2.0	1	0.0	1	-2.41	58	1	0	0.834
+knockdown	jakstat	MYC	MYC	k562	k562	symbol	1	878.0	5.0	1	0.0	1	-2.41	58	1	0	
+knockdown	jakstat	BCL2L1	BCL2L1	k562	k562	links	1	689.0	4.0	0	0.0	1	-3.63	2	0	0	0.659
+knockdown	jakstat	BCL2L1	BCL2L1	k562	k562	symbol	1	3033.0	20.0	0	1.0	1	-3.63	2	0	0	
+knockdown	jakstat	CCND1	CCND1	k562	k562	links	1	3033.0	22.0	0	1.0	1		0	0	0	0.662
+knockdown	jakstat	CCND2	CCND2	k562	k562	links	1	819.0	2.0	0	0.0	0			0	0	0.867
+knockdown	jakstat	MCL1	MCL1	k562	k562	links	1	3041.0	27.0	0	1.0	1	-4.8	0	0	0	0.807
+knockdown	jakstat	MCL1	MCL1	k562	k562	symbol	1	1888.0	8.0	0	0.0	1	-4.8	0	0	0	
+knockdown	jakstat	GRB2	GRB2	k562	k562	links	1	2437.0	15.0	0	1.0	1	-2.49	14	0	0	0.635
+knockdown	jakstat	GRB2	GRB2	k562	k562	symbol	1	2624.0	17.0	0	1.0	1	-2.49	14	0	0	
+knockdown	jakstat	SOS1	SOS1	k562	k562	links	1	3084.0	21.0	0	1.0	0			0	0	0.793
+knockdown	jakstat	PIK3CA	PIK3CA	k562	k562	links	1	864.0	2.0	0	0.0	0			0	0	0.827
+knockdown	jakstat	PIK3R1	PIK3R1	k562	k562	links	1	1396.0	6.0	0	0.0	0			0	0	0.84
+knockdown	jakstat	AKT1	AKT1	k562	k562	links	1	2686.0	18.0	0	0.0	0			0	0	0.689
+knockdown	jakstat	CRKL	CRKL	k562	k562	links	1	3003.0	22.0	1	1.0	1	-10.78	0	0	0	0.7
+knockdown	jakstat	CRKL	CRKL	k562	k562	symbol	1	2730.0	15.0	0	1.0	1	-10.78	0	0	0	
+knockdown	jakstat	BCR	BCR	k562	k562	links	1	2442.0	17.0	1	1.0	1	-1.34	234	1	1	0.439
+knockdown	jakstat	BCR	BCR	k562	k562	symbol	1	3027.0	16.0	0	1.0	1	-1.34	234	1	1	
+knockdown	jakstat	ABL1	ABL1	k562	k562	links	1	2131.0	11.0	0	0.0	0			0	0	0.838
+knockdown	jakstat	LCK	LCK	k562	k562	links	1	1081.0	8.0	0	0.0	0			0	0	0.713
+knockdown	jakstat	LYN	LYN	k562	k562	links	1	1024.0	7.0	0	0.0	0			0	0	0.66
+drug	jakstat	navitoclax	BCL2L1	tahoe	tahoe	drug	2	1974.0			1.0						
+drug	jakstat	A-1331852	BCL2L1	tahoe	tahoe	drug	2	2156.5			1.0						
+drug	jakstat	ruxolitinib	JAK1,JAK2	tahoe	tahoe	drug	2	619.5			0.0						
+drug	jakstat	tofacitinib	JAK1,JAK3	tahoe	tahoe	drug	2	1343.5			0.5						
+drug	jakstat	fedratinib	JAK2	tahoe	tahoe	drug	2	1422.5			0.5						
+drug	jakstat	baricitinib	JAK1,JAK2	tahoe	tahoe	drug	2	2225.5			1.0						
+drug	jakstat	deucravacitinib	TYK2	tahoe	tahoe	drug	2	1442.5			0.5						
+drug	jakstat	ritlecitinib	JAK3	tahoe	tahoe	drug	2	338.5			0.0						
+drug	jakstat	imatinib	ABL1,BCR	tahoe	tahoe	drug	2	656.5			0.0						
+drug	jakstat	dasatinib	ABL1,BCR,LCK,LYN	tahoe	tahoe	drug	2	1724.5			0.5						
+drug	jakstat	S63845	MCL1	tahoe	tahoe	drug	2	2098.5			0.5						
+drug	jakstat	alpelisib	PIK3CA	tahoe	tahoe	drug	2	1776.0			1.0						
+drug	jakstat	capivasertib	AKT1	tahoe	tahoe	drug	2	1202.5			0.5						
+drug	jakstat	navitoclax	BCL2L1	k562	k562	drug	1	3421.0			1.0						
+drug	jakstat	A-1331852	BCL2L1	k562	k562	drug	1	663.0			0.0						
+drug	jakstat	ruxolitinib	JAK1,JAK2	k562	k562	drug	1	536.0			0.0						
+drug	jakstat	tofacitinib	JAK1,JAK3	k562	k562	drug	1	848.0			0.0						
+drug	jakstat	fedratinib	JAK2	k562	k562	drug	1	3076.0			1.0						
+drug	jakstat	baricitinib	JAK1,JAK2	k562	k562	drug	1	587.0			0.0						
+drug	jakstat	deucravacitinib	TYK2	k562	k562	drug	1	885.0			0.0						
+drug	jakstat	ritlecitinib	JAK3	k562	k562	drug	1	2290.0			0.0						
+drug	jakstat	imatinib	ABL1,BCR	k562	k562	drug	1	923.0			0.0						
+drug	jakstat	dasatinib	ABL1,BCR,LCK,LYN	k562	k562	drug	1	718.0			0.0						
+drug	jakstat	S63845	MCL1	k562	k562	drug	1	3202.0			1.0						
+drug	jakstat	alpelisib	PIK3CA	k562	k562	drug	1	2928.0			1.0						
+drug	jakstat	capivasertib	AKT1	k562	k562	drug	1	2652.0			1.0						

@@ -1,0 +1,85 @@
+# CellGemma and the 25 inference algorithms on four signalling pathways: findings
+
+Written 2026-12-06 from the files in `docs/results/` (each number below is in `cellgemma_pathways.md`, `cellgemma_drugs.md`, `cellgemma_triggered_genes.md` or
+`cellgemma_gene_selection.md`; the page `cellgemma_pathways.html` shows the graphs). Nothing here was fitted to make a result look better; where a result is weak it is said.
+Literature statements (Replogle 2022, Nadig 2025 and others) come from a deep-research report that was not checked against the papers; they are context, not results.
+
+## Question
+
+Does CellGemma (Gemma-4-E4B with per-dataset expression decoders, 4-bit, 8,192 generated tokens) predict the response to knocking down, or drugging, the genes of a
+signalling pathway well enough for the 25 reverse-engineering algorithms of GRN-Sim to recover the pathway's known interactions (OmniPath edges between the set's genes)?
+
+## What was run
+
+| item | amount |
+|---|---|
+| pathway sets (genes) | tRNA synthetases / integrated stress response (29), NF-κB (59), DNA damage response and repair (117), JAK-STAT (54); 229 unique genes |
+| CellGemma knockdowns | one predicted knockdown per gene, K562 decoder and K562 control cell, 391 generations (23 to 69 per set hit the token limit); plus symbol-only prompts (no knowledge-graph text) and shuffled-partner prompts as controls |
+| measured reference | Replogle K562 essential-gene CRISPRi pseudobulk (2,057 knockdowns, 8,563 genes, 109 non-targeting rows): tRNA 29 genes, DDR 37, JAK-STAT 9, NF-κB 5 have a measured knockdown |
+| drugs | 39 small molecules with a target in the sets (`examples/cellgemma_pathways/pathway_drugs.tsv`), name + SMILES + 0.5 µM, A549 control cell with the tahoe decoder and K562 control cell with the CRISPRi decoder |
+| algorithms | all 25 registered, fitted on the square knockdown x response matrix (or, for drugs, as a partial screen); CellBox and CPA-Lite averaged over 20 seeds; scored by AUROC, AUPR / prevalence ("AUPR x", 1 = chance) and hits among the top-k pairs against OmniPath; the reference for "better than luck" is the best of 25 random rankings |
+| controls | label-shuffled predictions, best-of-25-random null, degree-matched drug-target label shuffles (10 per source), random equal-size gene subsets |
+
+## Results
+
+**1. The algorithms barely beat chance on CellGemma data, and no better on measured data.** The median of the 22 non-baseline algorithms scores 0.95 to 1.06 x chance on the
+CellGemma knockdowns (best algorithm 1.14 to 1.51 x) and 1.0 to 1.5 x on the Replogle measurements (best 1.4 to 2.2 x); the 95th percentile of the best-of-25-random
+ranking is 1.1 to 2.7 x. Median AUROC is 0.46 to 0.55. In 6 of the 15 set / source combinations at least one algorithm clears the random bar, by 0.01 to 0.3 x. No algorithm leads
+consistently (`vote`, `score_vote`, `s2g` and `sfinn` are highest on average, `cpa_lite` has the most single best values and the lowest median).
+
+**2. CellGemma's knockdown profiles are mostly generic.** Raw profiles resemble the measured ones (within-set Spearman 0.60 for tRNA against 0.54 for label-shuffled
+predictions, p 0.019), but that similarity is the shared stress / growth response. After centring each response on the mean of its kind, the gene-specific part is small:
+mean agreement 0.08 for tRNA (Wilcoxon p 0.26) and 0.04 for DDR (p 0.09); retrieving a gene's own measured profile among its set gives a normalised rank of 0.43 and 0.46 (0.5 = chance;
+Wilcoxon p 0.27 and 0.37). The earlier permutation test on tRNA retrieval (rank 0.40, p 0.001) and this Wilcoxon test of the per-gene ranks disagree; the ranks of one set are not independent, so I
+take the tRNA signal as real but weak. Symbol-only prompts retrieve as well as prompts with the knowledge-graph text for tRNA, while shuffled partners remove it (rank 0.51).
+Part of the prompt circularity is known: STRING partner sentences name 247 of 812 tRNA gene pairs.
+
+**3. Choosing other genes or cell lines does not help.** Subsets chosen beforehand (strongly triggered in the measured screen, own gene lowered, no token limit hit, less generic)
+were compared with random subsets of the same size, for tRNA (28 genes) and DDR (37); NF-κB and JAK-STAT have too few measured knockdowns. None improves agreement, retrieval or edge recovery
+beyond what random subsets give, except tRNA "strongly triggered" (24 of 28 genes; retrieval p 0.048, agreement p 0.06), which is about one hit in 36 tests where two are expected by chance. Knockdown cell line is
+fixed: the model ships control cells only for A549 (drugs) and K562.
+
+**4. Which genes are well triggered (measured).** A knockdown is "triggered" when it moves more genes at |z| >= 5 than 99 % of the non-targeting rows (41 genes). tRNA: 25 of 29;
+DDR: 11 of 37 measured; JAK-STAT 3 of 9; NF-κB 2 of 5; CAR T 1 of 3; GPNMB 1 of 1. Only the tRNA set has a usable measured reference; the size of CellGemma's response does not follow the
+measured strength (Spearman 0.07 over 28 tRNA knockdowns). NF-κB, JAK-STAT, CAR T and GPNMB cannot be tested in K562 essential data.
+
+**5. Drugs do not behave like knocking down their targets.** For each drug, the predicted response over the pathway genes was compared with the knockdown profile of every candidate gene (target genes
+left out): normalised rank of the target 0.34 / 0.48 / 0.57 / 0.46 (tRNA / NF-κB / DDR / JAK-STAT, A549) and 0.33 / 0.55 / 0.59 / 0.36 (K562 decoder), all at chance (p 0.19 to 0.92). The same drug in A549 and K562
+is no more alike than two different drugs (centred rho 0.059 against 0.060; median rank of the matching drug 20 of 39). Graphs built from drug responses as partial screens (algorithms fitted on the drugged genes' responses; only pairs with a drugged regulator are ranked) do not beat shuffles of the target labels.
+The shuffles move each drug to a random other gene of the pathway with a similar number of OmniPath targets (degree-matched, 10 shuffles per source); real and shuffled runs use the same 22 non-baseline algorithms,
+best one taken. Best AUPR x with the real targets against the mean (max) of the shuffles: A549 tRNA 4.65 vs 3.98 (5.24; only 3 drugged genes), NF-κB 1.29 vs 1.37 (1.45), DDR 1.45 vs 1.63 (2.09), JAK-STAT 1.40 vs 1.21 (1.36);
+K562 decoder tRNA 2.52 vs 3.99 (5.09), NF-κB 1.46 vs 1.13 (1.27), DDR 1.45 vs 1.45 (1.68), JAK-STAT 1.25 vs 1.14 (1.23). The real labels are above all ten shuffles in three of eight cases
+(K562 NF-κB by 0.19, A549 JAK-STAT by 0.04, K562 JAK-STAT by 0.02) and below the shuffle mean in three; with ten shuffles the smallest possible p is 1/11 and about one of eight would be expected by luck at that level, so this is a
+weak hint at best, not a result. Hits among the top-k pairs are large for DDR in A549 (40 against 17.6 expected by a random ranking) but this is connectivity: the shuffled targets give 2.10 times their (lower) expected hits against 2.27 for the real ones
+(4 of 10 shuffles at least as good). The earlier statement that hits were "above chance (p 0.003 to 0.02)" and "disappear against the shuffle" is therefore correct for DDR, NF-κB A549, and tRNA; K562 NF-κB (1.75 against 1.23, 0 of 10 shuffles)
+and A549 JAK-STAT (1.56 against 1.31, 1 of 10) are the two cases where the real targets do better than the shuffles. Per-source numbers: `cellgemma_drugs.md`. Re-running the analysis moved the best AUPR by up to 0.03 (random tie-breaking and shuffle draws).
+
+**6. The same algorithms do far better on our simulations.** AUPR as a multiple of chance, 22 algorithms: simulated curated CAR T / GPNMB networks (31 to 47 genes, full knockdown screens, 100 cells) median 6.9 to 7.8 x, best 11.7 to 15.9 x;
+simulated modular networks 5.3 x (100 genes) and 13.6 x (250 genes) median, best 9.0 x and 27.2 x; 17 to 22 of 22 algorithms above 3 x. On the pathway data none reaches 3 x except the 3-drugged-gene tRNA sources.
+Reasons (inferred, not tested): in the simulations every true edge moves expression, every gene is perturbed, signs are right, no hidden regulators; OmniPath edges are mostly protein-level and incomplete, and a knockdown of an
+essential gene triggers a shared response. The measured Replogle data score as poorly as CellGemma, so most of the gap is the data and the reference, not CellGemma. A matched test (simulating these OmniPath topologies in GRN-Sim and scoring against the same edges) was not done.
+
+## Limits
+
+- One cell per prompt; 37 to 49 % of the knockdown generations and 26 to 38 % of the drug generations hit the 8,192-token limit; the CRISPRi decoder is not the recommended decoder for drugs (the SciPlex decoder run has finished, 39 drugs, 11 at the token limit, but is not analysed here).
+- tRNA has only 3 drugged genes; NF-κB and JAK-STAT have 5 and 9 measured knockdowns; the p values of the subset analysis are exploratory (many subsets and outcomes).
+- OmniPath is incomplete and edge classes "likely false" cannot be told from true unknown interactions without data.
+- The consolidated data (`cellgemma_consolidated/`) and all scores come from local files; nothing from other screens was used.
+
+## Open
+
+Generated on 2026-12-06 and **not analysed in this document**: the CAR T / GPNMB knockdown runs (66 genes, K562 decoder and control cell, one cell each; 66 generations with the knowledge-graph prompt, 26 at the token limit, and 66 with shuffled partners, 21 at the limit; `cart_gpnmb.jsonl`) and the SciPlex-decoder drug run (`drugs_sciplex.jsonl`, 39 drugs at 0.5 µM). Both sit in the git-ignored `data/downloads/cellgemma/pilot/`. Analysing them needs code that does not exist yet: `scripts/cellgemma_pathway_graphs.py` expects a measured reference per set (CAR T and GPNMB have none, so the edges would be the curated or OmniPath ones only, scored against shuffled-partner predictions) and a `sciplex` drug source next to `tahoe` and `k562`; re-running it moves the quoted numbers slightly (see the note on shuffle draws in result 5), so the documents would be regenerated together; double knockdowns (no measured K562
+truth; the Norman CRISPRa pairs are a different modality); a matched simulation of the pathway topologies; fixing the random seeds of the shuffles per source so re-runs agree exactly; the degree matching is approximate (the highest-degree real targets get lower-degree partners, so shuffles have fewer expected hits), which is why hits are compared as hits / expected hits.
+
+## Reproduce
+
+```bash
+python scripts/cellgemma_pathway_graphs.py --pilot <runs> --replogle <K562_essential h5ad> --omnipath <omnipath dir> --kg <kg_sentences.json> --out docs/results/cellgemma_pathways   # add --drugs-tsv examples/cellgemma_pathways/pathway_drugs.tsv [--only-drugs]
+python scripts/score_cellgemma_drugs.py --pilot <runs> --replogle <h5ad> --drugs examples/cellgemma_pathways/pathway_drugs.tsv --analysis docs/results/cellgemma_pathways.json --out docs/results/cellgemma_drugs
+python scripts/cellgemma_triggered_genes.py ...        # which knockdowns are triggered
+python scripts/consolidate_cellgemma_data.py ...       # one dataset: perturbations.tsv + profiles.npz
+python scripts/cellgemma_gene_selection.py --consolidated docs/results/cellgemma_consolidated --triggered docs/results/cellgemma_triggered_genes.json
+python scripts/build_cellgemma_pathways_page.py        # docs/results/cellgemma_pathways.html
+```
+
+The CellGemma generations themselves need the model (about 16 GB, not in the repo) and a GPU; the scripts above run on the stored outputs with the CPU only.
