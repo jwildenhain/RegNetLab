@@ -1,0 +1,245 @@
+{
+ "meta": {
+  "container": "iorn-qual2",
+  "image": "grn-sim-phpiorn:1.0.5-33403b5p1",
+  "url": "http://localhost:8099",
+  "genes": 50,
+  "stages": "iq,oq,pq"
+ },
+ "checks": [
+  {
+   "id": "IQ-01",
+   "title": "container exists and runs",
+   "criterion": "State.Running and Health = healthy",
+   "status": "PASS",
+   "value": "running / healthy",
+   "note": "",
+   "t": 15.3
+  },
+  {
+   "id": "IQ-02",
+   "title": "image identity",
+   "criterion": "image id, tag and build time recorded",
+   "status": "INFO",
+   "value": "sha256:ba67487c6cf96565f74cbcfab3b5efec8b8688d50b186b1c82d216fa120e7c12 grn-sim-phpiorn:1.0.5-33403b5p1 created 2026-12-06T02:43:24.892960034Z 1970830342 bytes",
+   "note": "",
+   "t": 15.3
+  },
+  {
+   "id": "IQ-03",
+   "title": "installed package",
+   "criterion": "grn_sim imports from site-packages (not an editable install); version recorded",
+   "status": "PASS",
+   "value": "1.0.5 at /usr/local/lib/python3.11/site-packages/grn_sim",
+   "note": "",
+   "t": 19.8
+  },
+  {
+   "id": "IQ-04",
+   "title": "runtime",
+   "criterion": "Python 3.11, numpy / scipy / scikit-learn / torch present, graphviz `dot` present",
+   "status": "PASS",
+   "value": "python 3.11.18; {'numpy': '2.4.6', 'scipy': '1.17.1', 'sklearn': '1.9.1', 'torch': '2.15.0+cpu', 'numba': '0.68.1', 'pandas': '2.3.3', 'networkx': '3.6.1', 'h5py': '3.16.0', 'anndata': '0.12.19'}; dot=/usr/bin/dot",
+   "note": "",
+   "t": 19.8
+  },
+  {
+   "id": "IQ-05",
+   "title": "algorithm registry",
+   "criterion": "25 registered algorithms",
+   "status": "PASS",
+   "value": 25,
+   "note": "",
+   "t": 19.8
+  },
+  {
+   "id": "IQ-06",
+   "title": "process user and BLAS threads",
+   "criterion": "recorded (root is an observation, OPENBLAS_NUM_THREADS must be 1)",
+   "status": "PASS",
+   "value": "uid 0, OPENBLAS_NUM_THREADS=1",
+   "note": "container runs as root",
+   "t": 19.8
+  },
+  {
+   "id": "IQ-07",
+   "title": "installed code is the committed source",
+   "criterion": "all 147 files of <scratch>/iorn_head/src/grn_sim are installed unchanged",
+   "status": "PASS",
+   "value": "147 identical, 0 differ, 0 missing, 0 extra",
+   "note": "differ: [] missing: []",
+   "t": 21.7
+  },
+  {
+   "id": "IQ-08",
+   "title": "configuration",
+   "criterion": "port 8080 published, /app/data mounted, GRN_SIM_HOME=/app/data, HOST=0.0.0.0, a health check is defined",
+   "status": "PASS",
+   "value": "ports ['8080/tcp']; mounts [('<scratch>/home_final', '/app/data')]; restart policy no",
+   "note": "",
+   "t": 21.7
+  },
+  {
+   "id": "IQ-09",
+   "title": "archive in the data volume",
+   "criterion": "rgn_db.sqlite exists in /app/data",
+   "status": "PASS",
+   "value": "total 7412 | drwxrwxr-x 2 1000 1000    4096 Dec  6 02:45 . | drwxr-xr-x 1 root root    4096 Dec  6 02:45 .. | -rw-r--r-- 1 root root   10343 Dec  6 02:45 jobs.json | -rw-r--r-- 1 root root 7565312 Dec",
+   "note": "",
+   "t": 21.8
+  },
+  {
+   "id": "IQ-10",
+   "title": "status endpoint",
+   "criterion": "200 with status ready and a database path under /app/data",
+   "status": "PASS",
+   "value": {
+    "db_path": "/app/data/rgn_db.sqlite",
+    "nw_rows": 7,
+    "alg_rows": 118
+   },
+   "note": "",
+   "t": 21.8
+  },
+  {
+   "id": "IQ-11",
+   "title": "web page",
+   "criterion": "200, six tabs (wizard, sos, history, vcc, figures, jobs)",
+   "status": "PASS",
+   "value": "200 582144 bytes tabs ['tab-figures', 'tab-history', 'tab-jobs', 'tab-sos', 'tab-vcc', 'tab-wizard']",
+   "note": "",
+   "t": 21.9
+  },
+  {
+   "id": "OQ-01",
+   "title": "algorithm list",
+   "criterion": "/api/algorithms lists 25 keys",
+   "status": "PASS",
+   "value": 25,
+   "note": "",
+   "t": 36.0
+  },
+  {
+   "id": "OQ-02",
+   "title": "endpoints behind the six tabs",
+   "criterion": "all 15 GET endpoints answer 200 with valid JSON",
+   "status": "PASS",
+   "value": "15/15",
+   "note": "",
+   "t": 37.3
+  },
+  {
+   "id": "OQ-03",
+   "title": "bad input is refused",
+   "criterion": "every bad request gets a 4xx without a traceback or file content",
+   "status": "PASS",
+   "value": "19/19",
+   "note": "",
+   "t": 37.3
+  },
+  {
+   "id": "OQ-04",
+   "title": "50-gene run of every mechanistic simulator, all 25 algorithms",
+   "criterion": "40 runs (4 engines x 8 topologies, 2 extra dynamics presets, 6 calibration presets): 200, 50 genes, finite, in range, every algorithm returns",
+   "status": "PASS",
+   "value": "40/40 clean",
+   "note": "",
+   "t": 2428.8
+  },
+  {
+   "id": "OQ-05",
+   "title": "inference beats chance on every engine",
+   "criterion": "the best algorithm's AUPR exceeds by_chance in every run",
+   "status": "PASS",
+   "value": {
+    "hill_nonlinear": "best AUPR median 0.58 over 8 topologies",
+    "cellbox_neural_ode": "best AUPR median 0.23 over 8 topologies",
+    "linear_jacobian": "best AUPR median 0.54 over 8 topologies",
+    "perturb_seq_counts": "best AUPR median 0.57 over 8 topologies"
+   },
+   "note": "",
+   "t": 2428.8
+  },
+  {
+   "id": "OQ-06",
+   "title": "downloads and exports of the open network",
+   "criterion": "trajectory, gene profile, archive load, Perturb-seq realism score, .msmt, .pert, .dot, .svg answer 200 and are not empty; the export is a zip holding an HDF5 .h5ad",
+   "status": "PASS",
+   "value": "export 363904 bytes, files ['iorn-535030_perturb_seq_knockdown_lna_20cells.h5ad'], HDF5 magic b'\\x89HDF'",
+   "note": "",
+   "t": 2431.8
+  },
+  {
+   "id": "OQ-07",
+   "title": "Tab 4 generators at 50 genes",
+   "criterion": "mechanistic + linear SEM + nonlinear SCM + NB copula + Boolean all return rows on the open network and on five pathway / mode / selection settings",
+   "status": "PASS",
+   "value": "5/5 requests clean",
+   "note": "",
+   "t": 3469.9
+  },
+  {
+   "id": "OQ-08",
+   "title": "job queue",
+   "criterion": "a generate+infer job is accepted (202), a direct simulate during a job is refused with 409 (or the job was too fast), jobs finish, a queued job can be cancelled, finished jobs can be cleared",
+   "status": "PASS",
+   "value": "submit 202, simulate-while-busy 409, states ['done'], cancel True, clear 200",
+   "note": "",
+   "t": 3486.3
+  },
+  {
+   "id": "PQ-01",
+   "title": "same seed, same network",
+   "criterion": "two runs with the same seed give an identical true matrix and identical response matrix X",
+   "status": "PASS",
+   "value": "runs iorn-621227 / iorn-648349",
+   "note": "",
+   "t": 3537.8
+  },
+  {
+   "id": "PQ-02",
+   "title": "same seed, same best-algorithm score",
+   "criterion": "best algorithm and its AUPR agree between the two runs",
+   "status": "PASS",
+   "value": "atlasshift 0.59 vs atlasshift 0.59",
+   "note": "",
+   "t": 3537.8
+  },
+  {
+   "id": "PQ-03",
+   "title": "run time and memory at 50 genes",
+   "criterion": "all algorithms in the inference call < 120 s, container memory < 4 GB",
+   "status": "PASS",
+   "value": "algorithms 14.1 s (inference call 23.64 s, simulation 2.99 s); container 1.734GiB / 125.7GiB | 0.02%",
+   "note": "",
+   "t": 3538.8
+  },
+  {
+   "id": "PQ-04",
+   "title": "soak: 24 generate+infer jobs",
+   "criterion": "all accepted, all done, none failed, memory stays below 4 GB",
+   "status": "PASS",
+   "value": "accepted 24/24; states {'done': 10}; 140 s; memory 1.791GiB / 125.7GiB",
+   "note": "",
+   "t": 3678.6
+  },
+  {
+   "id": "PQ-05",
+   "title": "restart",
+   "criterion": "healthy again within 180 s, archive rows unchanged",
+   "status": "PASS",
+   "value": "healthy after 17 s; networks 76 -> 76, algorithm rows 1327 -> 1327",
+   "note": "",
+   "t": 3695.7
+  },
+  {
+   "id": "PQ-06",
+   "title": "archived run loads after the restart",
+   "criterion": "200 and the same true matrix",
+   "status": "PASS",
+   "value": 200,
+   "note": "",
+   "t": 3696.0
+  }
+ ]
+}
