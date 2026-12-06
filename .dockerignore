@@ -12,3 +12,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+
+# The local virtual environment (hundreds of MB) and the tour videos are never part of the image
+.venv/
+docs/tour/

@@ -144,8 +144,8 @@ The method descends from `phpIoRN` of the Bachelor of Honours thesis of J. Wilde
   pages     = {247--256},
   year      = {2006},
   publisher = {IET},
-  doi       = {10.1049/ip-syb:20050073},
-  url       = {https://doi.org/10.1049/ip-syb:20050073}
+  doi       = {10.1049/ip-syb:20050092},
+  url       = {https://doi.org/10.1049/ip-syb:20050092}
 }
 ```
 

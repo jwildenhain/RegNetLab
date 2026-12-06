@@ -113,4 +113,4 @@ A 24-check installation, operation and performance qualification of the containe
 
 ## About the name
 
-The software descends from `phpIoRN` (Wildenhain & Crampin, *IEE Proc Syst Biol* 2006; 153(4):247-256, doi:10.1049/ip-syb:20050073). It was called IoRN (*Inference of Regulatory Networks*) until 2026-12-06, when it was renamed RegNetLab. The Python package, the command line, the Docker image and the repository are not renamed yet and are still called `grn-sim` / `gene-network-sim-inference`.
+The software descends from `phpIoRN` (Wildenhain & Crampin, *IEE Proc Syst Biol* 2006; 153(4):247-256, doi:10.1049/ip-syb:20050092). It was called IoRN (*Inference of Regulatory Networks*) until 2026-12-06, when it was renamed RegNetLab. The Python package, the command line, the Docker image and the repository are not renamed yet and are still called `grn-sim` / `gene-network-sim-inference`.

@@ -46,4 +46,4 @@ It also runs the same algorithms on published perturbation data with known inter
 ## Cite
 
 Wildenhain J, Crampin EJ (2006). Reconstructing gene regulatory networks: from random to scale-free connectivity. *IEE Proceedings - Systems Biology* 153(4): 247-256.
-[doi:10.1049/ip-syb:20050073](https://doi.org/10.1049/ip-syb:20050073)
+[doi:10.1049/ip-syb:20050092](https://doi.org/10.1049/ip-syb:20050092)

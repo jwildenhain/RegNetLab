@@ -2,7 +2,7 @@
 
 > **Status: draft.** Assembled on 2026-12-06 from the documents in this repository (`docs/`, `SPECIFICATION.md`, `README.md`). Not peer reviewed. Authors, affiliations and the final title are left open.
 > **Every number in the text is taken from a file of this repository; the file is named in square brackets** (paths relative to the repository root). Nothing was re-measured for this document.
-> Statements that come from literature reports and were not checked against the papers are marked as such. The references at the end are those the repository's own documents cite.
+> Statements that come from literature reports and were not checked against the papers are marked as such. The references at the end are those the repository's own documents cite; their bibliographic details were checked against the publishers' records on 2026-12-06 (see the note there).
 > A shorter, non-technical version is [`WHITE_PAPER.md`](WHITE_PAPER.md).
 
 **Software:** RegNetLab (until 2026-12-06 called IoRN, *Inference of Regulatory Networks*), repository `jwildenhain/gene-network-sim-inference` (Python package `grn-sim`, MIT licence).
@@ -236,26 +236,26 @@ described in `docs/results/CELLGEMMA_PATHWAYS_FINDINGS.md`; the model weights ar
 
 ## References
 
-Entries are those named in this repository's documents (`docs/`, `README.md`, `src/grn_sim/inference/descriptions.py`). Volume, page and author details were **not** checked against the papers for this draft; complete and verify them before submission.
+Entries are those named in this repository's documents (`docs/`, `README.md`, `src/grn_sim/inference/descriptions.py`). On 2026-12-06 each entry with a record was checked against the publisher's metadata (Crossref; Europe PMC for entry 1; the PMLR and NeurIPS proceedings pages and arXiv for entries 10 and 15): title, authors, venue, year, volume, pages and DOI. Entries 2, 16 and 17 have no such record and say so. The check corrected the DOI of entry 1 (the one in the repository's README pointed to nothing), the DOI of entry 7 (it pointed to a different paper, the DREAM3 assessment of Prill et al.), the year, authors and title of entry 11, and the venues of the two methods in entry 14.
 
-1. Wildenhain J, Crampin EJ. Reconstructing gene regulatory networks: from random to scale-free connectivity. *IEE Proc Syst Biol* 2006; 153(4):247-256. doi:10.1049/ip-syb:20050073. (As cited in `README.md`.)
-2. Wildenhain J. Bachelor of Honours thesis, 2004/2005 (Table 4.1: the *E. coli* SOS benchmark).
-3. Gardner TS, di Bernardo D, Lorenz D, Collins JJ. Inferring genetic networks and identifying compound mode of action via expression profiling. *Science* 2003. doi:10.1126/science.1081900. (NIR; SOS data.)
-4. Norman TM et al. Exploring genetic interaction manifolds constructed from rich single-cell phenotypes. *Science* 2019. doi:10.1126/science.aax4438.
-5. Replogle JM et al. Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq. *Cell* 2022. doi:10.1016/j.cell.2022.05.013.
-6. Marbach D et al. DREAM4 in-silico network challenge / Generating realistic in silico gene networks for performance assessment of reverse engineering methods. *J Comput Biol* 2009. doi:10.1089/cmb.2008.09TT.
-7. Huynh-Thu VA, Irrthum A, Wehenkel L, Geurts P. Inferring regulatory networks from expression data using tree-based methods (GENIE3). *PLoS ONE* 2010. doi:10.1371/journal.pone.0009202.
-8. Moerman T et al. GRNBoost2 and Arboreto. *Bioinformatics* 2019.
-9. Margolin AA et al. ARACNE / Reverse engineering cellular networks. *Nat Protoc* 2006; Basso K et al. 2005.
-10. Zheng X, Aragam B, Ravikumar P, Xing EP. DAGs with NO TEARS. *NeurIPS* 2018.
-11. Brown M, Morris J, Lappalainen T, Knowles DA. inspre (inverse sparse regression for causal inference with interventions). *Nat Commun* 2024.
-12. Feizi S, Marbach D, Médard M, Kellis M. Network deconvolution as a general method to distinguish direct dependencies in networks. *Nat Biotechnol* 2013.
-13. CellBox (Sander laboratory). *Cell Systems*. (Year and authors as cited in `descriptions.py`: not given.)
-14. DeepRIG. *PLoS Comput Biol* 2024. SFINN. *Brief Bioinform* 2024.
-15. Lotfollahi M et al. CPA (compositional perturbation autoencoder). *Mol Syst Biol* 2023. Rohbeck M et al. BICYCLE. *CLeaR* 2024. Lopez R, Hao J, Regev A et al. DCD-FG. *NeurIPS* 2022.
-16. Arc Institute Virtual Cell Challenge 2026; AtlasShift port of `kaipengm2/Virtual-Cell-Challenge-2026` (GitHub).
-17. CellGemma (Gemma-4-E4B with per-dataset decoders): as described in `docs/results/CELLGEMMA_PATHWAYS_FINDINGS.md`; the model's own citation is not given there.
-18. OmniPath, STRING: used as reference interaction databases in Section 3.10 (versions as recorded in `docs/results/CELLGEMMA_PATHWAYS_FINDINGS.md`).
+1. Wildenhain J, Crampin EJ. Reconstructing gene regulatory networks: from random to scale-free connectivity. *IEE Proc Syst Biol* 2006; 153(4):247-256. doi:10.1049/ip-syb:20050092.
+2. Wildenhain J. *In Silico Modelling of Gene Networks and Reverse Engineering of Transcriptional Networks.* Bachelor of Honours thesis, University of Edinburgh, 2004/2005 (Table 4.1: the *E. coli* SOS benchmark). Unpublished; no record to check.
+3. Gardner TS, di Bernardo D, Lorenz D, Collins JJ. Inferring genetic networks and identifying compound mode of action via expression profiling. *Science* 2003; 301(5629):102-105. doi:10.1126/science.1081900. (NIR; SOS data.)
+4. Norman TM, Horlbeck MA, Replogle JM, Ge AY, et al. Exploring genetic interaction manifolds constructed from rich single-cell phenotypes. *Science* 2019; 365(6455):786-793. doi:10.1126/science.aax4438.
+5. Replogle JM, Saunders RA, Pogson AN, Hussmann JA, et al. Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq. *Cell* 2022; 185(14):2559-2575.e28. doi:10.1016/j.cell.2022.05.013.
+6. Marbach D, Schaffter T, Mattiussi C, Floreano D. Generating realistic *in silico* gene networks for performance assessment of reverse engineering methods. *J Comput Biol* 2009; 16(2):229-239. doi:10.1089/cmb.2008.09TT. Marbach D, Prill RJ, Schaffter T, Mattiussi C, Floreano D, Stolovitzky G. Revealing strengths and weaknesses of methods for gene network inference. *Proc Natl Acad Sci USA* 2010; 107(14):6286-6291. doi:10.1073/pnas.0913357107. (The DREAM4 in-silico networks.)
+7. Huynh-Thu VA, Irrthum A, Wehenkel L, Geurts P. Inferring regulatory networks from expression data using tree-based methods (GENIE3). *PLoS ONE* 2010; 5(9):e12776. doi:10.1371/journal.pone.0012776.
+8. Moerman T, Aibar Santos S, Bravo González-Blas C, Simm J, et al. GRNBoost2 and Arboreto: efficient and scalable inference of gene regulatory networks. *Bioinformatics* 2019; 35(12):2159-2161. doi:10.1093/bioinformatics/bty916.
+9. Margolin AA, Nemenman I, Basso K, Wiggins C, et al. ARACNE: an algorithm for the reconstruction of gene regulatory networks in a mammalian cellular context. *BMC Bioinformatics* 2006; 7(Suppl 1):S7. doi:10.1186/1471-2105-7-S1-S7. Margolin AA, Wang K, Lim WK, Kustagi M, et al. Reverse engineering cellular networks. *Nat Protoc* 2006; 1(2):662-671. doi:10.1038/nprot.2006.106. Basso K, Margolin AA, Stolovitzky G, Klein U, et al. Reverse engineering of regulatory networks in human B cells. *Nat Genet* 2005; 37(4):382-390. doi:10.1038/ng1532.
+10. Zheng X, Aragam B, Ravikumar P, Xing EP. DAGs with NO TEARS: continuous optimization for structure learning. *Advances in Neural Information Processing Systems 31 (NeurIPS 2018)*. arXiv:1803.01422.
+11. Brown BC, Tokolyi A, Morris JA, Lappalainen T, et al. Large-scale causal discovery using interventional data sheds light on gene network structure in K562 cells (inspre). *Nat Commun* 2025; 16(1). doi:10.1038/s41467-025-64353-7. Preprint: bioRxiv 2023, doi:10.1101/2023.10.13.562293.
+12. Feizi S, Marbach D, Médard M, Kellis M. Network deconvolution as a general method to distinguish direct dependencies in networks. *Nat Biotechnol* 2013; 31(8):726-733. doi:10.1038/nbt.2635.
+13. Yuan B, Shen C, Luna A, Korkut A, et al. CellBox: interpretable machine learning for perturbation biology with application to the design of cancer combination therapy. *Cell Syst* 2021; 12(2):128-140.e4. doi:10.1016/j.cels.2020.11.013.
+14. DeepRIG: Wang J, Chen Y, Zou Q. Inferring gene regulatory network from single-cell transcriptomes with graph autoencoder model. *PLoS Genet* 2023; 19(9):e1010942. doi:10.1371/journal.pgen.1010942. SFINN: Wang Y, Zhou F, Guan J. SFINN: inferring gene regulatory network from single-cell and spatial transcriptomic data with shared factor neighborhood and integrated neural network. *Bioinformatics* 2024; 40(7):btae433. doi:10.1093/bioinformatics/btae433.
+15. Lotfollahi M, Klimovskaia Susmelj A, De Donno C, Hetzel L, et al. Predicting cellular responses to complex perturbations in high-throughput screens (CPA). *Mol Syst Biol* 2023; 19(6):e11517. doi:10.15252/msb.202211517. Rohbeck M, Clarke B, Mikulik K, Pettet A, Stegle O, Ueltzhöffer K. Bicycle: intervention-based causal discovery with cycles. *Proc Mach Learn Res (CLeaR 2024)* 236:209-242. Lopez R, Hütter J-C, Pritchard JK, Regev A. Large-scale differentiable causal discovery of factor graphs (DCD-FG). *Advances in Neural Information Processing Systems 35 (NeurIPS 2022)*: 19290-19303.
+16. Roohani YH, Hua TJ, Tung P, Bounds LR, et al. Virtual Cell Challenge: toward a Turing test for the virtual cell. *Cell* 2025; 188(13):3370-3374. doi:10.1016/j.cell.2025.06.008 (the Arc Institute challenge; this work uses a 2026 leaderboard entry). The AtlasShift port is of the public GitHub code `kaipengm2/Virtual-Cell-Challenge-2026` (no publication; its rank and score were not verified here).
+17. CellGemma: Google DeepMind, open model built on Gemma 4 E4B (Hugging Face `google/cellgemma-e4b`, Apache 2.0; the model card names no paper). Used here with per-dataset expression decoders, as described in `docs/results/CELLGEMMA_PATHWAYS_FINDINGS.md`.
+18. Türei D, Valdeolivas A, Gul L, Palacio-Escat N, et al. Integrated intra- and intercellular signaling knowledge for multicellular omics analysis (OmniPath). *Mol Syst Biol* 2021; 17(3):e9923. doi:10.15252/msb.20209923. Szklarczyk D, Kirsch R, Koutrouli M, Nastou K, et al. The STRING database in 2023: protein-protein association networks and functional enrichment analyses for any sequenced genome of interest. *Nucleic Acids Res* 2023; 51(D1):D638-D646. doi:10.1093/nar/gkac1000. Both are the reference interaction databases of Section 3.10; the versions used are recorded in `docs/results/CELLGEMMA_PATHWAYS_FINDINGS.md`.
 
 ## Supplement: where each section's numbers come from
 
