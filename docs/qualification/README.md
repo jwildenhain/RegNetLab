@@ -93,7 +93,18 @@ Eight passes were run; after each one I fixed what it, or my looking at its pict
 - Whether an algorithm is *right* on real data: this is what the CellGemma and benchmark pages are for. OQ-05 only requires the best algorithm to beat a random ranking on simulated data.
 - The container runs as root (observation IQ-06); the production container does too.
 
-## Deployment (2026-12-06)
+## Deployment (2026-12-06, second swap: image 1.0.5-34cc82c)
+
+Later the same day the production container was replaced again, by image `grn-sim-phpiorn:1.0.5-34cc82c` (the qualified image above), on the owner's instruction. The queue was idle (0 queued, 0 running); the archive was copied to `data/backups/rgn_db.before-1.0.5-34cc82c-swap-2026-12-06.sqlite` (SHA-256 `cf242bf7...`, identical to the live file, which had not changed since 2026-11-21); the old container was stopped (exit 137 after the grace period), renamed `grn-sim-phpiorn-old-1.0.5-33403b5p1` and its restart policy set to `no`.
+After the swap: healthy after about 24 s, 516 networks and 12,900 algorithm rows unchanged (`/api/status`), the archive file's hash unchanged, `/`, `/api/status`, `/api/algorithms`, `/api/history`, `/api/jobs` and `/api/benchmark/overall_stats` answer 200, the page title is "RegNetLab", 25 algorithms, Tab 5 reads 25 algorithms / 1,725 evaluations (69 sweep networks), the queue shows 0 running / 0 queued. The browser tests were not run against production because they add runs to the archive. `grn-sim-phpiorn:latest` now points to the same image (ID `6473efeca239`). Started with the command below (same as the first swap, other tag):
+
+```bash
+docker run -d --name grn-sim-phpiorn --restart unless-stopped -p 8085:8080 -e HOST=0.0.0.0 -e PORT=8080 -v "$PWD/data:/app/data" grn-sim-phpiorn:1.0.5-34cc82c
+```
+
+**Roll back to 1.0.5-33403b5p1:** `docker rm -f grn-sim-phpiorn && docker rename grn-sim-phpiorn-old-1.0.5-33403b5p1 grn-sim-phpiorn && docker update --restart unless-stopped grn-sim-phpiorn && docker start grn-sim-phpiorn && docker tag grn-sim-phpiorn:1.0.5-33403b5p1 grn-sim-phpiorn:latest`. The archive is not changed by either image's start-up; the backup above is only needed if a run was added in between and has to be undone.
+
+### Deployment of 2026-12-06, first swap (image 1.0.5-33403b5p1)
 
 The production container `grn-sim-phpiorn` (port 8085, bind mount `./data` -> `/app/data`, `--restart unless-stopped`) was replaced on 2026-12-06 by image `grn-sim-phpiorn:1.0.5-33403b5p1`, on the owner's instruction. Before the swap the queue was idle (0 queued, 0 running);
 the container was stopped (it does not handle SIGTERM, so Docker killed it after the 60 s grace period, exit 137; the archive file had not changed since 2026-11-21), and the archive was copied to `data/backups/rgn_db.before-1.0.5-33403b5p1-swap-2026-12-06.sqlite` (SHA-256 identical to the live file).
