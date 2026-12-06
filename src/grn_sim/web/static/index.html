@@ -13,7 +13,7 @@
       document.documentElement.setAttribute("data-theme", resolved);
     } catch (e) {}
   </script>
-  <title>phpIoRN / GRN-Sim — Gene Network Perturbation Simulator &amp; Reverse-Engineering Suite</title>
+  <title>RegNetLab: simulate, infer, score — Gene Network Perturbation Simulator &amp; Reverse-Engineering Suite</title>
   <style>
     :root {
       /* Light & Dark design tokens with prefers-color-scheme fallback and light-dark() */
@@ -562,6 +562,9 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
+    /* a count or a name in a panel heading stays on one line; the heading text is what wraps */
+    .panel-title .badge { white-space: nowrap; flex-shrink: 0; }
+
     .badge-emerald {
       background: rgba(16, 185, 129, 0.15);
       color: var(--ink-emerald);
@@ -751,6 +754,33 @@
     table.data-table tr.selected-row td {
       background: rgba(99, 102, 241, 0.16);
     }
+
+    /* The archive table is wider than the page: keep its action buttons in view while the rest scrolls sideways */
+    #tbl-history th:last-child,
+    #tbl-history td:last-child {
+      position: sticky;
+      right: 0;
+      background: var(--bg-card);
+      box-shadow: -8px 0 8px -8px rgba(15, 23, 42, 0.35);
+      white-space: nowrap;
+    }
+    #tbl-history tr:hover td:last-child {
+      background: linear-gradient(rgba(56, 189, 248, 0.08), rgba(56, 189, 248, 0.08)), var(--bg-card);
+    }
+    #tbl-history tr.selected-row td:last-child {
+      background: linear-gradient(rgba(99, 102, 241, 0.16), rgba(99, 102, 241, 0.16)), var(--bg-card);
+    }
+    #tbl-history .row-actions { display: flex; gap: 6px; align-items: center; }
+    /* One line per run: the cells wrapped (run id, dates, download links) and made every row 113 px high; the table scrolls sideways anyway */
+    #tbl-history td { white-space: nowrap; }
+
+    /* The same for the eight-column comparison table of Step 6: wrapped headers and tighter cells keep F1 and Total Errors in view */
+    #tbl-alg-comparison th.sortable { white-space: normal; vertical-align: bottom; padding-right: 14px; }
+    #tbl-alg-comparison th, #tbl-alg-comparison td { padding: 8px 6px; }
+
+    /* The leaderboard has 13 columns: let the headers wrap so that the standing column is not pushed out of view */
+    #tbl-overall-leaderboard th.sortable { white-space: normal; vertical-align: bottom; }
+    #tbl-overall-leaderboard td .badge { white-space: nowrap; }
 
     /* Sortable Table Styles */
     table.data-table th.sortable {
@@ -1061,6 +1091,11 @@
       .two-col-grid, .three-col-grid { grid-template-columns: 1fr; }
     }
 
+    /* The algorithm comparison table has eight columns: give it more than half the row (it scrolls sideways when squeezed, hiding F1 and Total Errors) */
+    @media (min-width: 821px) {
+      #panel-step6-cmat { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    }
+
     @media (max-width: 600px) {
       .stat-grid { grid-template-columns: repeat(2, 1fr); }
       /* the Virtual Cell form kept its desktop widths and pushed the page sideways */
@@ -1072,7 +1107,8 @@
     #global-load.on { display: block; }
     #global-load .bar { height: 3px; background: linear-gradient(90deg, #38bdf8, #10b981, #6366f1, #38bdf8); background-size: 200% 100%;
                         animation: shimmerProgress 1.4s linear infinite; }
-    #global-load .msg { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 24px);
+    /* at the bottom of the window: at the top it covered the page title and the tabs for as long as a request ran */
+    #global-load .msg { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 24px);
                         padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap;
                         overflow: hidden; text-overflow: ellipsis; background: var(--bg-card, #fff); color: var(--text-main, #0f172a);
                         border: 1px solid var(--border, #cbd5e1); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); }
@@ -1115,8 +1151,8 @@
     .archive-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 10px 2px 4px; font-size: 12px; color: var(--text-muted); }
     .archive-pager-buttons { display: inline-flex; gap: 6px; }
     .archive-pager-buttons button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .archive-pager-size { display: inline-flex; align-items: center; gap: 6px; }
-    .archive-pager-size select { padding: 3px 8px; font-size: 12px; }
+    .archive-pager-size { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }      /* the label was squeezed into three lines by the select */
+    .archive-pager-size select { padding: 3px 8px; font-size: 12px; width: auto; }
 
     /* A visible keyboard focus everywhere, and a way past the navigation */
     :focus-visible { outline: 3px solid var(--accent-indigo); outline-offset: 2px; border-radius: 3px; }
@@ -1150,10 +1186,10 @@
   <header class="topbar">
     <div class="topbar-row">
       <div class="brand">
-        <div class="brand-badge">phpIoRN / GRN-Sim</div>
+        <div class="brand-badge" title="RegNetLab: simulate, infer, score (formerly phpIoRN / IoRN / GRN-Sim)">RegNetLab</div>
         <div class="brand-title">
           <h1>In Silico Gene Network Perturbation Simulator &amp; Inference Engine</h1>
-          <p>Wildenhain &amp; Crampin (2006) <em>IEE Proc. Systems Biology</em> 153(4):247–256 &bull; Honours Thesis (2004)</p>
+          <p>simulate, infer, score &bull; formerly phpIoRN / IoRN: Wildenhain &amp; Crampin (2006) <em>IEE Proc. Systems Biology</em> 153(4):247–256 &bull; Honours Thesis (2004)</p>
         </div>
       </div>
 
@@ -1286,7 +1322,7 @@
           <div class="form-group step-section" id="step-section-1" style="border-radius:8px;padding:10px 12px;margin-bottom:12px;background:var(--bg-card);border:1px solid var(--border);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
               <label class="form-label" style="margin:0;font-weight:700;">Step 1: Analysis Mode (Page_CMS_Layout)</label>
-              <span class="badge badge-sm" style="font-size:10px;">Step 1</span>
+              <span class="badge badge-sm" style="font-size:10px;white-space:nowrap;flex-shrink:0;">Step 1</span>
             </div>
             <select id="sim-mode" onchange="onModeChange()">
               <option value="insilico" selected>In Silico ODE Network Generation</option>
@@ -1304,7 +1340,7 @@
           <div class="step-section" id="step-section-2" style="border-radius:8px;padding:10px 12px;margin-bottom:12px;background:var(--bg-card);border:1px solid var(--border);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <span style="font-size:12px;font-weight:700;color:var(--text-main);">Step 2: Topology &amp; Kinetic Noise</span>
-              <span class="badge badge-sm" style="font-size:10px;">Step 2</span>
+              <span class="badge badge-sm" style="font-size:10px;white-space:nowrap;flex-shrink:0;">Step 2</span>
             </div>
             <!-- Lock message when direct empirical data is loaded -->
             <div id="step2-empirical-locked-message" class="empirical-lock-badge" style="display:none;background:rgba(239, 68, 68, 0.08);border:1px solid rgba(239, 68, 68, 0.28);color:var(--text-main);padding:8px 10px;border-radius:6px;font-size:11.5px;margin-bottom:10px;">
@@ -1405,13 +1441,14 @@
 
           <!-- Step 5: Inference Algorithms -->
           <div class="form-group step-section" id="step-section-5" style="border-radius:8px;padding:10px 12px;margin-top:14px;background:var(--bg-card);border:1px solid var(--border);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <label class="form-label" style="margin:0;font-weight:700;">Step 5: Reverse-Engineering (<span class="alg-total">25</span> Algorithms)</label>
-              <div style="display:flex;gap:6px;align-items:center;">
-                <button type="button" class="btn btn-secondary btn-sm" style="font-size:10.5px;padding:2px 8px;cursor:pointer;" onclick="setAllAlgorithms(true)" title="Select all 25 available reverse-engineering algorithms">All (<span class="alg-total">25</span>)</button>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 8px;margin-bottom:8px;">
+              <!-- the label is a flex box: one inner span keeps "(25 Algorithms)" in the sentence instead of three separate flex items -->
+              <label class="form-label" style="margin:0;font-weight:700;"><span>Step 5: Reverse-Engineering (<span class="alg-total">25</span> Algorithms)</span></label>
+              <span class="badge badge-sm" style="font-size:10px;white-space:nowrap;flex-shrink:0;">Step 5</span>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex-basis:100%;">
+                <button type="button" class="btn btn-secondary btn-sm" style="font-size:10.5px;padding:2px 8px;cursor:pointer;" onclick="setAllAlgorithms(true)" title="Select all 25 available reverse-engineering algorithms"><span>All (<span class="alg-total">25</span>)</span></button>
                 <button type="button" class="btn btn-secondary btn-sm" style="font-size:10.5px;padding:2px 8px;cursor:pointer;" onclick="setAllAlgorithms(false)" title="Clear all selections">Clear</button>
                 <button type="button" class="btn btn-secondary btn-sm" style="font-size:10.5px;padding:2px 8px;cursor:pointer;" onclick="setThesisCoreAlgorithms()" title="Select the 6 core 2004/2006 thesis algorithms (S2G, G2S, Vote, NIR, FAST, By-Chance)">Thesis Core (6)</button>
-                <span class="badge badge-sm" style="font-size:10px;">Step 5</span>
               </div>
             </div>
             <div class="alg-checkboxes">
@@ -1535,7 +1572,7 @@
                   </div>
                   <div style="font-size:11px;color:var(--text-muted);">Observed vs Inferred 9-state edge classification (new_stats.m)</div>
                 </div>
-                <div style="display:flex;gap:4px;align-items:center;">
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
                   <select id="select-infer-alg" style="width:auto;padding:4px 8px;font-size:11.5px;font-weight:700;" onchange="onSelectInferAlg(this.value)">
                     <option value="vote">Voting Ensemble</option>
                     <option value="score_vote">Score Vote (evidence-weighted)</option>
@@ -1912,7 +1949,7 @@
         <!-- Benchmark 9-State Reconstructed Graph -->
         <div class="panel">
           <div class="panel-header">
-            <div class="panel-title">9-State Differential Reconstruction (<span id="sos-diff-title">VOTING</span>)</div>
+            <div class="panel-title"><span>9-State Differential Reconstruction (<span id="sos-diff-title">VOTING</span>)</span></div>
             <span class="badge badge-emerald">9-State Differential Graph</span>
           </div>
           <div class="graph-view-bar" id="sos-diff-views" style="margin-bottom:6px;"></div>
@@ -2089,17 +2126,17 @@
           <div class="kpi-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
             <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;font-weight:600;">Top Overall Performer</div>
             <div style="font-size:20px;font-weight:700;color:#10b981;margin-top:4px;" id="kpi-overall-top-alg">AtlasShift (Empirical)</div>
-            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Rank #1: F1=0.594 &bull; Power=67.1% &bull; FDR=41.4%</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;" id="kpi-overall-top-sub">&hellip;</div>
           </div>
           <div class="kpi-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
             <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;font-weight:600;">Top Mechanistic Method</div>
             <div style="font-size:20px;font-weight:700;color:var(--accent-cyan, #06b6d4);margin-top:4px;" id="kpi-overall-best-single">Simple-to-General (S2G)</div>
-            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Rank #2: F1=0.446 &bull; Power=58.6% &bull; Spec=76.9%</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;" id="kpi-overall-best-sub">&hellip;</div>
           </div>
           <div class="kpi-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
             <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;font-weight:600;">Consensus Ensemble</div>
             <div style="font-size:20px;font-weight:700;color:var(--accent-purple, #8b5cf6);margin-top:4px;" id="kpi-overall-ensemble-kpi">Voting Ensemble</div>
-            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Rank #3: Spec=94.1% &bull; FDR=41.5% &bull; Min Errors=16.9</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;" id="kpi-overall-ensemble-sub">&hellip;</div>
           </div>
         </div>
 
@@ -2108,7 +2145,7 @@
           <div class="panel-header">
             <div>
               <div class="panel-title" style="font-size:15px;display:flex;align-items:center;gap:8px;">
-                🏆 Systematic Benchmark Algorithm Leaderboard (<span class="alg-total">25</span> Algorithms Evaluated)
+                <span>🏆 Systematic Benchmark Algorithm Leaderboard (<span class="alg-total">25</span> Algorithms Evaluated)</span>
                 <span class="badge badge-emerald">Complete Cross-Architecture Evaluation</span>
               </div>
               <div style="font-size:11.5px;color:var(--text-muted);">
@@ -2428,7 +2465,7 @@
         <div class="panel-header">
           <div>
             <div class="panel-title" style="font-size:15px;">
-              Previous Simulations &amp; Re-Engineering Archive (showpre.php &bull; SQLite <code>rgn_db</code>)
+              <span>Previous Simulations &amp; Re-Engineering Archive (showpre.php &bull; SQLite <code>rgn_db</code>)</span>
               <span class="badge badge-emerald" id="db-status-badge" style="margin-left:6px;">SQLite Persisted</span>
             </div>
             <div style="font-size:11.5px;color:var(--text-muted);">Click any simulation row below to load its exact settings and inspect its full network &amp; statistical results in detail</div>
@@ -2633,7 +2670,7 @@
 
           <div class="panel" style="padding:12px;">
             <div class="panel-header" style="margin-bottom:8px;">
-              <div class="panel-title">Archived 9-State Differential Reconstruction (<span id="hist-diff-alg-badge">VOTE</span>)</div>
+              <div class="panel-title"><span>Archived 9-State Differential Reconstruction (<span id="hist-diff-alg-badge">VOTE</span>)</span></div>
               <span class="badge badge-emerald">statsgraph_to_dot.m</span>
             </div>
             <div class="graph-view-bar" id="hist-diff-views" style="margin-bottom:6px;"></div>
@@ -2649,7 +2686,7 @@
           <div class="panel-header" style="margin-bottom:8px;flex-wrap:wrap;gap:8px;">
             <div>
               <div class="panel-title" id="hist-pert-panel-title">
-                Step 4: Archived Perturbation Dynamics, Expression Matrix &amp; Multi-Shift Profiles (<span id="hist-pert-mode-label">Side-by-Side: Time-Course &amp; Matrix</span>)
+                <span>Step 4: Archived Perturbation Dynamics, Expression Matrix &amp; Multi-Shift Profiles (<span id="hist-pert-mode-label">Side-by-Side: Time-Course &amp; Matrix</span>)</span>
               </div>
               <div style="font-size:11.5px;color:var(--text-muted);" id="hist-pert-panel-subtitle">
                 Side-by-side ODE relaxation trajectories $x_i(t)$ &amp; matrix $X$, toggling to 3×3 multi-perturbation shift bar grid
@@ -2781,7 +2818,7 @@
 
           <div class="panel" style="padding:12px;">
             <div class="panel-header">
-              <div class="panel-title">4&times;4 Misclassification Matrix (<span id="hist-cmat-alg">VOTE</span>)</div>
+              <div class="panel-title"><span>4&times;4 Misclassification Matrix (<span id="hist-cmat-alg">VOTE</span>)</span></div>
               <span class="badge badge-amber">stats_obs_pred.m</span>
             </div>
             <div style="overflow-x:auto;"><table class="data-table" id="tbl-hist-cmat">
@@ -3292,7 +3329,7 @@
         <div class="panel" style="padding:14px;">
           <div class="panel-header">
             <div>
-              <div class="panel-title">Combinatorial Perturbations &amp; Epistasis Matrix (G<sub>i</sub> × G<sub>j</sub>)</div>
+              <div class="panel-title"><span>Combinatorial Perturbations &amp; Epistasis Matrix (G<sub>i</sub> × G<sub>j</sub>)</span></div>
               <div style="font-size:11px;color:var(--text-muted);">Simulated double perturbations: deviation from multiplicative (log-additive) single effects, ε<sub>ij</sub> = ‖L<sub>ij</sub> − (L<sub>i</sub> + L<sub>j</sub>)‖ with L = log<sub>2</sub>(x / x<sub>basal</sub>)</div>
               <div id="vcc-epistasis-scope" style="font-size:11px;color:var(--text-muted);"></div>
             </div>
@@ -3978,7 +4015,9 @@
 
         if (gtTitle) gtTitle.textContent = 'Step 3: Generated Ground-Truth Network';
         if (gtSub) gtSub.textContent = 'Click any node ($G_i$) or edge ($G_j \\to G_i$) to inspect ODE Hill parameters';
-        if (gtBadge) gtBadge.textContent = `${simData.num_genes || 12} Genes • ${simData.total_edges || 0} Edges (+${simData.activations || 0} / -${simData.inhibitions || 0})`;
+        if (gtBadge) gtBadge.textContent = simData.total_edges === undefined
+          ? `${simData.num_genes || 12} Genes • edges are counted when the network is generated`
+          : `${simData.num_genes || 12} Genes • ${simData.total_edges} Edges (+${simData.activations || 0} / -${simData.inhibitions || 0})`;
         if (wstep3Label) wstep3Label.textContent = 'Network & ODE Kinetics';
 
         if (STEP_DEFINITIONS[3]) {
@@ -4101,11 +4140,16 @@
         if (modeInfo) {
           modeInfo.innerHTML = '🔬 <b>In Silico ODE Generation</b>: Synthetic non-linear Hill enzyme kinetics with user-configured network topology and measurement noise.';
         }
+        // Counts of the network that is open, when it is an in-silico one; otherwise no counts, never "0 edges"
+        // (a mode change whose run is refused or still running leaves the old network on screen)
+        const openNet = APP_STATE.sim && !APP_STATE.sim.dataset_source ? APP_STATE.sim : null;
         applyDataModeUxDistinction({
           is_empirical_direct: false,
           is_biophysical_fit: false,
-          num_genes: parseInt(numGenesInput ? numGenesInput.value : 12) || 12,
-          total_edges: 0
+          num_genes: openNet ? openNet.num_genes : (parseInt(numGenesInput ? numGenesInput.value : 12) || 12),
+          total_edges: openNet ? openNet.total_edges : undefined,
+          activations: openNet ? openNet.activations : undefined,
+          inhibitions: openNet ? openNet.inhibitions : undefined
         }, 'insilico');
         if (autoRun) runFullPipeline();
       }
@@ -4525,6 +4569,7 @@
         if (!isCurrent()) return;
         if (ok && data.status === 'success') {
           APP_STATE.sim = data;
+          clearInferenceViews();                       // the old network's inference does not belong to this network
           // a run that finishes after the user has picked another mode must not restyle the page for the old one
           if (document.getElementById('sim-mode').value === params.mode) applyDataModeUxDistinction(data, data.loading_mode);
           renderAllSimulationViews();
@@ -6036,7 +6081,9 @@
       });
       if (!isFinite(minV)) { minV = 0; maxV = 2; }
       const span = Math.max(0.2, maxV - minV);
-      minV = Math.max(0, minV - span * 0.08);
+      // expression levels start at 0, but a series with negative values (the AIC cost of a good fit is below 0) must keep its own range:
+      // clamping the axis at 0 drew the AIC profile as one vertical stroke at the left edge of the canvas
+      minV = minV >= 0 ? Math.max(0, minV - span * 0.08) : minV - span * 0.08;
       maxV = maxV + span * 0.1;
 
       ctx.strokeStyle = tc.grid;
@@ -6476,6 +6523,35 @@
     // ============================================================================
     // RENDER STEP 6: 9-STATE DIFFERENTIAL GRAPH, $TMP_STATMAT, $TMP_CMAT, AIC
     // ============================================================================
+    // Steps 5-6 show the results for ONE network. When another network replaces it and nothing has been inferred on that one, empty the panels:
+    // they used to keep the previous network's graph, table and metrics (other genes, other edges) beside the new ground truth.
+    function clearInferenceViews() {
+      APP_STATE.inferred = {};
+      const text = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+      ['st-power', 'st-spec', 'st-ppv', 'st-signed-ppv', 'st-fdr', 'st-fpr', 'st-fnr', 'st-err'].forEach(id => text(id, '--'));
+      text('active-alg-badge', 'not run');
+      text('cmat-alg-label', 'not run');
+      text('statmat-subtitle', 'No algorithm has been run on this network yet');
+      text('aic-opt-badge', 'Optimal K = --');
+      ['#tbl-alg-comparison tbody', '#tbl-cmat tbody'].forEach(sel => { const el = document.querySelector(sel); if (el) el.innerHTML = ''; });
+      ['inf-svg-dot', 'inf-svg-neato'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+      document.querySelectorAll('#select-infer-alg option').forEach(opt => { if (opt.dataset.label) { opt.disabled = false; opt.textContent = opt.dataset.label; } });
+      const note = 'Not run on this network yet: press "Step 5–6: Resolve Only"';
+      // an emptied canvas says why it is empty (a blank 230 px box under a title looks like a failed drawing)
+      ['canvas-aic-curve', 'canvas-inf-network'].forEach(id => {
+        const c = document.getElementById(id);
+        if (!c || !c.getContext) return;
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.save();
+        ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--text-muted').trim() || '#64748b';
+        ctx.font = '13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(note, c.width / 2, c.height / 2);
+        ctx.restore();
+      });
+    }
+
     function renderAllInferenceViews() {
       const inf = APP_STATE.inferred;
       if (!inf || !inf.metrics) return;
@@ -6817,6 +6893,7 @@
             renderAllInferenceViews();
             selectWizardStep(6, false);
           } else {
+            clearInferenceViews();
             selectWizardStep(loadingMode === 'biophysical_fit' ? 3 : 4, false);
           }
           switchMainTab('tab-wizard');
@@ -7792,6 +7869,18 @@
         // "Top Mechanistic Method": not the empirical AtlasShift transfer and not a consensus of other methods (vote, score_vote)
         const bestMech = lb.find(x => !['atlasshift', 'vote', 'score_vote'].includes(x.algorithm_key)) || lb[1] || lb[0];
         if (elBestSingle && bestMech) elBestSingle.textContent = bestMech.algorithm_name;
+        // The second lines of the three cards were fixed text from an earlier sweep (another algorithm's F1 under this one's name): read them from the leaderboard
+        const pct = v => (v == null ? 'n/a' : Number(v).toFixed(1) + '%');
+        const f3 = v => (v == null ? 'n/a' : Number(v).toFixed(3));
+        const setSub = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+        setSub('kpi-overall-top-sub', `Rank #${lb[0].rank || 1}: F1=${f3(lb[0].mean_f1)} \u2022 Power=${pct(lb[0].mean_power_pct)} \u2022 FDR=${pct(lb[0].mean_fdr_pct)}`);
+        if (bestMech) setSub('kpi-overall-best-sub', `Rank #${bestMech.rank || (lb.indexOf(bestMech) + 1)}: F1=${f3(bestMech.mean_f1)} \u2022 Power=${pct(bestMech.mean_power_pct)} \u2022 Spec=${pct(bestMech.mean_specificity_pct)}`);
+        const ens = lb.find(x => x.algorithm_key === 'vote');
+        const elEns = document.getElementById('kpi-overall-ensemble-kpi');
+        if (ens) {
+          if (elEns) elEns.textContent = ens.algorithm_name;
+          setSub('kpi-overall-ensemble-sub', `Rank #${ens.rank || (lb.indexOf(ens) + 1)}: F1=${f3(ens.mean_f1)} \u2022 Spec=${pct(ens.mean_specificity_pct)} \u2022 FDR=${pct(ens.mean_fdr_pct)} \u2022 Mean errors=${Number(ens.mean_total_errors).toFixed(1)}`);
+        }
       }
 
       // 2. Populate Architecture Cross-Comparison Cards (Random, Scale-Free, Hierarchical Modular)
@@ -7943,20 +8032,12 @@
         tbody.innerHTML = '';
         lb.forEach((r, idx) => {
           const rank = idx + 1;
-          let badgeHtml = '';
-          if (rank === 1) {
-            badgeHtml = `<span class="badge badge-emerald" style="font-weight:700;">#1 Overall Winner</span>`;
-          } else if (rank === 2) {
-            badgeHtml = `<span class="badge badge-cyan" style="font-weight:600;">#2 Top Mechanistic</span>`;
-          } else if (rank === 3) {
-            badgeHtml = `<span class="badge badge-purple" style="font-weight:600;">#3 Consensus Ensemble</span>`;
-          } else if (rank <= 5) {
-            badgeHtml = `<span class="badge badge-blue">#${rank} Top Tier</span>`;
-          } else if (rank === 12) {
-            badgeHtml = `<span class="badge badge-secondary">#12 Null Baseline</span>`;
-          } else {
-            badgeHtml = `<span class="badge">#${rank} Contender</span>`;
-          }
+          // The label comes from the sweep file (what the method is); the rank-based names written for an earlier, shorter
+          // sweep put "Consensus Ensemble" on AtlasShift and "Null Baseline" on RidgeCV
+          const role = r.algorithm_key === 'by_chance' ? 'badge-amber'
+            : ['vote', 'score_vote'].includes(r.algorithm_key) ? 'badge-purple'
+            : rank === 1 ? 'badge-emerald' : '';
+          const badgeHtml = `<span class="badge ${role}" style="${rank <= 3 ? 'font-weight:700;' : ''}">#${rank} ${r.standing_badge || (rank === 1 ? 'Overall winner' : 'Contender')}</span>`;
 
           const tr = document.createElement('tr');
           tr.innerHTML = `
@@ -8331,7 +8412,9 @@
         const x = pad.l + (pw * i) / Math.max(1, cfg.xLabels.length - 1);
         ctx.fillStyle = tc.textMuted;
         ctx.font = '10.5px Inter, sans-serif';
-        ctx.fillText(String(xl), x - 10, H - 10);
+        // the last label ("50% rewire") ran past the right edge of the canvas and was cut: keep every label inside it
+        const lx = Math.min(x - 10, W - 4 - ctx.measureText(String(xl)).width);
+        ctx.fillText(String(xl), Math.max(2, lx), H - 10);
       });
 
       // 3. Vertical Crosshair Guideline (when hovered)
@@ -9347,9 +9430,11 @@
               <a href="/api/download?format=dot&run_id=${h.run_id}" style="color:var(--accent-amber);margin-right:6px;">.dot</a>
               <a href="/api/download?format=svg&run_id=${h.run_id}" style="color:var(--accent-pink);">.svg</a>
             </td>
-            <td style="display:flex;gap:6px;">
-              <button class="btn btn-secondary btn-sm" onclick="selectArchiveRun('${h.run_id}', false)">View Details</button>
-              <button class="btn btn-primary btn-sm" style="width:auto;" onclick="selectArchiveRun('${h.run_id}', true)">Open in Studio</button>
+            <td>
+              <div class="row-actions">
+                <button class="btn btn-secondary btn-sm" onclick="selectArchiveRun('${h.run_id}', false)">View Details</button>
+                <button class="btn btn-primary btn-sm" style="width:auto;" onclick="selectArchiveRun('${h.run_id}', true)">Open in Studio</button>
+              </div>
             </td>
           `;
           tbody.appendChild(tr);
@@ -9440,6 +9525,8 @@
         if (!isCurrent()) return;
         if (APP_STATE.inferred && APP_STATE.inferred.metrics) {
           renderAllInferenceViews();
+        } else {
+          clearInferenceViews();
         }
 
         // Highlight selected row in #tbl-history
@@ -9532,6 +9619,12 @@
         algs.forEach(a => {
           if (![...detailSel.options].some(o => o.value === a)) detailSel.add(new Option(ALG_UI[a] ? ALG_UI[a][0] : a.toUpperCase(), a));
         });
+        // A run archived before an algorithm existed has no result for it: say so instead of letting the pick silently change nothing
+        [...detailSel.options].forEach(o => {
+          if (!o.dataset.label) o.dataset.label = o.textContent;
+          o.disabled = !algs.includes(o.value);
+          o.textContent = o.disabled ? `${o.dataset.label} (not run on this network)` : o.dataset.label;
+        });
       }
 
       // Populate All-Algorithms Table in Archive Detail Panel
@@ -9577,7 +9670,11 @@
       const data = APP_STATE.archiveDetail;
       if (!data || !data.inferred) return;
       const inf = data.inferred;
-      if (!inf.tmp_statmat || !inf.tmp_statmat[alg]) return;
+      if (!inf.tmp_statmat || !inf.tmp_statmat[alg]) {
+        const sel = document.getElementById('hist-detail-alg');
+        if (sel && APP_STATE.archiveActiveAlg) sel.value = APP_STATE.archiveActiveAlg;     // keep the menu in step with what is drawn
+        return;
+      }
 
       APP_STATE.archiveActiveAlg = alg;
       document.getElementById('hist-detail-alg').value = alg;
@@ -10475,7 +10572,7 @@
 
           tr.innerHTML = `
             <td><strong style="color:${badgeColor};">${row.algorithm}</strong></td>
-            <td><span class="badge" style="font-size:10.5px;">${row.paradigm}</span></td>
+            <td><span class="badge" style="font-size:10.5px;display:inline-block;border-radius:10px;">${row.paradigm}</span></td>
             <td><strong>${row.coverage_pct}%</strong></td>
             <td><span style="color:${row.fdr_pct > 60 ? 'var(--accent-pink)' : 'var(--text-main)'};">${row.fdr_pct}%</span></td>
             <td><span style="color:#10b981;font-weight:700;">${row.power_pct}%</span></td>

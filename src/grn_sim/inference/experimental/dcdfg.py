@@ -1,5 +1,5 @@
 """
-DCD-FG, linear-Gaussian version (Lopez, Hao, Regev et al., "Large-scale differentiable causal discovery of factor graphs",
+DCD-FG, linear-Gaussian version (Lopez, Hütter, Pritchard & Regev, "Large-scale differentiable causal discovery of factor graphs",
 NeurIPS 2022).
 
 Model: ``x_j = sum_i W[i, j] x_i + sigma_j eps_j`` with the weight matrix factorised as ``W = U V^T`` (rank ``r``, zero

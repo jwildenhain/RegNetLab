@@ -339,26 +339,43 @@ Systematic parameter sweeps across 4 continuous and structural axes evaluate alg
 3. **Connectivity Axis ($k_{\text{av}} \in [1.0, 3.5]$)**: Evaluates high regulator density and combinatorial regression challenges.
 4. **Measurement Noise Axis ($\sigma_m \in [0.0, 0.20]$)**: Assesses noise degradation from pristine in silico conditions to noisy microarray/scRNA-seq.
 
-#### Leaderboard Results Across the Original 12 Algorithms (720 Algorithmic Evaluations across 60 Networks):
+The numbers below are the bundled sweep snapshot (`src/grn_sim/data/overall_statistics_sweep.json`), the leaderboard a studio with an empty archive shows on Tab 5; a studio with its own archive shows the statistics of its own runs. The table was written by `scripts/render_sweep_leaderboard.py` and `tests/test_sweep_leaderboard_doc.py` fails when it differs from the snapshot. (Until 2026-12-06 this page showed an older snapshot of 12 algorithms, 720 evaluations and 60 networks.)
+
+<!-- sweep-leaderboard:start (written by scripts/render_sweep_leaderboard.py) -->
+#### Leaderboard across the 25 registered algorithms (1,725 algorithmic evaluations across 69 sweep runs):
 | Rank | Algorithm | Method Type | Mean $F_1$ | Power (%) | Specificity (%) | FDR (%) | Total Errors | Benchmark Standing |
 |:---:|:---|:---|:---:|:---:|:---:|:---:|:---:|:---|
-| **#1** | **AtlasShift (Empirical)** | Cross-Atlas Latent Transfer | **0.594** | **67.1%** | 85.7% | **41.4%** | 19.1 | `#1 Overall Winner` |
-| **#2** | **Simple-to-General (S2G)** | Forward Stepwise AIC | **0.446** | 58.6% | 76.9% | 61.5% | 29.8 | `#2 Top Mechanistic` |
-| **#3** | **Voting Ensemble** | Consensus ($S2G \cap G2S$) | **0.441** | 37.0% | **94.1%** | 41.5% | **16.9** | `#3 Consensus Ensemble` |
-| **#4** | **General-to-Specific (G2S)** | Backward Stepwise AIC | 0.418 | 46.1% | 85.4% | 61.0% | 23.4 | `#4 Top Tier` |
-| **#5** | **NIR (Multiple Regression)** | Linear Matrix Inversion | 0.394 | 43.2% | 84.0% | 63.6% | 25.0 | `#5 Top Tier` |
-| **#6** | **Multi-Output RidgeCV** | L2 Regularized Inverse | 0.315 | 64.4% | 48.6% | 78.1% | 57.1 | `#6 Contender` |
-| **#7** | **CellBox Neural ODE** | Adjoint Gradient Optimizer | 0.301 | 47.2% | 65.9% | 77.1% | 45.7 | `#7 Contender` |
-| **#8** | **Network Deconvolution** | Direct-Indirect Eigen Filtering | 0.297 | 73.5% | 35.3% | 81.1% | 70.9 | `#8 Contender` |
-| **#9** | **FAST (SVD Inversion)** | SVD Truncation | 0.294 | 32.4% | 82.1% | 72.9% | 29.1 | `#9 Contender` |
-| **#10** | **GENIE3** | Random Forest Tree Importance | 0.294 | 81.2% | 25.3% | 81.8% | 78.8 | `#10 Contender` |
-| **#11** | **CPA-Lite Autoencoder** | Latent Perturbation AE | 0.278 | 78.8% | 21.5% | 82.9% | 88.2 | `#11 Contender` |
-| **#12** | **By-Chance (Random)** | Null Bernoulli Model | 0.205 | 22.7% | 80.0% | 81.2% | 34.4 | `#12 Null Baseline` |
+| **#1** | **SFINN** | Shared Factor & Integrated NN | 0.571 | 61.3% | 93.0% | 46.2% | 55.7 | `#1 Neighborhood GCN+FNN` |
+| **#2** | **NIR (Multiple Regression)** | Linear Matrix Inverse | 0.548 | 58.9% | 92.9% | 48.5% | 34.9 | `#2 Matrix Inverse Baseline` |
+| **#3** | **AtlasShift (Empirical)** | Cross-Atlas Latent Transfer | 0.547 | 72.7% | 86.1% | 52.2% | 48.9 | `#3 Empirical Transfer` |
+| **#4** | **FAST (SVD Inversion)** | SVD Truncation | 0.536 | 53.9% | 94.2% | 46.1% | 32.7 | `#4 SVD Regularized` |
+| **#5** | **Score Vote** | Evidence-weighted (S2G, G2S, NIR) | 0.519 | 57.0% | 91.9% | 52.0% | 38.0 | `#5 Evidence Consensus` |
+| **#6** | **Voting Ensemble** | Majority (S2G, G2S, NIR) | 0.518 | 48.4% | 95.6% | 42.4% | 30.6 | `#6 Consensus Winner` |
+| **#7** | **CellBox Neural ODE** | Adjoint Gradient Optimizer | 0.501 | 55.2% | 91.5% | 53.9% | 39.8 | `#7 Deep Neural ODE` |
+| **#8** | **Simple-to-General (S2G)** | Forward Stepwise AIC | 0.484 | 47.0% | 94.1% | 49.6% | 35.6 | `#8 Top Single Stepwise` |
+| **#9** | **DMD-GRN** | Dynamic Mode Decomposition | 0.481 | 52.7% | 91.4% | 55.6% | 41.5 | `#9 Koopman Dynamics` |
+| **#10** | **CausalGRN** | Interventional Causal Discovery | 0.469 | 51.5% | 91.3% | 56.8% | 60.9 | `#10 Causal Do-Calculus` |
+| **#11** | **CPA-Lite Autoencoder** | Latent Perturbation AE | 0.458 | 50.3% | 91.1% | 57.7% | 43.3 | `#11 Latent Autoencoder` |
+| **#12** | **Multi-Output RidgeCV** | L2 Regularized Inverse | 0.457 | 50.2% | 91.0% | 57.9% | 44.5 | `#12 L2 Ridge Baseline` |
+| **#13** | **inspre (Sparse Inversion of the Response Matrix)** | Sparse Inversion of Total Effects | 0.454 | 44.1% | 93.2% | 51.6% | 37.8 | `#13 Cyclic Total-to-Direct` |
+| **#14** | **DeepRIG** | Graph Autoencoder (GCN) | 0.453 | 50.1% | 91.0% | 58.3% | 61.0 | `#14 Deep Graph AE` |
+| **#15** | **General-to-Specific (G2S)** | Backward Stepwise AIC | 0.393 | 42.9% | 91.5% | 62.5% | 45.5 | `#15 Stepwise Backward` |
+| **#16** | **Mean Difference (control vs perturbed)** | Interventional Contrast Baseline | 0.390 | 42.7% | 90.5% | 63.9% | 48.6 | `#16 Total-Effect Baseline` |
+| **#17** | **LLC mean-shift equations (Hyttinen et al. 2012)** | Per-target Regression on Shifts | 0.374 | 41.3% | 90.2% | 65.6% | 50.0 | `#17 Linear Cyclic Shift Regression` |
+| **#18** | **GENIE3** | Random Forest Tree Importance | 0.364 | 40.1% | 90.0% | 66.5% | 51.6 | `#18 ML Tree Ensemble` |
+| **#19** | **Network Deconvolution** | Direct-Indirect Deconvolution | 0.357 | 38.5% | 90.0% | 66.6% | 49.7 | `#19 Spectral Deconvolution` |
+| **#20** | **NOTEARS** | Differentiable Acyclic DAG | 0.340 | 36.2% | 90.2% | 67.7% | 50.3 | `#20 Continuous DAG Optimization` |
+| **#21** | **GRNBoost (gradient-boosted importances)** | Boosted Tree Importance | 0.335 | 36.9% | 89.6% | 69.2% | 61.5 | `#21 Boosted Trees` |
+| **#22** | **Pearson Correlation** | Co-expression Baseline | 0.292 | 32.1% | 89.1% | 73.1% | 57.7 | `#22 Correlation Baseline` |
+| **#23** | **ARACNE** | Information Theoretic (MI + DPI) | 0.263 | 23.4% | 94.0% | 68.2% | 49.6 | `#23 Mutual Info & DPI` |
+| **#24** | **Gene-level Feature Baseline (hubness only)** | Pair-agnostic Baseline | 0.157 | 17.3% | 87.6% | 85.5% | 72.6 | `#24 Hubness Control` |
+| **#25** | **By-Chance (Random)** | Null Bernoulli Model | 0.128 | 14.1% | 87.1% | 88.2% | 73.7 | `#25 Null Random Baseline` |
 
 #### Graph Architecture Cross-Comparison:
-- **🎲 Random Graph (Erdős-Rényi)** (20 runs): Mean $F_1 = 0.363$, Power $= 55.2\%$, Specificity $= 64.2\%$, FDR $= 68.4\%$. Top performer: **AtlasShift (Empirical)** ($F_1 = 0.563$), followed by **NIR** ($F_1 = 0.457$) and **Voting** ($F_1 = 0.445$).
-- **⭐ Scale-Free (Barabási-Albert)** (20 runs): Mean $F_1 = 0.360$, Power $= 54.3\%$, Specificity $= 66.1\%$, FDR $= 68.2\%$. Top performer: **AtlasShift (Empirical)** ($F_1 = 0.621$), followed by **S2G** ($F_1 = 0.496$) and **Voting** ($F_1 = 0.483$).
-- **🏛️ Hierarchical Modular (Ravasz-Barabási)** (20 runs): Mean $F_1 = 0.346$, Power $= 53.7\%$, Specificity $= 65.8\%$, FDR $= 69.4\%$. Top performer: **AtlasShift (Empirical)** ($F_1 = 0.599$), followed by **S2G** ($F_1 = 0.446$) and **Voting** ($F_1 = 0.397$).
+- **Random (Erdős-Rényi)** (23 runs): Mean $F_1 = 0.439$, Power $= 46.7\%$, Specificity $= 90.8\%$, FDR $= 57.6\%$. Top performer: **SFINN** ($F_1 = 0.577$), followed by **NIR (Multiple Regression)** ($F_1 = 0.566$) and **Score Vote** ($F_1 = 0.544$).
+- **Scale-Free (Barabási-Albert)** (23 runs): Mean $F_1 = 0.418$, Power $= 44.5\%$, Specificity $= 91.4\%$, FDR $= 59.7\%$. Top performer: **SFINN** ($F_1 = 0.571$), followed by **NIR (Multiple Regression)** ($F_1 = 0.559$) and **AtlasShift (Empirical)** ($F_1 = 0.559$).
+- **Hierarchical Modular (Ravasz-Barabási)** (23 runs): Mean $F_1 = 0.390$, Power $= 43.0\%$, Specificity $= 91.3\%$, FDR $= 63.4\%$. Top performer: **SFINN** ($F_1 = 0.564$), followed by **AtlasShift (Empirical)** ($F_1 = 0.544$) and **FAST (SVD Inversion)** ($F_1 = 0.536$).
+<!-- sweep-leaderboard:end -->
 
 - **Historical Reference Switcher**: Instant toggle displays the authentic 2004 MATLAB `.mat` figures gallery (Figures 4.1–4.12, 4-gene kinetic parameters, and $N \in [10..70]$ inspect bar) as is for historical comparison.
 
@@ -366,4 +383,4 @@ Systematic parameter sweeps across 4 continuous and structural axes evaluate alg
 - **Top 15 Restriction**: Restricts archive views strictly to the top 15 highest-performing runs within each set (Responsive, Flat Levels, Oscillating, Random Topo, Scale-Free Topo, Hierarchical Topo, and Overall Best), sorted by $F_1$ re-engineering accuracy and lowest total errors.
 - **Dynamic Rank Indicators**: Shows `#1 in Set` through `#15 in Set` with dedicated rank badges and explicit $F_1$ score column.
 - **Detailed Inspector Algorithm View**: Supports inspecting re-engineering performance across **every registered algorithm** dynamically via `#hist-detail-alg`, updating confusion matrices and Graphviz 9-state differential SVG networks on the fly.
-- **Curated Benchmark Corpus**: Default "All" view displays 45 curated benchmark runs (15 responsive + 15 flat + 15 oscillating) out of 196 persisted runs in SQLite `rgn_db`.
+- **Curated Benchmark Corpus**: Default "All" view displays 45 curated benchmark runs (15 responsive + 15 flat + 15 oscillating) out of all the runs persisted in the SQLite archive `rgn_db`.

@@ -22,5 +22,5 @@ Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. S
 
 ## Reference and code
 
-- Lopez, Hao, Regev et al., NeurIPS 2022 (simplified)
+- Lopez, Hütter, Pritchard & Regev, NeurIPS 2022 (simplified)
 - Code: [`src/grn_sim/inference/experimental/dcdfg.py`](../../src/grn_sim/inference/experimental/dcdfg.py)

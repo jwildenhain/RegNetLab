@@ -71,7 +71,7 @@ BENCHMARK_PROVENANCE: Dict[str, Dict[str, Any]] = {
         "citations": [
             "Gardner, T. S., di Bernardo, D., Lorenz, D., & Collins, J. J. (2003). Inferring genetic networks and identifying compound mode of action via expression profiling. Science, 301(5629), 102-105. DOI: 10.1126/science.1081900",
             "Wildenhain, J. (2004). In Silico Modelling of Gene Networks and Reverse Engineering of Transcriptional Networks. Bachelor of Honours Thesis, University of Edinburgh.",
-            "Wildenhain, J., & Crampin, E. J. (2006). Reconstructing gene regulatory networks: from random to scale-free connectivity. IEE Proceedings - Systems Biology, 153(4), 247-256. DOI: 10.1049/ip-syb:20050073"
+            "Wildenhain, J., & Crampin, E. J. (2006). Reconstructing gene regulatory networks: from random to scale-free connectivity. IEE Proceedings - Systems Biology, 153(4), 247-256. DOI: 10.1049/ip-syb:20050092"
         ],
         "overview": (
             "The SOS response is the canonical bacterial DNA repair network in E. coli. When DNA suffers "

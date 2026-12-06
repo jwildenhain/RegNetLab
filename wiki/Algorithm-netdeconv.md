@@ -1,0 +1,30 @@
+# Network Deconvolution
+
+`netdeconv` · Response-matrix and transfer methods · status: extended
+
+Removes indirect transitive effects from an observed dependency matrix: G_dir = G_obs (I + G_obs)^-1.
+
+## How it works
+
+Applies G_dir = G_obs (I + G_obs)^-1 to the observed dependency matrix.
+
+## Interface
+
+- Input: `fit(X, U)`: X is genes × perturbations, U is zero except for each perturbed gene's own response.
+- Output: `A_est[regulator, target]`.
+- Partial screens (m perturbed genes of n measured): needs `PartialAdapter` (`registry.build_partial`).
+- Registry key: `netdeconv`; listed by `/api/algorithms` and the studio.
+
+## Measured here
+
+Partial (adapted): 0.14 / 0.007 at 30 perturbed, so it scores only edges among perturbed genes.
+
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+
+## Reference and code
+
+- Feizi et al., Nat. Biotechnol. 2013
+- Code: [`src/grn_sim/inference/network_deconv.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/network_deconv.py)
+
+---
+_Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

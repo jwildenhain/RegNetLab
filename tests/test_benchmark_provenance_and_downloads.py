@@ -152,3 +152,12 @@ def test_simulation_loading_modes_distinction():
         assert "fitted_parameters" in res_bio and res_bio["fitted_parameters"] is not None
         assert "basal_v" in res_bio["fitted_parameters"]
         assert "degradation_B" in res_bio["fitted_parameters"]
+
+
+def test_the_phpiorn_paper_is_cited_with_the_doi_that_resolves():
+    """10.1049/ip-syb:20050073 (an earlier README entry) does not exist; the paper is 10.1049/ip-syb:20050092 (checked against Crossref and Europe PMC, 2026-12-06)."""
+    from pathlib import Path
+
+    import grn_sim.benchmarks.provenance as prov
+    text = Path(prov.__file__).read_text()
+    assert "ip-syb:20050092" in text and "ip-syb:20050073" not in text

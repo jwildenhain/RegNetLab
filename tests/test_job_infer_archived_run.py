@@ -70,11 +70,12 @@ def test_adopting_runs_one_after_another_respects_the_memory_budget(tmp_path, mo
 
 
 def test_job_on_a_run_that_is_in_memory_without_its_data(archived_run):
-    """The start-up run and runs opened from the archive are in the store without an experiment."""
+    """The start-up run and runs opened from the archive are rebuilt from their payload: a job on them must work whether or not the loader attached the data
+    (it does now, from the run's own X and U; it used to leave the previous network's experiment or none, which made "Resolve" fail with a 500)."""
     run_id, _ = archived_run
     server.CURRENT_STATE["experiment"] = None
     server._load_archived_run(run_id)  # what the server does at start-up
-    assert server.SIMULATION_RUN_STORE[run_id]["state"].get("experiment") is None
+    server.SIMULATION_RUN_STORE[run_id]["state"]["experiment"] = None  # the oldest shape of a stored run
     out = server._job_infer(run_id, ["by_chance"], _Ctx())
     assert out["algorithms_failed"] == {} and "by_chance" in out["algorithms_stored"]
 

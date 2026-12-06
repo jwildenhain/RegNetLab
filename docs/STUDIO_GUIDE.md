@@ -1,6 +1,6 @@
-# GRN-Sim (IoRN) studio guide: the six tabs and how to use them
+# RegNetLab studio guide: the six tabs and how to use them
 
-The studio is the web page of GRN-Sim (the modern phpIoRN of Wildenhain & Crampin, 2006). It does three things: **simulates** a gene regulatory network
+The studio is the web page of RegNetLab (earlier called IoRN and GRN-Sim; the modern phpIoRN of Wildenhain & Crampin, 2006; the code, the command line and the Docker image still say `grn-sim`; only the title and the header badge of the page were renamed). It does three things: **simulates** a gene regulatory network
 and a perturbation experiment on it, **reverse-engineers** the network back from the perturbation data with 25 algorithms, and **scores** each
 algorithm against the true network (or against measured data when the data are real). A captioned video of the walk-through below is recorded with
 `scripts/record_studio_tour.py` (see the end of this page).

@@ -35,7 +35,7 @@ One page per algorithm. All of them take the same input, `fit(X, U)`, and are sc
 
 | algorithm | status | partial | in one line |
 |---|---|---|---|
-| [Pearson |r|](pearson.md) | baseline / control | native | Absolute correlation of two genes across the conditions. |
+| [Pearson \|r\|](pearson.md) | baseline / control | native | Absolute correlation of two genes across the conditions. |
 | [GENIE3 (random forest)](genie3.md) | extended | native | Predicts every gene from all others with tree ensembles and ranks regulators by feature importance. |
 | [GRNBoost-lite (boosted trees)](grnboost.md) | baseline / control | native | Gradient-boosted trees per target gene, regulators ranked by importance (the GRNBoost2 recipe, with scikit-learn). |
 | [ARACNE (mutual information + DPI)](arachne.md) | extended | native | Keeps edges with high mutual information and removes the weakest edge of every triangle (data processing inequality). |

@@ -1,5 +1,6 @@
 """
-Writes docs/algorithms/ (an index and one short page per algorithm) from ``grn_sim.inference.descriptions`` and the registry.
+Writes docs/algorithms/ (an index and one short page per algorithm) from ``grn_sim.inference.descriptions`` and the registry,
+and the same pages for the GitHub wiki in wiki/ (``Algorithms.md`` and ``Algorithm-<key>.md``, links made absolute).
 
     python scripts/generate_algorithm_docs.py            # write the pages
     python scripts/generate_algorithm_docs.py --check    # exit 1 when the committed pages are out of date
@@ -9,6 +10,8 @@ Edit the descriptions in src/grn_sim/inference/descriptions.py, never the genera
 from __future__ import annotations
 
 import argparse
+import posixpath
+import re
 import sys
 from pathlib import Path
 from typing import Dict
@@ -16,7 +19,10 @@ from typing import Dict
 from grn_sim.inference import orientation, registry
 from grn_sim.inference.descriptions import D, FAMILIES, AlgorithmDescription
 
-OUT = Path(__file__).resolve().parent.parent / "docs" / "algorithms"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "docs" / "algorithms"
+WIKI = ROOT / "wiki"
+BASE = "https://github.com/jwildenhain/gene-network-sim-inference"
 STATUS = {"core": "core (thesis)", "extended": "extended", "baseline": "baseline / control", "null": "null model",
           "experimental": "experimental (not in the registry)"}
 PARTIAL = {"native": "runs on a partial screen as it is", "adapter": "needs `PartialAdapter` (`registry.build_partial`)"}
@@ -79,7 +85,7 @@ def index() -> str:
         for d in by_family[fam]:
             spec = registry.get(d.key) if registry.is_registered(d.key) else None
             partial = spec.partial if spec else "experimental"
-            lines.append(f"| [{d.name}]({d.key}.md) | {STATUS[d.status].split(' (')[0]} | {partial} | {d.summary.split('. ')[0].rstrip('.')}. |")
+            lines.append(f"| [{d.name.replace('|', chr(92) + '|')}]({d.key}.md) | {STATUS[d.status].split(' (')[0]} | {partial} | {d.summary.split('. ')[0].rstrip('.')}. |")
         lines.append("")
     return "\n".join(lines)
 
@@ -91,22 +97,52 @@ def render() -> Dict[str, str]:
     return files
 
 
+def _wikify(text: str) -> str:
+    """The page text with its relative links made absolute (sibling algorithm pages become wiki links)."""
+    def sub(m: "re.Match[str]") -> str:
+        label, target = m.group(1), m.group(2)
+        if re.match(r"^(https?:|mailto:|#)", target):
+            return m.group(0)
+        path, _, frag = target.partition("#")
+        if "/" not in path and path.endswith(".md"):
+            stem = path[:-3]
+            return f"[{label}]({'Algorithms' if stem == 'README' else 'Algorithm-' + stem})"
+        full = posixpath.normpath(posixpath.join("docs/algorithms", path))
+        kind = "tree" if path.endswith("/") or (ROOT / full).is_dir() else "blob"
+        return f"[{label}]({BASE}/{kind}/main/{full}{'#' + frag if frag else ''})"
+    return re.sub(r"\[([^\]]*)\]\(([^)\s]+)\)", sub, text)
+
+
+def render_wiki() -> Dict[str, str]:
+    """wiki/Algorithms.md and wiki/Algorithm-<key>.md: the same content as docs/algorithms/, for the GitHub wiki."""
+    foot = ("\n\n---\n_Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; "
+            "edit the descriptions, not this page._\n")
+    files = {"Algorithms.md": _wikify(index()).rstrip("\n") + foot}
+    for d in D:
+        files[f"Algorithm-{d.key}.md"] = _wikify(page(d)).rstrip("\n") + foot
+    return files
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    files = render()
+    sets = ((OUT, render(), "docs/algorithms/"), (WIKI, render_wiki(), "wiki/"))
     if args.check:
-        stale = [n for n, t in files.items() if not (OUT / n).exists() or (OUT / n).read_text() != t]
-        extra = [p.name for p in OUT.glob("*.md") if p.name not in files] if OUT.exists() else []
-        if stale or extra:
-            print("out of date:", stale + extra)
+        stale = []
+        for out, files, label in sets:
+            stale += [label + n for n, t in files.items() if not (out / n).exists() or (out / n).read_text() != t]
+            if out.exists():
+                stale += [label + p.name for p in out.glob("Algorithm-*.md" if out == WIKI else "*.md") if p.name not in files]
+        if stale:
+            print("out of date:", stale)
             return 1
         return 0
-    OUT.mkdir(parents=True, exist_ok=True)
-    for n, t in files.items():
-        (OUT / n).write_text(t)
-    print(f"wrote {len(files)} pages to {OUT}")
+    for out, files, _label in sets:
+        out.mkdir(parents=True, exist_ok=True)
+        for n, t in files.items():
+            (out / n).write_text(t)
+        print(f"wrote {len(files)} pages to {out}")
     return 0
 
 

@@ -523,7 +523,7 @@ def _run_state(run_id: Optional[str]) -> Dict[str, Any]:
 def _trajectory_payload(run_id: Optional[str], perturbation: int) -> Dict[str, Any]:
     """One perturbation's downsampled relaxation trajectory (N genes x <= 50 time points)."""
     state = _run_state(run_id)
-    exp = state.get("experiment")
+    exp = _simulated_experiment(state)
     names = state.get("gene_names") or []
     if exp is None or not exp.perturbation_trajectories:
         raise LookupError("trajectories are only available for runs simulated in this server session")
@@ -540,7 +540,7 @@ def _trajectory_payload(run_id: Optional[str], perturbation: int) -> Dict[str, A
 def _gene_profile_payload(run_id: Optional[str], gene: str) -> Dict[str, Any]:
     """The gene profile the small-network payload embeds, computed for one gene on request."""
     state = _run_state(run_id)
-    exp = state.get("experiment")
+    exp = _simulated_experiment(state)
     names = list(state.get("gene_names") or [])
     adj = state.get("true_matrix")
     if adj is not None:
@@ -965,6 +965,11 @@ def _execute_inference(selected_algs: List[str],
     inference payload they are added to instead (algorithms run again overwrite their own entry only).
     """
     experiment = CURRENT_STATE["experiment"]
+    if experiment is None:
+        experiment = _measurements_of({"X": CURRENT_STATE.get("X"), "U": CURRENT_STATE.get("U")})
+        if experiment is None:
+            raise ValueError("The open network has no stored measurements to infer from. Run Step 3-4 (Simulate Only) first.")
+        CURRENT_STATE["experiment"] = experiment
     true_matrix = CURRENT_STATE["true_matrix"]
     gene_names = CURRENT_STATE["gene_names"]
     truth_tr = _run_truth_target_regulator(CURRENT_STATE)
@@ -1290,6 +1295,21 @@ def _repair_reversed_network_views(sim_payload: Dict[str, Any], adj: np.ndarray,
             cond["is_regulator_perturbation"] = cond.get("perturbed_gene") in reg_names
 
 
+def _measurements_of(sim_payload: Dict[str, Any]) -> Optional[Any]:
+    """The run's own X and U (what every algorithm reads) as an experiment-like object, or None when the payload holds none."""
+    X, U = sim_payload.get("X"), sim_payload.get("U")
+    if X is None or U is None or len(X) == 0 or len(U) == 0:
+        return None
+    return types.SimpleNamespace(X=np.asarray(X, dtype=float), U=np.asarray(U, dtype=float))
+
+
+def _simulated_experiment(state: Dict[str, Any]) -> Optional[Any]:
+    """The state's full simulation experiment (steady states, trajectories), or None. A run opened from the archive or the job queue
+    keeps only its measurements X and U (see ``_measurements_of``): code that needs more than those must not receive that object."""
+    exp = state.get("experiment")
+    return exp if getattr(exp, "reference_steady_state", None) is not None else None
+
+
 @_state_locked
 def _load_archived_run(run_id: Optional[str]) -> Optional[Dict[str, Any]]:
     """Loads an archived simulation run into CURRENT_STATE (from memory or SQLite `rgn_db.sqlite`) and returns its full payload."""
@@ -1298,6 +1318,9 @@ def _load_archived_run(run_id: Optional[str]) -> Optional[Dict[str, Any]]:
     if run_id in SIMULATION_RUN_STORE:
         stored = SIMULATION_RUN_STORE[run_id]
         CURRENT_STATE.update(stored["state"])
+        if stored.get("from_archive") or CURRENT_STATE.get("experiment") is None:
+            # the stored state was copied from whatever network was open when the run was loaded: its experiment is that network's, or none
+            CURRENT_STATE["experiment"] = _measurements_of(stored["sim_payload"])
         sim_payload = dict(stored["sim_payload"])
         sim_payload["settings"] = dict(stored.get("settings") or sim_payload.get("settings") or {})
         sim_payload["inferred"] = stored["inferred_payload"]
@@ -1348,9 +1371,16 @@ def _load_archived_run(run_id: Optional[str]) -> Optional[Dict[str, Any]]:
     # Runs stored by the parameter sweeps carry no status; the page ignores a load response unless it says "success"
     sim_payload.setdefault("status", "success")
 
+    # The archive keeps X and U but not their text form: rebuild the .msmt / .pert files instead of serving empty downloads
+    for text_key, matrix_key in (("msmt_text", "X"), ("pert_text", "U")):
+        if not sim_payload.get(text_key) and len(sim_payload.get(matrix_key) or ()):
+            sim_payload[text_key] = format_matrix_tsv(np.asarray(sim_payload[matrix_key], dtype=float))
+
     adj_arr = np.array(sim_payload.get("true_matrix", []), dtype=int)
     CURRENT_STATE.update({
         "run_id": run_id,
+        # the run's own measurements: without them "Resolve" on an opened run failed with a 500, and it could have used the previous network's data
+        "experiment": _measurements_of(sim_payload),
         "mode": sim_payload.get("mode", "insilico"),
         "seed": sim_payload.get("seed", 42),
         "settings": settings,
@@ -2294,7 +2324,7 @@ def _perturb_seq_run(
 
     network = target_state.get("network")
     if not isinstance(network, GeneNetwork):
-        raise LookupError("the Perturb-seq pipeline needs a simulated network (run a simulation first)")
+        raise LookupError("the Perturb-seq pipeline needs a simulated network (a network opened from the archive or the job queue keeps only its measurements: run a simulation, or use Open Settings & Edit in Studio and simulate it again)")
     seed = int(target_state.get("seed", 42) or 42)
     key = (target_state.get("run_id"), mode, int(n_pairs), noise_model, int(cells_per_condition), preset,
            bool(measurement), n_control_cells, seed, int(perturbed), selection if perturbed else "")
@@ -2337,7 +2367,7 @@ def _perturb_seq_realism_payload(
     """Realism report of the run's Perturb-seq screen against the genome-scale targets (JSON-ready)."""
     target_state = _run_state(run_id)
     if not isinstance(target_state.get("network"), GeneNetwork):
-        raise LookupError("the realism report needs a simulated network (run a simulation first)")
+        raise LookupError("the realism report needs a simulated network (a network opened from the archive or the job queue keeps only its measurements: run a simulation, or use Open Settings & Edit in Studio and simulate it again)")
     if perturbation_mode == "input":
         raise ValueError("the realism report is for knockdown / knockout screens")
     run = _perturb_seq_run(target_state, perturbation_mode, n_pairs, noise_model, cells_per_condition,
@@ -2419,7 +2449,7 @@ def _build_perturb_seq_h5ad_bytes(
     target_state = _run_state(run_id)
 
     network = target_state.get("network")
-    if perturbation_mode != "input" and target_state.get("experiment") is None and network is None:
+    if perturbation_mode != "input" and _simulated_experiment(target_state) is None and network is None:
         settings = dict(target_state.get("settings") or {"num_genes": 12, "topology": "power_law", "seed": 42})
         _execute_simulation(settings)
         target_state = CURRENT_STATE
@@ -2437,7 +2467,7 @@ def _build_perturb_seq_h5ad_bytes(
             suffix += f"_{preset}"
         return _write_h5ad_bytes(run.adata, f"{actual_run_id}_perturb_seq_{suffix}_{cells_per_condition}cells")
 
-    exp = target_state.get("experiment")
+    exp = _simulated_experiment(target_state)
     gene_names = target_state.get("gene_names")
     u_mat = None
 
@@ -3067,7 +3097,11 @@ class GRNWebHandler(BaseHTTPRequestHandler):
                     stats_file = resolve_data_file("overall_statistics_sweep.json")
                     if stats_file.exists():
                         with open(stats_file, "r", encoding="utf-8") as f:
-                            payload = dict(json.load(f), snapshot="bundled file")
+                            bundled = json.load(f)
+                            payload = dict(bundled, snapshot="bundled file",
+                                           source="bundled snapshot of the project's own archive (this archive holds no sweep networks): "
+                                                  f"{bundled.get('total_sweep_runs')} networks, {bundled.get('algorithms_evaluated_count')} algorithms, "
+                                                  f"built {bundled.get('timestamp')}")
                     else:
                         from grn_sim.benchmarks.parameter_sweep import run_systematic_sweep
                         payload = dict(run_systematic_sweep(), snapshot="fresh sweep")
@@ -3300,14 +3334,13 @@ class GRNWebHandler(BaseHTTPRequestHandler):
                 self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
                 return
             run_id = req_run_id or target_state.get("run_id") or "grn"   # files are named after the run asked for
-            if fmt == "msmt":
-                content = target_state.get("msmt_text", "")
-                self._set_headers(200, "text/plain; charset=utf-8", {"Content-Disposition": f'attachment; filename="{run_id}.msmt"'})
-                self.wfile.write(content.encode("utf-8"))
-                return
-            elif fmt == "pert":
-                content = target_state.get("pert_text", "")
-                self._set_headers(200, "text/plain; charset=utf-8", {"Content-Disposition": f'attachment; filename="{run_id}.pert"'})
+            if fmt in ("msmt", "pert"):
+                content = target_state.get(f"{fmt}_text", "")
+                if not content:                                  # never a silent 0-byte file
+                    self._set_headers(404)
+                    self.wfile.write(json.dumps({"error": f"no .{fmt} is stored for this run (it has no stored measurements)"}).encode("utf-8"))
+                    return
+                self._set_headers(200, "text/plain; charset=utf-8", {"Content-Disposition": f'attachment; filename="{run_id}.{fmt}"'})
                 self.wfile.write(content.encode("utf-8"))
                 return
             elif fmt in ("dot", "svg") and not target_state.get("dot_hierarchical" if fmt == "dot" else "svg_hierarchical"):
@@ -3447,6 +3480,9 @@ class GRNWebHandler(BaseHTTPRequestHandler):
                 resp = _execute_inference(selected_algs)
                 self._set_headers(200)
                 self.wfile.write(json.dumps(resp).encode("utf-8"))
+            except ValueError as e:
+                self._set_headers(400)
+                self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
             except Exception as e:
                 import traceback
                 traceback.print_exc()

@@ -23,5 +23,5 @@ Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. S
 
 ## Reference and code
 
-- CellBox (Sander lab), Cell Systems
+- Yuan et al. (Sander lab), Cell Syst. 2021 (CellBox)
 - Code: [`src/grn_sim/inference/cellbox.py`](../../src/grn_sim/inference/cellbox.py)
