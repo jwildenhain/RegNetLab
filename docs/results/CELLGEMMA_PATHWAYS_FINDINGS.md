@@ -59,6 +59,20 @@ simulated modular networks 5.3 x (100 genes) and 13.6 x (250 genes) median, best
 Reasons (inferred, not tested): in the simulations every true edge moves expression, every gene is perturbed, signs are right, no hidden regulators; OmniPath edges are mostly protein-level and incomplete, and a knockdown of an
 essential gene triggers a shared response. The measured Replogle data score as poorly as CellGemma, so most of the gap is the data and the reference, not CellGemma. A matched test (simulating these OmniPath topologies in GRN-Sim and scoring against the same edges) was not done.
 
+**7. CAR T and GPNMB (analysed 2026-12-06; `cellgemma_cart_gpnmb.md` / `.json`, `scripts/cellgemma_cart_gpnmb.py`): the algorithms recover the curated edges only as well as the controls do.**
+The 66 knockdowns of the union of the two curated networks (29 genes of `gpnmb_thyroid`, 42 of `car_t_signaling` that CellGemma's K562 panel has; PTEN, ID3, ZAP70, TNF and the protein-level nodes are not in the matrices) were run with the
+knowledge-graph prompt and with shuffled partners (the control). Each algorithm was scored against the curated `supported` and `extended` edges (53 and 60 edges for GPNMB, 84 and 100 for CAR T) and against the OmniPath edges between the same genes (125 and 236).
+Lift is AUPR over the share of true pairs, as in results 1 to 6; on networks this small a random ranking scores slightly above 1 (1.03 to 1.13, the mean of 2,000 label permutations), so every lift is read against that and a permutation p. The scoring route was
+checked on a simulated screen of the same network: the 14 algorithms tried give the same AUPR through this script and through `benchmark_cellgemma_cases.py`.
+- **Weak.** Median lift of the 22 non-baseline algorithms with the knowledge-graph prompt: GPNMB 1.08 (supported), 1.14 (extended), 1.07 (OmniPath); CAR T 1.25, 1.18, 1.19; chance 1.03 to 1.11. The best algorithm per row reaches 1.30 to 2.02 x (fast, sfinn, inspre, llc_mean; p 0.006 to 0.033),
+  but the best of 22 algorithms is expected to have p near 0.03 when nothing is there, and these p values are not corrected. The pair-agnostic `gene_features` baseline (hubness only) scores 1.70, 1.62 and 1.38 x on GPNMB, as high as the best algorithm (1.65, 1.68, 1.30).
+- **The knowledge-graph prompt does not help.** Shuffled partners score the same or better: median lift GPNMB 1.28, 1.27, 1.24 (the knowledge-graph prompt is better for only 5, 6 and 2 of 22 algorithms) and CAR T 1.16, 1.13, 1.19 (better for 14, 14 and 10 of 22; mean difference +0.05, +0.02, 0.00).
+  Algorithms with p < 0.05: 16 of 132 tests with the knowledge-graph prompt and 24 of 132 with shuffled partners (about 6.6 expected in each by chance).
+- **The simulations are far better.** On the same curated networks with simulated knockdown screens the 22 algorithms reach a median 6.9 to 7.8 x and a best 11.7 to 15.9 x (result 6): five to seven times the lift on CellGemma's predictions.
+- **What the predictions look like.** The knocked-down gene is listed as lowered in 6 of 66 generations (3 with shuffled partners) and its predicted response is negative in 8 (7); 26 (21) generations hit the 8,192-token limit; the predicted changes with and without the partner sentences correlate 0.18 (GPNMB) and 0.46 (CAR T).
+  The algorithms are fitted with the own-gene response as the perturbation strength, which here is mostly not a knockdown, so methods that use it as the perturbation strength may be poorly conditioned on these matrices; this was not tested.
+- **Limits specific to this analysis.** K562 is neither a thyroid carcinoma cell nor a T cell, and the curated edges describe those cells; one cell per prompt; the curated edge tables were revised with OmniPath, so the two references are not independent; signs are not scored; the rows of one network (three references, two prompts) share predictions and algorithms, so they are not independent tests.
+
 ## Limits
 
 - One cell per prompt; 37 to 49 % of the knockdown generations and 26 to 38 % of the drug generations hit the 8,192-token limit; the CRISPRi decoder is not the recommended decoder for drugs (the SciPlex decoder run has finished, 39 drugs, 11 at the token limit, but is not analysed here).
@@ -68,7 +82,7 @@ essential gene triggers a shared response. The measured Replogle data score as p
 
 ## Open
 
-Generated on 2026-12-06 and **not analysed in this document**: the CAR T / GPNMB knockdown runs (66 genes, K562 decoder and control cell, one cell each; 66 generations with the knowledge-graph prompt, 26 at the token limit, and 66 with shuffled partners, 21 at the limit; `cart_gpnmb.jsonl`) and the SciPlex-decoder drug run (`drugs_sciplex.jsonl`, 39 drugs at 0.5 µM). Both sit in the git-ignored `data/downloads/cellgemma/pilot/`. Analysing them needs code that does not exist yet: `scripts/cellgemma_pathway_graphs.py` expects a measured reference per set (CAR T and GPNMB have none, so the edges would be the curated or OmniPath ones only, scored against shuffled-partner predictions) and a `sciplex` drug source next to `tahoe` and `k562`; re-running it moves the quoted numbers slightly (see the note on shuffle draws in result 5), so the documents would be regenerated together; double knockdowns (no measured K562
+Generated on 2026-12-06 and **not analysed in this document**: the SciPlex-decoder drug run (`drugs_sciplex.jsonl`, 39 drugs at 0.5 µM, 11 at the token limit) in the git-ignored `data/downloads/cellgemma/pilot/`. Analysing it needs a `sciplex` drug source next to `tahoe` and `k562` in `scripts/cellgemma_pathway_graphs.py`; re-running that script moves the quoted numbers slightly (see the note on shuffle draws in result 5), so the documents would be regenerated together. Also open: double knockdowns (no measured K562
 truth; the Norman CRISPRa pairs are a different modality); a matched simulation of the pathway topologies; fixing the random seeds of the shuffles per source so re-runs agree exactly; the degree matching is approximate (the highest-degree real targets get lower-degree partners, so shuffles have fewer expected hits), which is why hits are compared as hits / expected hits.
 
 ## Reproduce
@@ -80,6 +94,7 @@ python scripts/cellgemma_triggered_genes.py ...        # which knockdowns are tr
 python scripts/consolidate_cellgemma_data.py ...       # one dataset: perturbations.tsv + profiles.npz
 python scripts/cellgemma_gene_selection.py --consolidated docs/results/cellgemma_consolidated --triggered docs/results/cellgemma_triggered_genes.json
 python scripts/build_cellgemma_pathways_page.py        # docs/results/cellgemma_pathways.html
+python scripts/cellgemma_cart_gpnmb.py --pilot <runs> --omnipath <omnipath dir> --cases docs/results/cellgemma_cases.json --out docs/results/cellgemma_cart_gpnmb   # result 7; deterministic, about 2 min on the CPU
 ```
 
 The CellGemma generations themselves need the model (about 16 GB, not in the repo) and a GPU; the scripts above run on the stored outputs with the CPU only.
