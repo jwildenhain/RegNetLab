@@ -28,9 +28,9 @@ def gene_edge_scores(y: np.ndarray, V: np.ndarray, ind: np.ndarray, a: np.ndarra
     safe = np.where(norms > 1e-15, norms, 1.0)
     r = y - (V[:, ind] @ a if len(ind) else 0.0)
     rn = float(np.sqrt(np.sum(np.asarray(r) ** 2)))
-    score = np.zeros(V.shape[1], dtype=float)
+    score: np.ndarray = np.zeros(V.shape[1], dtype=float)
     if rn > 1e-12:
-        score = np.minimum(np.abs(V.T @ r) / (safe * rn), 1.0)
+        score = np.asarray(np.minimum(np.abs(V.T @ r) / (safe * rn), 1.0), dtype=float)
     yn = float(np.sqrt(np.sum(y ** 2)))
     if len(ind):
         share = np.abs(a) * safe[ind] / (yn if yn > 1e-15 else 1.0)
