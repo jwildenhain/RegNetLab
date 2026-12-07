@@ -9,6 +9,7 @@ from typing import Optional, List, Tuple
 import numpy as np
 
 from grn_sim.inference._parallel import default_n_jobs, map_indices
+from grn_sim.inference.edge_scores import gene_edge_scores
 from grn_sim.inference.base import BaseInferenceAlgorithm, InferenceResult, require_square_screen
 
 
@@ -198,6 +199,7 @@ class SimpleToGeneral(BaseInferenceAlgorithm):
         n_jobs = self.n_jobs if self.n_jobs is not None else default_n_jobs(cap=6)   # wall time plateaus at ~6 workers
         results = map_indices(self._solve_payload, (X_f, U_f, penalty_w, min_r2), n, n_jobs)
 
+        edge_score = np.zeros((n, n), dtype=float)
         for i, (indices, coeffs) in enumerate(results):
             for idx, c in zip(indices, coeffs):
                 if abs(c) > self.threshold:
@@ -205,6 +207,15 @@ class SimpleToGeneral(BaseInferenceAlgorithm):
                         A_est[idx, i] = c
                     else:
                         A_est[i, idx] = c
+            y = U_f[i, :].copy()
+            if np.all(np.abs(y) < 1e-15):
+                y = X_f[i, :].copy()
+            if self.matlab_mode:
+                s = gene_edge_scores(y, X_f, indices, coeffs)
+                edge_score[:, i] = s
+            else:
+                s = gene_edge_scores(-y, X_f.T, indices, coeffs)
+                edge_score[i, :] = s
 
         adj = np.zeros((n, n), dtype=int)
         adj[A_est > self.threshold] = 1
@@ -216,5 +227,5 @@ class SimpleToGeneral(BaseInferenceAlgorithm):
             A_est=A_est,
             adjacency_pred=adj,
             time_elapsed=elapsed,
-            diagnostics={"criterion": self.criterion, "matlab_mode": self.matlab_mode},
+            diagnostics={"criterion": self.criterion, "matlab_mode": self.matlab_mode, "edge_score": edge_score},
         )

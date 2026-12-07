@@ -16,6 +16,7 @@
 | [`results/heldout_screen_findings.md`](results/heldout_screen_findings.md) | Held-out-perturbation prediction (training mean, random, co-expression, linear baselines) on the statistical generators and on Norman 2019 real data; tables in `heldout_screen_benchmark.md` and `real_data_heldout.md` (`scripts/heldout_screen_benchmark.py`, `scripts/real_data_heldout.py`) |
 | [`results/archive_leaderboard.md`](results/archive_leaderboard.md) | Every algorithm on the cleaned simulation archive, by network size (rendered from a snapshot, tested) |
 | [`results/algorithm_runtimes.md`](results/algorithm_runtimes.md) | **How long every algorithm takes** from 16 to 1000 genes, growth exponent and memory (generated from stored results, tested) |
+| [`results/s2g_g2s_no_oracle.md`](results/s2g_g2s_no_oracle.md) | S2G and G2S without an edge count (AIC, no cap) on small Hill networks, and the edge score that ranks every candidate; F1 and AUPR before and after, 16 networks of 30 genes |
 | [`results/audit_100_250.md`](results/audit_100_250.md) | Time, memory and accuracy of all 25 algorithms at 100 and 250 genes (generated from `audit_100_250.json`, tested) |
 | [`INFERENCE_GAP_ANALYSIS.md`](INFERENCE_GAP_ANALYSIS.md) | How the algorithms compare on simulated screens and real datasets; what is missing; run time |
 | [`results/paper_algorithms.md`](results/paper_algorithms.md) | LLC (mean-shift, registered as `llc_mean` in 1.0.5), DCD-FG-lite (experimental) and a SCEPTRE-style test, benchmarked |

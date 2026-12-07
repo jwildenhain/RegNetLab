@@ -16,6 +16,7 @@ import numpy as np
 from grn_sim.inference._cache import result_cache
 from grn_sim.inference.base import BaseInferenceAlgorithm, InferenceResult, require_square_screen
 from grn_sim.inference import _g2s_fast as fast
+from grn_sim.inference.edge_scores import gene_edge_scores
 
 _BACKENDS = ("auto", "numpy", "processes", "reference")
 
@@ -252,6 +253,7 @@ class GeneralToSpecific(BaseInferenceAlgorithm):
                                 "drop_rule": self.drop_rule}
         solved = self._solve_all(Y, V, diag)
 
+        edge_score = np.zeros((n, n), dtype=float)
         for i in range(n):
             indices, coeffs = solved[i]
             for idx, c in zip(indices, coeffs):
@@ -260,6 +262,12 @@ class GeneralToSpecific(BaseInferenceAlgorithm):
                         A_est[idx, i] = c
                     else:
                         A_est[i, idx] = c
+            s = gene_edge_scores(Y[i], V, indices, coeffs)
+            if self.matlab_mode:
+                edge_score[:, i] = s
+            else:
+                edge_score[i, :] = s
+        diag["edge_score"] = edge_score
 
         adj = np.zeros((n, n), dtype=int)
         adj[A_est > self.threshold] = 1

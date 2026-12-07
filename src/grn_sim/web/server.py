@@ -990,7 +990,7 @@ def _execute_inference(selected_algs: List[str],
     cur_engine = (CURRENT_STATE.get("settings") or {}).get("kinetics_engine", "hill_nonlinear")
     use_reg = (not is_sos) and (not cur_mode.startswith("benchmark_")) and cur_engine in ("hill_nonlinear", "perturb_seq_counts")
 
-    build_ctx = algorithm_registry.BuildContext(k_est=k_est, use_reg=use_reg, is_sos=is_sos)
+    build_ctx = algorithm_registry.BuildContext(k_est=k_est, use_reg=use_reg, is_sos=is_sos, n_genes=int(N))
     alg_runners = {a: algorithm_registry.build(a, build_ctx) for a in selected_algs if algorithm_registry.is_registered(a)}
 
     prev = previous or {}
@@ -1020,7 +1020,7 @@ def _execute_inference(selected_algs: List[str],
             # predictions in the orientation of true_matrix (algorithms differ, see grn_sim.inference.orientation)
             fit_mode = str(res.diagnostics.get("perturbation_mode", "additive"))
             pred = orient_prediction(alg, res.adjacency_pred, data_model, truth_tr, fit_mode)
-            A_est = orient_prediction(alg, res.A_est, data_model, truth_tr, fit_mode)
+            ranking = orient_prediction(alg, res.ranking_matrix(), data_model, truth_tr, fit_mode)   # edge score when the algorithm has one
             pred_matrices[alg] = encode_prediction(pred)  # sparse above 60 genes (archive size)
 
             m = evaluate_inference(true_matrix, pred)
@@ -1039,7 +1039,7 @@ def _execute_inference(selected_algs: List[str],
                 "f1_score": round(m.f1_score, 3),
                 "signed_ppv": round(m.signed_ppv, 3),
                 "signed_true_positives": m.signed_true_positives,
-                "aupr": round(compute_aupr(true_matrix, A_est), 3),
+                "aupr": round(compute_aupr(true_matrix, ranking), 3),
                 "perturbation_model": "regulator_input" if use_reg and algorithm_registry.get(alg).uses_regulator_model else "additive",
                 "true_positives": m.true_positives,
                 "false_positives": m.false_positives,
