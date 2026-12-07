@@ -31,6 +31,12 @@ class BuildContext:
     use_reg: bool = True        # regulator-input fits (Hill / Perturb-seq data) rather than the additive model
     is_sos: bool = False        # the E. coli SOS benchmark
     seed: int = 42
+    n_genes: int = 0            # the network's size when known (0: unknown); see NO_ORACLE_MAX_GENES
+
+# Up to this size S2G and G2S choose their own model size (an information criterion), as designed, with no edge count given.
+# Above it the studio still gives them the network's mean in-degree as a cap, which keeps G2S (and S2G) fast at 500 to 2,000 genes
+# (docs/SCALE_BENCHMARK.md); that cap is an input a real screen does not have.
+NO_ORACLE_MAX_GENES = 60
 
 
 @dataclass
@@ -178,6 +184,15 @@ def _register_builtin() -> None:
     def k_if_reg(c: BuildContext) -> Optional[int]:
         return c.k_est if c.use_reg else None
 
+    def no_oracle(c: BuildContext) -> bool:
+        """Hill-data fits of a network of known size up to NO_ORACLE_MAX_GENES: the criterion alone picks the model size."""
+        return bool(c.use_reg and 0 < c.n_genes <= NO_ORACLE_MAX_GENES)
+
+    def s2g_member(c: BuildContext) -> SimpleToGeneral:
+        if no_oracle(c):
+            return SimpleToGeneral(criterion="aic")       # MDL (getvar.m) over-selects on Hill data: 94 edges for 52 true at 30 genes
+        return SimpleToGeneral(max_interactions=k_if_reg(c))
+
     def eff(c: BuildContext, algo):
         """On Hill regulator-input data co-expression methods get the effective concentrations X + U (see base.py)."""
         return EffectiveConcentration(algo) if c.use_reg else algo
@@ -188,10 +203,12 @@ def _register_builtin() -> None:
     def g2s_member(c: BuildContext) -> GeneralToSpecific:
         # AIC should pick the size but does not on Hill data (2 per gene): given the known edge density, like every
         # algorithm that takes K (an input a real screen does not have; see docs/SCALE_BENCHMARK.md)
+        if no_oracle(c):
+            return GeneralToSpecific()                    # exact drop rule, AIC, no edge count
         return GeneralToSpecific(max_interactions=2 * c.k_est if c.use_reg else None, drop_rule="loo", accept_uncertified=True)
 
     builtin = [
-        AlgorithmSpec("s2g", "S2G (Forward AIC)", lambda c: SimpleToGeneral(max_interactions=k_if_reg(c)), "Simple-to-General (S2G)",
+        AlgorithmSpec("s2g", "S2G (Forward AIC)", lambda c: s2g_member(c), "Simple-to-General (S2G)",
                       "Forward Stepwise AIC", "Top Single Stepwise", "#0284c7", core=True, additive_target_regulator=True),
         AlgorithmSpec("g2s", "G2S (Backward AIC)", lambda c: g2s_member(c), "General-to-Specific (G2S)",
                       "Backward Stepwise AIC", "Stepwise Backward", "#d97706", core=True, additive_target_regulator=True),
@@ -200,7 +217,7 @@ def _register_builtin() -> None:
                       "Voting Ensemble", "Majority (S2G, G2S, NIR)", "Consensus Winner", "#16a34a", core=True,
                       uses_regulator_model=True, additive_target_regulator=True),
         AlgorithmSpec("score_vote", "Score Vote (evidence-weighted)", lambda c: ScoreVote(
-            s2g=SimpleToGeneral(), g2s=g2s_member(c), nir=nir_member(c) if c.use_reg else None, k_interactions=c.k_est),
+            s2g=s2g_member(c), g2s=g2s_member(c), nir=nir_member(c) if c.use_reg else None, k_interactions=c.k_est),
                       "Score Vote", "Evidence-weighted (S2G, G2S, NIR)", "Evidence Consensus", "#15803d", (6, 2),
                       uses_regulator_model=True, additive_target_regulator=True),
         AlgorithmSpec("nir", "NIR (Multi-Reg)", lambda c: NIRAlgorithm(

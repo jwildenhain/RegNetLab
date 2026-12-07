@@ -17,6 +17,11 @@ class InferenceResult:
     time_elapsed: float                 # Running time in seconds
     diagnostics: Dict[str, Any] = field(default_factory=dict)
 
+    def ranking_matrix(self) -> np.ndarray:
+        """The matrix to rank edges by (AUPR): the algorithm's own edge score when it provides one, else ``A_est``."""
+        score = self.diagnostics.get("edge_score")
+        return np.asarray(score, dtype=float) if score is not None else np.asarray(self.A_est)
+
     @property
     def total_predicted_edges(self) -> int:
         return int(np.sum(self.adjacency_pred != 0))
