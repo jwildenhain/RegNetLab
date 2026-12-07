@@ -1,6 +1,6 @@
 # Naming and rename plan
 
-> Written 2026-12-06. The project owner first asked for "Inference of Regulatory Networks" (IoRN) and for further proposals, then **chose RegNetLab with the tagline "simulate, infer, score"**. **Nothing in the code, the package, the Docker image or the repository has been renamed yet.** Only the display name changed: in the README, the wiki, the papers, the studio guide and the title and header of the studio's web page.
+> Written 2026-12-06. The project owner first asked for "Inference of Regulatory Networks" (IoRN) and for further proposals, then **chose RegNetLab with the tagline "simulate, infer, score"**. **Update 2026-12-07: steps 1 to 3 are done** (GitHub repository renamed to `jwildenhain/RegNetLab`; distribution name `regnetlab` in `pyproject.toml` with `regnetlab` as a second command next to `grn-sim`). `grn-sim` was never published on PyPI, so no last release of the old name is needed. The PyPI name is reserved only when the first release is uploaded. The import package `grn_sim`, the environment variables and the Docker image keep their names (steps 4 to 6, optional).
 
 ## What is called what today
 

@@ -19,12 +19,12 @@ Needs PyTorch (a SciPy fallback exists for up to 200 genes). Inputs are rescaled
 
 100-gene screens: direct AUPR 0.45-0.60. Partial (native): 0.52 / 0.25 at 30 perturbed, 0.15 / 0.03 at 100 (varies between seeds).
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - Yuan et al. (Sander lab), Cell Syst. 2021 (CellBox)
-- Code: [`src/grn_sim/inference/cellbox.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/cellbox.py)
+- Code: [`src/grn_sim/inference/cellbox.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/cellbox.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

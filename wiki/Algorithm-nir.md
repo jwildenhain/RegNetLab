@@ -19,12 +19,12 @@ Multiple linear regression on A X = -U with a top-D forward search, optional rid
 
 100-gene screens: direct AUPR 0.28. Partial (native): 0.27 / 0.29 at 30 perturbed, 0.37 / 0.33 at 100 (the best single method there).
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - Gardner et al., Science 2003 (nir_v3.m)
-- Code: [`src/grn_sim/inference/nir.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/nir.py)
+- Code: [`src/grn_sim/inference/nir.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/nir.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

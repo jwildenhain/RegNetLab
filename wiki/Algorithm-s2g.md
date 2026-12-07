@@ -19,12 +19,12 @@ Solves A X = -U row by row. Starts from the column of X most correlated with the
 
 100-gene screens, 40 cells: direct AUPR 0.35, the best of the thesis family. Partial screens (adapted): 0.21 / 0.14 at 30 perturbed, 0.27 / 0.24 at 100. Needs the partial adapter.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - Crampin / Judd & Mees; Wildenhain thesis ch. 3 (getvar.m, s2g.m)
-- Code: [`src/grn_sim/inference/s2g.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/s2g.py)
+- Code: [`src/grn_sim/inference/s2g.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/s2g.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

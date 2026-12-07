@@ -2,7 +2,7 @@
 
 ## The studio as of 2026-12-06 (RegNetLab)
 
-One picture per tab and theme, taken by `scripts/capture_doc_screenshots.py` from a scratch studio after one real run (a 16-gene scale-free network, seed 2004, all 25 algorithms ticked), each after the page had finished loading and redrawing. Every picture was looked at for defects (clipped text, empty plots, wrapped labels) before it was kept; the review that found and fixed such defects is described in [`docs/qualification/README.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/qualification/README.md) ("UI review").
+One picture per tab and theme, taken by `scripts/capture_doc_screenshots.py` from a scratch studio after one real run (a 16-gene scale-free network, seed 2004, all 25 algorithms ticked), each after the page had finished loading and redrawing. Every picture was looked at for defects (clipped text, empty plots, wrapped labels) before it was kept; the review that found and fixed such defects is described in [`docs/qualification/README.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/qualification/README.md) ("UI review").
 The numbers on the pictures belong to that one network, they are not results of the software. The names in the header are the old ones: "RegNetLab" is the display name, the page text below the header still says phpIoRN in places (step 1 of the [rename plan](Naming-and-Rename-Plan)).
 
 ### Tab 1: simulation and inference studio
@@ -11,13 +11,13 @@ The wizard with its six steps (mode and source, topology and noise, network and 
 
 | light | dark |
 | :---: | :---: |
-| ![Tab 1: studio after one run, light](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab1_studio_light.png) | ![Tab 1: studio after one run, dark](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab1_studio_dark.png) |
+| ![Tab 1: studio after one run, light](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab1_studio_light.png) | ![Tab 1: studio after one run, dark](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab1_studio_dark.png) |
 
 The whole page below the fold (Step 6 metric ribbon, the Step 4 time course and steady-state matrix, the AIC cost profile of S2G / G2S, the comparison of all 25 algorithms, the 4 x 4 misclassification matrix, the ODE parameter inspector):
 
 | light | dark |
 | :---: | :---: |
-| ![Tab 1 full page, light](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab1_studio_full_page_light.png) | ![Tab 1 full page, dark](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab1_studio_full_page_dark.png) |
+| ![Tab 1 full page, light](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab1_studio_full_page_light.png) | ![Tab 1 full page, dark](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab1_studio_full_page_dark.png) |
 
 ### Tab 2: real-world benchmarks
 
@@ -25,7 +25,7 @@ The selected data set is the 9-gene *E. coli* SOS network (Gardner et al. 2003) 
 
 | light | dark |
 | :---: | :---: |
-| ![Tab 2: real-world benchmarks, light](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab2_real_world_benchmarks_light.png) | ![Tab 2: real-world benchmarks, dark](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab2_real_world_benchmarks_dark.png) |
+| ![Tab 2: real-world benchmarks, light](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab2_real_world_benchmarks_light.png) | ![Tab 2: real-world benchmarks, dark](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab2_real_world_benchmarks_dark.png) |
 
 ### Tab 3: previous simulations archive
 
@@ -33,7 +33,7 @@ The runs stored in the archive (a fresh scratch studio holds only a few curated 
 
 | light | dark |
 | :---: | :---: |
-| ![Tab 3: archive, light](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab3_archive_light.png) | ![Tab 3: archive, dark](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab3_archive_dark.png) |
+| ![Tab 3: archive, light](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab3_archive_light.png) | ![Tab 3: archive, dark](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab3_archive_dark.png) |
 
 ### Tab 4: Virtual Cell Challenge
 
@@ -41,7 +41,7 @@ Experiments simulated from statistical models (linear SEM and others), the setti
 
 | light | dark |
 | :---: | :---: |
-| ![Tab 4: Virtual Cell Challenge, light](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab4_virtual_cell_challenge_light.png) | ![Tab 4: Virtual Cell Challenge, dark](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab4_virtual_cell_challenge_dark.png) |
+| ![Tab 4: Virtual Cell Challenge, light](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab4_virtual_cell_challenge_light.png) | ![Tab 4: Virtual Cell Challenge, dark](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab4_virtual_cell_challenge_dark.png) |
 
 ### Tab 5: overall statistics
 
@@ -49,7 +49,7 @@ The systematic parameter sweep (69 networks, 25 algorithms, 1,725 evaluations): 
 
 | light | dark |
 | :---: | :---: |
-| ![Tab 5: overall statistics, light](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab5_overall_statistics_light.png) | ![Tab 5: overall statistics, dark](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab5_overall_statistics_dark.png) |
+| ![Tab 5: overall statistics, light](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab5_overall_statistics_light.png) | ![Tab 5: overall statistics, dark](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab5_overall_statistics_dark.png) |
 
 ### Tab 6: job queue
 
@@ -57,7 +57,7 @@ Background jobs, one at a time: queue inference on a stored network with a chose
 
 | light | dark |
 | :---: | :---: |
-| ![Tab 6: job queue, light](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab6_job_queue_light.png) | ![Tab 6: job queue, dark](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/studio/tab6_job_queue_dark.png) |
+| ![Tab 6: job queue, light](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab6_job_queue_light.png) | ![Tab 6: job queue, dark](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/studio/tab6_job_queue_dark.png) |
 
 ## Earlier pictures (before the rename and the UI review)
 
@@ -73,91 +73,91 @@ Full 3-step `phpIoRN` simulation workflow (`get_network.php` → `run_sim.php` �
 
 | Dark Theme (`Simulation Studio`) | Light Theme (`Simulation Studio`) |
 | :---: | :---: |
-| ![Simulation Studio Dark](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/01_simulation_studio_dark.png) | ![Simulation Studio Light](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/02_simulation_studio_light.png) |
+| ![Simulation Studio Dark](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/01_simulation_studio_dark.png) | ![Simulation Studio Light](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/02_simulation_studio_light.png) |
 
 ### 2. Native Graphviz `dot`/`neato` 9-State Classification SVG & Interactive ODE/Hill Popups
 Exact reproduction of `statsgraph_to_dot.m` 9-state edge styling (`TP+`, `TP-`, `FP+`, `FP-`, `FN+`, `FN-`, `SignErr +-`, `SignErr -+`) and interactive `popups.php` modals when clicking any gene node or regulatory edge:
 
 | Graphviz 9-State SVG (`statsgraph_to_dot.m`) | Node ODE Trajectory Inspector (`popups.php?type=node`) | Edge Hill Kinetics Curve (`popups.php?type=edge`) |
 | :---: | :---: | :---: |
-| ![Graphviz 9-State SVG](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/03_graphviz_dot_9state.png) | ![ODE Trajectory Inspector](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/04_ode_kinetic_inspector.png) | ![Edge Hill Kinetics Curve](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/05_edge_hill_inspector.png) |
+| ![Graphviz 9-State SVG](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/03_graphviz_dot_9state.png) | ![ODE Trajectory Inspector](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/04_ode_kinetic_inspector.png) | ![Edge Hill Kinetics Curve](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/05_edge_hill_inspector.png) |
 
 ### 3. *E. coli* SOS DNA Repair Benchmark, Thesis Figures Gallery & Persistent SQLite Archive
 Replication of the 9-gene *E. coli* SOS DNA Repair Pathway (Gardner et al., *Science* 2003; Thesis Table 4.1), Thesis & Paper Figures Gallery, and persistent SQLite database archive (`nw` + `alg` tables from `dumpdb.sql`) with interactive run inspection (`showpre.php`):
 
 | *E. coli* SOS Pathway (Table 4.1) | Thesis & Paper Figures Gallery | SQLite Simulation Archive (`showpre.php`) |
 | :---: | :---: | :---: |
-| ![E. coli SOS Pathway](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/06_ecoli_sos_pathway.png) | ![Thesis and Paper Figures Gallery](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/07_thesis_paper_figures_gallery.png) | ![SQLite Simulation Archive Inspector](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/08_sqlite_archive_detail.png) |
+| ![E. coli SOS Pathway](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/06_ecoli_sos_pathway.png) | ![Thesis and Paper Figures Gallery](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/07_thesis_paper_figures_gallery.png) | ![SQLite Simulation Archive Inspector](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/08_sqlite_archive_detail.png) |
 
 ### 4. Virtual Cell Challenge 2026 & AtlasShift Studio (Tabs 1 & 4)
 Direct comparative benchmarking between Mechanistic Causal GRN modeling (`phpIoRN`) and Cross-Atlas Empirical Transfer (`AtlasShift`, Kaipeng Meng, Arc Institute VCC 2026 Leaderboard #82). Features seen vs. genuinely held-out perturbation analysis (the response models are refit without the held-out experiments), cell line edge rewiring sensitivity curves ($\rho \in [0\%, 50\%]$), a true double-perturbation epistasis screen, a virtual single-cell sequencer (2D PCA), and single-cell `.h5ad` AnnData export (400 cells/condition):
 
 | Tab 1: Studio with AtlasShift | Tab 4: VCC Benchmark (Dark Theme) | Tab 4: VCC Benchmark (Light Theme) |
 | :---: | :---: | :---: |
-| ![AtlasShift in Studio](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/09_tab1_atlasshift_inference_studio.png) | ![VCC Benchmark Dark](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/10_tab5_vcc_atlasshift_benchmark_dark.png) | ![VCC Benchmark Light](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/11_tab5_vcc_atlasshift_benchmark_light.png) |
+| ![AtlasShift in Studio](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/09_tab1_atlasshift_inference_studio.png) | ![VCC Benchmark Dark](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/10_tab5_vcc_atlasshift_benchmark_dark.png) | ![VCC Benchmark Light](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/11_tab5_vcc_atlasshift_benchmark_light.png) |
 
 ### 5. Multi-Paradigm Simulation Engines & Real-World Benchmarks Studio (Tabs 1 & 2)
-Complete integration of 4 simulation dynamics engines (`hill_nonlinear`, `cellbox_neural_ode`, `linear_jacobian`, `perturb_seq_counts`), 25 reverse-engineering inference algorithms (`S2G`, `G2S`, `Voting`, `Score Vote`, `NIR`, `FAST`, `By-Chance`, `AtlasShift`, `CellBox`, `GENIE3`, `NetDeconv`, `RidgeCV`, `CPALite`, `ARACNE`, `CausalGRN`, `DMD-GRN`, `DeepRIG`, `SFINN`, `NOTEARS`, `inspre`, `LLC`, `Mean Difference`, `Pearson`, `GRNBoost-lite`, `Gene features`; one page each in [`docs/algorithms/`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/algorithms/README.md)), and real-world benchmark datasets (`ecoli_sos`, `dream4_10gene`, `norman_2019_tf16`, `replogle_2022_p53`):
+Complete integration of 4 simulation dynamics engines (`hill_nonlinear`, `cellbox_neural_ode`, `linear_jacobian`, `perturb_seq_counts`), 25 reverse-engineering inference algorithms (`S2G`, `G2S`, `Voting`, `Score Vote`, `NIR`, `FAST`, `By-Chance`, `AtlasShift`, `CellBox`, `GENIE3`, `NetDeconv`, `RidgeCV`, `CPALite`, `ARACNE`, `CausalGRN`, `DMD-GRN`, `DeepRIG`, `SFINN`, `NOTEARS`, `inspre`, `LLC`, `Mean Difference`, `Pearson`, `GRNBoost-lite`, `Gene features`; one page each in [`docs/algorithms/`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/algorithms/README.md)), and real-world benchmark datasets (`ecoli_sos`, `dream4_10gene`, `norman_2019_tf16`, `replogle_2022_p53`):
 
 | Tab 1: Multi-Paradigm Studio (Dark) | Tab 1: Multi-Paradigm Studio (Light) | Tab 2: Real-World Benchmarks Studio |
 | :---: | :---: | :---: |
-| ![Multi-Paradigm Studio Dark](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/12_tab1_multiparadigm_studio_dark.png) | ![Multi-Paradigm Studio Light](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/13_tab1_multiparadigm_studio_light.png) | ![Real-World Benchmarks Studio](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/14_tab2_benchmarks_studio_sos.png) |
+| ![Multi-Paradigm Studio Dark](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/12_tab1_multiparadigm_studio_dark.png) | ![Multi-Paradigm Studio Light](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/13_tab1_multiparadigm_studio_light.png) | ![Real-World Benchmarks Studio](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/14_tab2_benchmarks_studio_sos.png) |
 
 | Tab 2: Norman 2019 16-TF Perturb-seq Benchmark | Tab 1: Loaded Real-World Norman Circuit in Studio |
 | :---: | :---: |
-| ![Norman 2019 Perturb-seq Benchmark](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/15_tab2_benchmarks_norman_tf16.png) | ![Norman 2019 Loaded in Studio](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/16_tab1_loaded_norman_tf16_studio.png) |
+| ![Norman 2019 Perturb-seq Benchmark](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/15_tab2_benchmarks_norman_tf16.png) | ![Norman 2019 Loaded in Studio](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/16_tab1_loaded_norman_tf16_studio.png) |
 
 ### 6. Comprehensive Application Audit & Verified Real Biological Dynamics (Tabs 1–5)
 Rigorous end-to-end verification across real biological datasets (*E. coli* SOS, Norman 2019 CRISPRa 16-TF screen, DREAM4, Replogle 2022 p53), interactive clickable node dynamics, universal table sorting, and persistent SQLite dynamics archive:
 
 | Tab 1: Studio Verified (6-Step Pipeline) | Tab 2: Real Benchmarks Studio | Tab 3: Previous Simulations Archive |
 | :---: | :---: | :---: |
-| ![Tab 1 Studio Verified](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/audit_01_tab1_studio_verified.png) | ![Tab 2 Real Benchmarks](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/audit_02_tab2_benchmarks_verified.png) | ![Tab 3 Previous Simulations Archive](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/audit_04_tab4_archive_verified.png) |
+| ![Tab 1 Studio Verified](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/audit_01_tab1_studio_verified.png) | ![Tab 2 Real Benchmarks](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/audit_02_tab2_benchmarks_verified.png) | ![Tab 3 Previous Simulations Archive](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/audit_04_tab4_archive_verified.png) |
 
 | Tab 4: Virtual Cell Challenge Studio | Tab 5: Overall Statistics & Historical Gallery | Reordered Top Navigation Header |
 | :---: | :---: | :---: |
-| ![Tab 4 VCC Studio](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/audit_05_tab5_vcc_verified.png) | ![Tab 5 Overall Statistics](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/47_tab5_overall_statistics_sweep.png) | ![Reordered Top Navigation](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/42_top_navigation_bar_crop.png) |
+| ![Tab 4 VCC Studio](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/audit_05_tab5_vcc_verified.png) | ![Tab 5 Overall Statistics](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/47_tab5_overall_statistics_sweep.png) | ![Reordered Top Navigation](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/42_top_navigation_bar_crop.png) |
 
 | Interactive Node Click Dynamics (*E. coli* SOS) | Single-Cell CRISPRa Trajectory (Norman 2019) |
 | :---: | :---: |
-| ![E. coli SOS Node Click Trajectory](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/playwright_real_dataset_node_click_trajectory.png) | ![Norman 2019 Real Node Trajectory](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/playwright_norman_real_node_trajectory.png) |
+| ![E. coli SOS Node Click Trajectory](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/playwright_real_dataset_node_click_trajectory.png) | ![Norman 2019 Real Node Trajectory](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/playwright_norman_real_node_trajectory.png) |
 
 ### 7. Real-World Benchmarks Studio: Provenance Cards, Raw Downloads & Dual Loading Modes (Tab 2)
 Tab 2 integrates comprehensive real-world experimental benchmarks (*E. coli* SOS, Norman et al. 2019 CRISPRa 16-TF, DREAM4, Replogle et al. 2022 p53), multi-format raw dataset downloads, detailed experimental provenance cards, and dual-mode transfer into Tab 1 with strict UX distinctions:
 
 | Tab 2: Raw Data Download Menu | Tab 2: Norman 2019 Provenance Card | Tab 2: Replogle p53 Provenance Card |
 | :---: | :---: | :---: |
-| ![Raw Download Menu](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/17_tab2_raw_download_menu_open.png) | ![Norman 2019 Provenance Card](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/18_tab2_norman_real_provenance_card.png) | ![Replogle p53 Provenance Card](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/19_tab2_replogle_p53_provenance_card.png) |
+| ![Raw Download Menu](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/17_tab2_raw_download_menu_open.png) | ![Norman 2019 Provenance Card](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/18_tab2_norman_real_provenance_card.png) | ![Replogle p53 Provenance Card](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/19_tab2_replogle_p53_provenance_card.png) |
 
 | Tab 1: Locked Simulation Wizard (Greyed Out) | Tab 1: Step 3 Validated Circuit Label |
 | :---: | :---: |
-| ![Simulation Wizard Locked](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/24_tab1_simulation_controls_greyed_out.png) | ![Step 3 Validated Circuit](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/25_tab1_step3_validated_circuit_label.png) |
+| ![Simulation Wizard Locked](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/24_tab1_simulation_controls_greyed_out.png) | ![Step 3 Validated Circuit](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/25_tab1_step3_validated_circuit_label.png) |
 
 | Tab 1: Step 4 Empirical Response Profile (No ODE) | Tab 1: Restored Synthetic Simulation Mode |
 | :---: | :---: |
-| ![Step 4 Empirical Profile](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/26_tab1_step4_empirical_measurements_profile.png) | ![Restored Synthetic Mode](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/27_tab1_restored_synthetic_ode_simulation.png) |
+| ![Step 4 Empirical Profile](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/26_tab1_step4_empirical_measurements_profile.png) | ![Restored Synthetic Mode](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/27_tab1_restored_synthetic_ode_simulation.png) |
 
 | Tab 1: Biophysical Parameter Estimation Labels | Tab 1: Step 4 Toggle Line Plot vs Bar Plot |
 | :---: | :---: |
-| ![Biophysical Mode](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/28_tab1_biophysical_mode_calibrated_labels.png) | ![Step 4 Toggle Line vs Bar](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/29_tab1_step4_toggle_line_vs_bar.png) |
+| ![Biophysical Mode](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/28_tab1_biophysical_mode_calibrated_labels.png) | ![Step 4 Toggle Line vs Bar](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/29_tab1_step4_toggle_line_vs_bar.png) |
 
 ### 8. Historical Simulations Archive: Step 4 Perturbation Dynamics, Expression Matrix & Trajectory Review (Tab 4)
 The Historical Archive (Tab 4) incorporates a full **Step 4: Perturbation ODE Time-Course & Expression Matrix** inspection panel with interactive multi-mode toggles, condition switching, and dynamical trajectory analysis:
 
 | Tab 4: Step 4 Perturbation Time-Course (Responsive) | Tab 4: Step 4 Expression Matrix Heatmap ($X$) |
 | :---: | :---: |
-| ![Archive Responsive Timecourse](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/30_tab4_step4_timecourse_responsive.png) | ![Archive Expression Matrix](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/31_tab4_step4_expression_matrix.png) |
+| ![Archive Responsive Timecourse](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/30_tab4_step4_timecourse_responsive.png) | ![Archive Expression Matrix](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/31_tab4_step4_expression_matrix.png) |
 
 | Tab 4: Step 4 Flat Dynamics (Insensitive Trajectory) | Tab 4: Step 4 Limit Cycle Oscillations |
 | :---: | :---: |
-| ![Archive Flat Trajectory](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/32_tab4_step4_timecourse_flat.png) | ![Archive Oscillating Trajectory](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/33_tab4_step4_timecourse_oscillating.png) |
+| ![Archive Flat Trajectory](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/32_tab4_step4_timecourse_flat.png) | ![Archive Oscillating Trajectory](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/33_tab4_step4_timecourse_oscillating.png) |
 
 ### 9. Representative Dynamical Regimes: Responsive vs Flat vs Oscillating
 Following a rigorous audit of the ODE simulation engine and a 100-parameter dynamical sweep, three distinct representative regimes were generated, verified, and catalogued:
 
 | Representative 1: Responsive (`iorn-rep-responsive`) | Representative 2: Flat (`iorn-rep-flat`) | Representative 3: Oscillating (`iorn-rep-oscillating`) |
 | :---: | :---: | :---: |
-| ![Representative Responsive](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/34_representative_responsive_timecourse.png) | ![Representative Flat](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/35_representative_flat_timecourse.png) | ![Representative Oscillating](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/36_representative_oscillating_timecourse.png) |
+| ![Representative Responsive](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/34_representative_responsive_timecourse.png) | ![Representative Flat](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/35_representative_flat_timecourse.png) | ![Representative Oscillating](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/36_representative_oscillating_timecourse.png) |
 | **⚡ Clear Level Changes**: Target gene transitions smoothly to new stable steady state ($\max \|\Delta X\| = 107.7\% \ge 5\%$). Tail fluctuation $< 0.0001$. | **⚪ Flat / Insensitive**: Perturbations produce negligible response ($\max \|\Delta X\| = 0.2\% < 5\%$). Trajectory settles horizontally. | **〰 Persistent Oscillations**: Limit cycle dynamics where the simulation **does NOT reach steady state** after perturbation (amplitude $= 335.8\%$). |
 
 ### 10. Side-by-Side Dual Graphs & 3×3 Multi-Perturbation Shift Bar Grid (Tab 3)
@@ -169,23 +169,23 @@ In Tab 3 (Previous Simulations Archive), Step 4 is split into **two side-by-side
 
 | Tab 3: 3×3 Pastel Grid (Dark Mode) | Tab 3: 3×3 Pastel Grid (Light Mode) |
 | :---: | :---: |
-| ![3x3 Pastel Grid Dark](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/43_tab3_step4_3x3_pastel_grid_dark.png) | ![3x3 Pastel Grid Light](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/44_tab3_step4_3x3_pastel_grid_light.png) |
+| ![3x3 Pastel Grid Dark](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/43_tab3_step4_3x3_pastel_grid_dark.png) | ![3x3 Pastel Grid Light](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/44_tab3_step4_3x3_pastel_grid_light.png) |
 
 | Tab 3: 3×3 Pastel Grid Detail (Dark) | Tab 3: 3×3 Pastel Grid Detail (Light) |
 | :---: | :---: |
-| ![3x3 Pastel Crop Dark](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/45_tab3_step4_3x3_pastel_grid_crop.png) | ![3x3 Pastel Crop Light](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/46_tab3_step4_3x3_pastel_grid_crop_light.png) |
+| ![3x3 Pastel Crop Dark](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/45_tab3_step4_3x3_pastel_grid_crop.png) | ![3x3 Pastel Crop Light](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/46_tab3_step4_3x3_pastel_grid_crop_light.png) |
 
 | Tab 3: Side-by-Side Dual Graph (Time-Course & Matrix) | Tab 3: Side-by-Side Dual View (Limit Cycle Oscillations) |
 | :---: | :---: |
-| ![Side by Side Dual Graph](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/37_tab4_step4_dual_side_by_side_responsive.png) | ![Dual Oscillating](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/40_tab4_step4_dual_side_by_side_oscillating.png) |
+| ![Side by Side Dual Graph](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/37_tab4_step4_dual_side_by_side_responsive.png) | ![Dual Oscillating](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/40_tab4_step4_dual_side_by_side_oscillating.png) |
 
 ### 11. Algorithm Benchmark, Overall Statistics & Cross-Architecture Evaluation (Tabs 3 & 5)
 
 > **Historical figures.** The numbers in this section are from the original release: 69 networks of 12-60 genes and the first 18 algorithms.
 > The registry now has 25, and the current statistics (516 archived runs, 25 algorithms) are in Tab 5 and
-> [`docs/results/archive_leaderboard.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/results/archive_leaderboard.md). NOTEARS in particular changed: its penalty is now relative to the data (1.0.4).
+> [`docs/results/archive_leaderboard.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/results/archive_leaderboard.md). NOTEARS in particular changed: its penalty is now relative to the data (1.0.4).
 
-> 📊 **Full Technical & Benchmark Specification**: See [`docs/BENCHMARK_18_ALGORITHMS_AND_ARCHITECTURES.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/BENCHMARK_18_ALGORITHMS_AND_ARCHITECTURES.md) for complete mathematical formulations, per-architecture leaderboards, and parameter sweeps across Random, Scale-Free, and Hierarchical Modular topologies.
+> 📊 **Full Technical & Benchmark Specification**: See [`docs/BENCHMARK_18_ALGORITHMS_AND_ARCHITECTURES.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/BENCHMARK_18_ALGORITHMS_AND_ARCHITECTURES.md) for complete mathematical formulations, per-architecture leaderboards, and parameter sweeps across Random, Scale-Free, and Hierarchical Modular topologies.
 
 A comprehensive systematic parameter sweep benchmark extended to match **Jan Wildenhain's 2004 BHons Thesis & 2006 IEE Systems Biology paper** experimental ranges across 4 continuous and structural axes:
 - **Network Size**: $N \in [12, 20, 30, 40, 50, 60]$ genes (preserving $N \ge 12$).
@@ -239,20 +239,20 @@ A comprehensive systematic parameter sweep benchmark extended to match **Jan Wil
    - **Balanced Database Benchmark Corpus**: The SQLite `rgn_db.sqlite` archive was augmented with $N \ge 12$ oscillating and flat simulations, ensuring that all 7 sets have at least 15 qualifying runs ($N \in [12, 60]$) for complete, robust representation.
    - **Dynamic Rank Badges & F1 Column**: Each row is badged with its exact ranking within its set (`#1 in Responsive` .. `#15 in Responsive`), its calculated $F_1$ score, Power %, Specificity %, and Total Errors.
    - **Detailed Inspector**: Supports inspecting re-engineering performance across **every registered algorithm** dynamically via `#hist-detail-alg`, updating confusion matrices and Graphviz 9-state differential SVG networks on the fly.
-   - **Curated Benchmark Corpus**: In the default "All Dynamics Sets" filter, exactly 45 curated benchmark runs (15 responsive + 15 flat + 15 oscillating, all $N \ge 12$) are displayed out of the 516 persisted runs in SQLite `rgn_db` (each with all 25 algorithms; per-algorithm tables by network size in [`docs/results/archive_leaderboard.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/results/archive_leaderboard.md)).
+   - **Curated Benchmark Corpus**: In the default "All Dynamics Sets" filter, exactly 45 curated benchmark runs (15 responsive + 15 flat + 15 oscillating, all $N \ge 12$) are displayed out of the 516 persisted runs in SQLite `rgn_db` (each with all 25 algorithms; per-algorithm tables by network size in [`docs/results/archive_leaderboard.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/results/archive_leaderboard.md)).
 
 | Tab 5: Complete Leaderboard (original release) | Tab 5: Architecture Cross-Comparison (Random, Scale-Free, Hierarchical) |
 | :---: | :---: |
-| ![Tab 5 Overall Statistics](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/47_tab5_overall_statistics_sweep.png) | ![Tab 5 Architecture Cards & Figures](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/51_tab5_architecture_cards_and_figures.png) |
+| ![Tab 5 Overall Statistics](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/47_tab5_overall_statistics_sweep.png) | ![Tab 5 Architecture Cards & Figures](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/51_tab5_architecture_cards_and_figures.png) |
 
 | Tab 5: Figures 2, 3 & 4 (Topology, Connectivity, Noise) | Tab 5: Historical 2004 Figures Gallery Toggle |
 | :---: | :---: |
-| ![Tab 5 Figures 2, 3, 4](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/52_tab5_figures_2_3_4.png) | ![Tab 5 Historical Gallery](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/48_tab5_historical_gallery_toggle.png) |
+| ![Tab 5 Figures 2, 3, 4](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/52_tab5_figures_2_3_4.png) | ![Tab 5 Historical Gallery](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/48_tab5_historical_gallery_toggle.png) |
 
 | Tab 5: Figure 1A Interactive Algorithm Line Hover | Tab 5: Figure 5 Runtime Scaling Line Hover |
 | :---: | :---: |
-| ![Figure 1A Hover](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/54_tab5_hover_algorithm_line.png) | ![Figure 5 Hover](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/55_tab5_hover_runtime_line.png) |
+| ![Figure 1A Hover](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/54_tab5_hover_algorithm_line.png) | ![Figure 5 Hover](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/55_tab5_hover_runtime_line.png) |
 
 | Tab 3: Restricted View (Best 15 in Set & F1 Badges) | Tab 3: Detailed Inspector with Algorithm Selector |
 | :---: | :---: |
-| ![Tab 3 Best 15 Restricted View](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/49_tab3_best15_restricted_view.png) | ![Tab 3 Detailed Inspector](https://raw.githubusercontent.com/jwildenhain/gene-network-sim-inference/main/docs/screenshots/53_tab3_detail_inspector_algorithm_view.png) |
+| ![Tab 3 Best 15 Restricted View](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/49_tab3_best15_restricted_view.png) | ![Tab 3 Detailed Inspector](https://raw.githubusercontent.com/jwildenhain/RegNetLab/main/docs/screenshots/53_tab3_detail_inspector_algorithm_view.png) |

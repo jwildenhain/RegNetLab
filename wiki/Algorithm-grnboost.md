@@ -19,12 +19,12 @@ Not the Dask implementation of GRNBoost2. Many candidate genes and few condition
 
 100-gene screens: direct AUPR 0.06. Partial (native, 500 genes): 0.07 / 0.03 at 30 perturbed, 0.04 / 0.07 at 100.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - Moerman et al., Bioinformatics 2019
-- Code: [`src/grn_sim/inference/interventional_baselines.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/interventional_baselines.py)
+- Code: [`src/grn_sim/inference/interventional_baselines.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/interventional_baselines.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

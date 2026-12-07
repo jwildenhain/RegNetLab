@@ -5,7 +5,7 @@
 ## 📁 Repository Structure
 
 ```text
-gene-network-sim-inference/
+RegNetLab/
 ├── pyproject.toml            # package metadata, extras, pytest / ruff / mypy configuration
 ├── Dockerfile, docker-compose.yml, .dockerignore
 ├── .github/workflows/ci.yml  # lint, types, tests on Python 3.9-3.12, browser tests, wheel build + clean-install check

@@ -5,7 +5,7 @@
 ### 3. Real-World & In Silico Benchmark Datasets Registry (`src/grn_sim/benchmarks/benchmark_datasets.py`)
 `phpIoRN 2.0` integrates a comprehensive suite of experimentally validated and in silico gold standard GRN benchmark datasets accessible in Tab 2 and via the REST API.
 
-> 📄 **Complete Provenance & Modeling Documentation**: See [`docs/REAL_WORLD_BENCHMARK_PROVENANCE_AND_USAGE.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/REAL_WORLD_BENCHMARK_PROVENANCE_AND_USAGE.md) for full biological mechanisms, wrangling procedures, mathematical formulas, and REST API examples.
+> 📄 **Complete Provenance & Modeling Documentation**: See [`docs/REAL_WORLD_BENCHMARK_PROVENANCE_AND_USAGE.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/REAL_WORLD_BENCHMARK_PROVENANCE_AND_USAGE.md) for full biological mechanisms, wrangling procedures, mathematical formulas, and REST API examples.
 
 * **E. coli SOS DNA Repair (`ecoli_sos`)**:
   * 9 genes (`recA, lexA, ssb, recF, dinI, umuDC, rpoD, rpoH, rpoS`), 43 experimentally validated directed interactions (Gardner et al., *Science* 2003; Thesis Table 4.1). Dual-dye cDNA microarray expression under low-copy plasmid induction.
@@ -27,6 +27,6 @@ Tab 2 features an interactive **"📥 Download Raw Data ▾"** dropdown supporti
 #### Dual Loading Modes into Simulation Studio (Tab 1)
 When loading a real-world benchmark into Tab 1, users can choose between two distinct computational workflows:
 1. **⚡ Direct Empirical Wrangled Mode (`btn-load-wrangled`)**:
-   Consumes the empirical $(X, U)$ matrices directly to evaluate every registered reverse-engineering algorithm (**S2G**, **G2S**, **Voting Ensemble**, **NIR**, **FAST**, **CellBox Neural ODE**, **GENIE3**, **RidgeCV**, **inspre**, **LLC**, ... see [`docs/algorithms/`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/algorithms/README.md)) without running numerical ODE integration ($\hat{\mathbf{A}} \mathbf{X} \approx -\mathbf{U}$).
+   Consumes the empirical $(X, U)$ matrices directly to evaluate every registered reverse-engineering algorithm (**S2G**, **G2S**, **Voting Ensemble**, **NIR**, **FAST**, **CellBox Neural ODE**, **GENIE3**, **RidgeCV**, **inspre**, **LLC**, ... see [`docs/algorithms/`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/algorithms/README.md)) without running numerical ODE integration ($\hat{\mathbf{A}} \mathbf{X} \approx -\mathbf{U}$).
 2. **🔬 Biophysical Parameter Estimation Mode (`btn-load-biophysical`)**:
    Uses the real steady-state observations to estimate mechanistic parameters: basal production $v_i = B_i \cdot x_i^{\text{ctrl}}$, degradation $B_i = 1.0$, Hill affinities $K_{ij} = \text{median}(|X_j|) + 0.1$, and cooperativity $n=2.0$. The non-linear Hill ODE solver then integrates continuous relaxation trajectories $x_i(t)$ towards equilibrium ($\text{efnorm} \le 10^{-4}$).

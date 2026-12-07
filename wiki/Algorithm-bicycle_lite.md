@@ -18,12 +18,12 @@ Mean shifts -delta_a T[a, :] with T = (I - G)^-1, covariance from the Lyapunov e
 
 100-gene screens: direct AUPR 0.39. Partial: 0.34 / 0.12 at 30 perturbed. Practical to about 250 genes.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - Rohbeck et al., CLeaR 2024 (bicycle; simplified)
-- Code: [`src/grn_sim/inference/bicycle_lite.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/bicycle_lite.py)
+- Code: [`src/grn_sim/inference/bicycle_lite.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/bicycle_lite.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

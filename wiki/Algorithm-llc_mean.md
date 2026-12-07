@@ -19,12 +19,12 @@ For a linear cyclic model and single-gene interventions the shift of gene j is t
 
 Full screens, 100 genes, mechanistic network: direct AUPR 0.68 (cellbox 0.61, inspre 0.42, ridge_cv 0.39, nir 0.35); on three statistical generators it ties the best (0.35-0.49). Partial (native, 100 genes): balanced AUPR 0.46 / 0.56 / 0.62 / 0.67 at 6 / 20 / 50 / 75 perturbed (NIR 0.20 / 0.40 / 0.42 / 0.39). Real data: E. coli SOS 0.58 (random 0.57), Norman 16 TFs 0.26 (random 0.11), in the pack. results/paper_algorithms.md.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - Hyttinen, Eberhardt & Hoyer, UAI 2012 (mean-shift subset)
-- Code: [`src/grn_sim/inference/llc.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/llc.py)
+- Code: [`src/grn_sim/inference/llc.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/llc.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

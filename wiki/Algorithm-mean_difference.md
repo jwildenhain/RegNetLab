@@ -19,12 +19,12 @@ The unnormalised effect matrix; a CausalBench challenge winner. Scores total, no
 
 100-gene screens: direct AUPR 0.25. Partial (native): 0.41 / 0.35 at 30 perturbed, 0.33 / 0.30 at 100.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - CausalBench (Chevalley et al.)
-- Code: [`src/grn_sim/inference/interventional_baselines.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/interventional_baselines.py)
+- Code: [`src/grn_sim/inference/interventional_baselines.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/interventional_baselines.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

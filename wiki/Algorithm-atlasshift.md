@@ -19,12 +19,12 @@ Port of a Virtual Cell Challenge 2026 leaderboard entry (the docstring gives pub
 
 Partial (native, no sources): 0.18 / 0.12 at 30 perturbed. Transfer across simulated contexts: see docs/CROSS_CONTEXT_TRANSFER.md.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - kaipengm2/Virtual-Cell-Challenge-2026
-- Code: [`src/grn_sim/inference/atlasshift.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/atlasshift.py)
+- Code: [`src/grn_sim/inference/atlasshift.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/atlasshift.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

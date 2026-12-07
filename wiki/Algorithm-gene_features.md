@@ -19,12 +19,12 @@ A control that shows how much of a score is gene-level hubness and not pair-spec
 
 100-gene screens: direct AUPR 0.05 but 0.3-0.5 against total effects.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - -
-- Code: [`src/grn_sim/inference/interventional_baselines.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/interventional_baselines.py)
+- Code: [`src/grn_sim/inference/interventional_baselines.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/interventional_baselines.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

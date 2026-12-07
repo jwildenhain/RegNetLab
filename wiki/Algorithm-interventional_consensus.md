@@ -18,12 +18,12 @@ Borda count over the scorable pairs; worth keeping only if it beats its best mem
 
 100-gene screens: direct AUPR 0.51 on raw effects (best member 0.40) but 0.35 on denoised ones (best member 0.31). Partial: 0.36 / 0.23 at 30 perturbed, 0.48 / 0.27 at 100.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - -
-- Code: [`src/grn_sim/inference/interventional_consensus.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/interventional_consensus.py)
+- Code: [`src/grn_sim/inference/interventional_consensus.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/interventional_consensus.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._
