@@ -52,6 +52,11 @@ server {
 - **Updates:** build a new image, `docker compose ... up -d`. The volume survives.
 - The image is not hardened beyond the compose settings above and has not been reviewed for hostile use.
 
-## Not done here
+## Deployed: https://regnetlab.chemgrid.org (2026-12-07)
 
-The service has not been installed on chemgrid.org (no access from this machine): the image, the compose file and the nginx block are ready, the host name, the certificate and the proxy are the host's.
+On the chemgrid.org server (4 cores, 8 GB, shared with the other chemgrid services) the container `regnetlabsmall` runs image `regnetlabsmall:1.0.5` with `--cpus 2 --memory 2g --memory-swap 2g`, a read-only root file system and the volume `regnetlabsmall-data`, bound to `127.0.0.1:18095` (a port that no other service on that host uses or has configured). Apache serves it as its own virtual host, `/etc/apache2/sites-available/regnetlab.conf` (reverse proxy, `LimitRequestBody 1 MB`, security headers), with a Let's Encrypt certificate from certbot (renews with the others). The other sites were not touched; the Apache change was a new file and a graceful reload.
+Checked from outside: HTTPS 200, HTTP redirects to HTTPS, 31 genes refused, single-cell endpoints 403, the small-edition notice present, the container at about 160 MiB.
+
+- **No request rate limit:** that server's Apache has no rate-limit module, so only the container's CPU and memory limits protect the host (it had about 1.2 GB of free memory and no free swap when deployed; the cap of 2 GB is a ceiling, the container used 160 MiB).
+- **Update:** `docker save` the new image, `docker load` it on the host, then `docker rm -f regnetlabsmall` and run it again with the same options (the volume survives). Stop it with `docker stop regnetlabsmall`; remove the site with `sudo a2dissite regnetlab && sudo systemctl reload apache2`.
+- The certificate was requested without an email address, so Let's Encrypt cannot send expiry notices; certbot renews it automatically.
