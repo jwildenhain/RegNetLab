@@ -27,6 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from grn_sim.core.topology import TopologyType, NetworkTopology, PATHWAY_TOPOLOGIES
+from grn_sim import edition as _edition
 from grn_sim.perturbseq.design import SELECTIONS as SCREEN_SELECTIONS
 from grn_sim.perturbseq.calibration import PRESETS as CALIBRATION_PRESETS
 from grn_sim.core.network import GeneNetwork
@@ -2604,12 +2605,13 @@ KNOWN_ALGORITHMS = tuple(algorithm_registry.keys())      # the built-ins; use kn
 
 def known_algorithms() -> List[str]:
     """Every registered algorithm key (algorithms registered after start-up included)."""
-    return algorithm_registry.keys()
+    keys = algorithm_registry.keys()
+    return [k for k in keys if k in _edition.SMALL_ALGORITHMS] if _edition.SMALL else keys
 PATHWAY_TOPOLOGY_NAMES = tuple(t.value for t in PATHWAY_TOPOLOGIES)
 SIM_TOPOLOGIES = ("power_law", "random", "hierarchical", "modular", "cascade", "feedforward", "lineage", "regulon")
 SIM_KINETICS = ("hill_nonlinear", "cellbox_neural_ode", "linear_jacobian", "perturb_seq_counts")
 SIM_PRESETS = ("responsive", "flat", "oscillating")
-MAX_SIM_GENES = 2000
+MAX_SIM_GENES = _edition.MAX_GENES        # 2000; 30 in the small edition
 MAX_SEED = 2 ** 32 - 1
 
 
@@ -2644,6 +2646,9 @@ def _validate_sim_params(params: Dict[str, Any], strict: bool = False) -> Dict[s
     number("act_ratio", 0.0, 1.0)
     number("k_av", 0.1, 10.0)
     is_benchmark = bool(out.get("dataset_id")) or str(out.get("mode", "insilico")).startswith(("benchmark_", "sos"))
+    if _edition.SMALL and is_benchmark and not (out.get("mode") == "sos" or out.get("dataset_id") == "ecoli_sos"):
+        raise ValueError(f"real data sets are not available in RegNetLab small (only the 9-gene E. coli SOS benchmark); "
+                         f"run the full edition for {out.get('dataset_id') or out.get('mode')!r}")
     if not is_benchmark:
         number("num_genes", 6, MAX_SIM_GENES, integer=True)
     if out.get("calibration_preset") in ("", None):
@@ -2841,6 +2846,18 @@ class GRNWebHandler(BaseHTTPRequestHandler):
         self.wfile.write(json.dumps({"error": "Cross-origin requests are not allowed"}).encode("utf-8"))
         return True
 
+    def _reject_blocked(self, path: str, query: Optional[Dict[str, List[str]]] = None) -> bool:
+        """Small edition: refuses the endpoints that download or generate large data (the 9-gene E. coli SOS data set stays)."""
+        if not _edition.is_blocked(path):
+            return False
+        if path == "/api/benchmark/dataset" and (query or {}).get("id", ["ecoli_sos"])[0] == "ecoli_sos":
+            return False
+        self._set_headers(403)
+        self.wfile.write(json.dumps({"error": "Not available in RegNetLab small (networks of at most "
+                                              f"{_edition.MAX_GENES} genes, no real-data downloads or single-cell screens). "
+                                              "Run the full edition for this."}).encode("utf-8"))
+        return True
+
     def _set_headers(self, status: int = 200, content_type: str = "application/json", extra_headers: Optional[Dict[str, str]] = None):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
@@ -2862,6 +2879,8 @@ class GRNWebHandler(BaseHTTPRequestHandler):
         url = urllib.parse.urlparse(self.path)
         path = url.path
         query = urllib.parse.parse_qs(url.query)
+        if self._reject_blocked(path, query):
+            return
 
         if path in ("/", "/index.html"):
             static_dir = os.path.join(os.path.dirname(__file__), "static")
@@ -2879,7 +2898,8 @@ class GRNWebHandler(BaseHTTPRequestHandler):
         elif path == "/api/algorithms":
             self._set_headers(200)
             self.wfile.write(json.dumps({
-                "status": "success", "algorithms": algorithm_registry.describe(),
+                "status": "success", "edition": _edition.describe(),
+                "algorithms": [a for a in algorithm_registry.describe() if not _edition.SMALL or a.get("key") in _edition.SMALL_ALGORITHMS],
                 "defaults": DEFAULT_ALGORITHMS, "core": algorithm_registry.core_keys(),
             }).encode("utf-8"))
             return
@@ -2894,6 +2914,7 @@ class GRNWebHandler(BaseHTTPRequestHandler):
                 "num_genes": len(CURRENT_STATE["gene_names"]) if has_sim else 0,
                 "history_count": len(SIMULATION_HISTORY),
                 "database": db_stats,
+                "edition": _edition.describe(),
             }
             self._set_headers(200)
             self.wfile.write(json.dumps(resp).encode("utf-8"))
@@ -3404,6 +3425,8 @@ class GRNWebHandler(BaseHTTPRequestHandler):
             return
         url = urllib.parse.urlparse(self.path)
         path = url.path
+        if self._reject_blocked(path):
+            return
 
         try:
             content_length = int(self.headers.get("Content-Length", 0))

@@ -11380,5 +11380,18 @@
     window.addEventListener('DOMContentLoaded', initJobsTab);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) jobsRefresh(); });
   </script>
+<script>
+// RegNetLab small edition: a notice, the gene limit on the form, and no tabs that need downloads or single-cell screens.
+fetch('/api/status').then(r => r.json()).then(s => {
+  const ed = s && s.edition; if (!ed || ed.name !== 'small') return;
+  const bar = document.createElement('div');
+  bar.setAttribute('role', 'note');
+  bar.style.cssText = 'padding:6px 14px;font-size:13px;background:#fff4d6;color:#4a3b00;border-bottom:1px solid #e0c46c;text-align:center';
+  bar.textContent = 'RegNetLab small: networks of up to ' + ed.max_genes + ' genes, ' + ed.algorithms + ' algorithms, no real-data downloads or single-cell screens. The full edition is on GitHub (jwildenhain/RegNetLab).';
+  document.body.insertBefore(bar, document.body.firstChild);
+  const g = document.getElementById('sim-num-genes'); if (g) { g.max = ed.max_genes; if (+g.value > ed.max_genes) g.value = ed.max_genes; }
+  ['tabbtn-tab-vcc', 'tabbtn-tab-sos'].forEach(id => { const b = document.getElementById(id); if (b) b.style.display = 'none'; });
+}).catch(() => {});
+</script>
 </body>
 </html>
