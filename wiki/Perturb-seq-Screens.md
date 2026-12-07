@@ -7,9 +7,9 @@
 A genome-scale screen perturbs a few hundred genes and measures thousands. `run_screen(net, n_perturbed=30)` (CLI
 `--perturbed 30`, studio *Perturbed genes*) perturbs 30 genes chosen among those whose knockdown moves other genes in the simulated
 network (or at random) and measures all of them; the screen has its own statistics categories (identifiability, coverage, blocks)
-and is scored per block (perturbed → perturbed, perturbed → unperturbed). Details: [`docs/PERTURBSEQ.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/PERTURBSEQ.md).
+and is scored per block (perturbed → perturbed, perturbed → unperturbed). Details: [`docs/PERTURBSEQ.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/PERTURBSEQ.md).
 
-Every simulation option (Studio, Virtual Cell Challenge, Perturb-seq) is listed in [`docs/SIMULATION_OPTIONS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/SIMULATION_OPTIONS.md); an illustrated slide deck on the tool, the simulators and each algorithm is in [`docs/slides/index.html`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/slides/index.html) (open it in a browser).
+Every simulation option (Studio, Virtual Cell Challenge, Perturb-seq) is listed in [`docs/SIMULATION_OPTIONS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/SIMULATION_OPTIONS.md); an illustrated slide deck on the tool, the simulators and each algorithm is in [`docs/slides/index.html`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/slides/index.html) (open it in a browser).
 
 ### 5. Single-Cell Perturb-seq Generation & Arc Institute Virtual Cell Challenge (VCC 2026)
 

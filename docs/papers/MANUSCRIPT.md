@@ -5,7 +5,7 @@
 > Statements that come from literature reports and were not checked against the papers are marked as such. The references at the end are those the repository's own documents cite; their bibliographic details were checked against the publishers' records on 2026-12-06 (see the note there).
 > A shorter, non-technical version is [`WHITE_PAPER.md`](WHITE_PAPER.md).
 
-**Software:** RegNetLab (until 2026-12-06 called IoRN, *Inference of Regulatory Networks*), repository `jwildenhain/gene-network-sim-inference` (Python package `grn-sim`, MIT licence).
+**Software:** RegNetLab (until 2026-12-06 called IoRN, *Inference of Regulatory Networks*), repository `jwildenhain/RegNetLab` (Python package `grn-sim`, MIT licence).
 
 ## Abstract
 
@@ -232,7 +232,7 @@ The reason for that gap is not yet known; separating the reference, the data and
 
 ## Data and code availability
 
-The code, the documents quoted here and the tests are in <https://github.com/jwildenhain/gene-network-sim-inference> (MIT licence, Python package `grn-sim`, wiki sources in `wiki/`). The container images `grn-sim-phpiorn:1.0.5-33403b5p1` and `grn-sim-phpiorn:1.0.5-34cc82c` were qualified on 2026-12-06; its qualification report is in `docs/qualification/`.
+The code, the documents quoted here and the tests are in <https://github.com/jwildenhain/RegNetLab> (MIT licence, Python package `grn-sim`, wiki sources in `wiki/`). The container images `grn-sim-phpiorn:1.0.5-33403b5p1` and `grn-sim-phpiorn:1.0.5-34cc82c` were qualified on 2026-12-06; its qualification report is in `docs/qualification/`.
 Result tables and their generating scripts are in `docs/results/` (derived pages are re-rendered and compared by `scripts/check_derived_docs.py`). The measured data sets are those of the cited publications (the Norman et al. 2019 matrix is on Harvard Dataverse, doi:10.7910/DVN/Q2ZV3E, in the GEARS copy, and is only needed for the 105-gene case). The CellGemma predictions are those of the CellGemma pilot
 described in `docs/results/CELLGEMMA_PATHWAYS_FINDINGS.md`; the model weights are not part of this repository. The video of the studio walk-through is recorded by `scripts/record_studio_tour.py` and is not tracked in git.
 

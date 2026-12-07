@@ -18,12 +18,12 @@ Linear SEM with the acyclicity constraint, free entries limited to inspre's stro
 
 100-gene screens: direct AUPR 0.40 (0.41 with all pairs free). Partial: 0.32 / 0.13 at 30 perturbed.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - DOTEARS (NOTEARS with interventions); NOTEARS: Zheng et al., NeurIPS 2018
-- Code: [`src/grn_sim/inference/dotears.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/dotears.py)
+- Code: [`src/grn_sim/inference/dotears.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/dotears.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

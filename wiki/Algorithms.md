@@ -1,6 +1,6 @@
 # Inference algorithms
 
-One page per algorithm. All of them take the same input, `fit(X, U)`, and are scored against the simulator's ground truth; see [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md) for how they compare and [`docs/PERTURBSEQ.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/PERTURBSEQ.md) for the screens they are run on.
+One page per algorithm. All of them take the same input, `fit(X, U)`, and are scored against the simulator's ground truth; see [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md) for how they compare and [`docs/PERTURBSEQ.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/PERTURBSEQ.md) for the screens they are run on.
 
 - **Input.** X is genes × perturbations (responses, e.g. log fold changes), U is zero except for each perturbed gene's own response. Fewer perturbation columns than genes is a *partial screen*.
 - **Output.** `A_est` (continuous scores) and `adjacency_pred` (signed -1/0/+1). The orientation differs between algorithms and is normalised for scoring by `grn_sim.inference.orientation`.

@@ -18,12 +18,12 @@ x_j = sum_i W[i, j] x_i + noise with W = U V^T (zero diagonal); a cell whose gen
 
 100-gene screens: direct AUPR 0.06-0.25, below NOTEARS (0.21-0.55) and the other methods; about 31 s per fit at 100 genes (dense matrix exponential), so it was not run above 150. results/paper_algorithms.md.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - Lopez, Hütter, Pritchard & Regev, NeurIPS 2022 (simplified)
-- Code: [`src/grn_sim/inference/experimental/dcdfg.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/experimental/dcdfg.py)
+- Code: [`src/grn_sim/inference/experimental/dcdfg.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/experimental/dcdfg.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

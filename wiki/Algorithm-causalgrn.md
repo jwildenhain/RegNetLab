@@ -19,12 +19,12 @@ First-order partial correlations remove edges explained by a third gene; the per
 
 Partial (native): 0.18 / 0.46 at 30 perturbed, 0.18 / 0.45 at 100.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - Causal discovery for perturbation screens (partial correlation + intervention orientation)
-- Code: [`src/grn_sim/inference/causalgrn.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/causalgrn.py)
+- Code: [`src/grn_sim/inference/causalgrn.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/causalgrn.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

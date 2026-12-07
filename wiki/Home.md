@@ -31,17 +31,17 @@ It also runs the same algorithms on published perturbation data with known inter
 
 | document | what it is |
 |---|---|
-| [White paper](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/papers/WHITE_PAPER.md) | what RegNetLab is, what it does, what has been measured, and where it is limited, for a reader who decides whether to use it |
-| [Manuscript](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/papers/MANUSCRIPT.md) | the same material as a paper: introduction, methods, results, discussion, with every number traced to a file in the repository |
+| [White paper](https://github.com/jwildenhain/RegNetLab/blob/main/docs/papers/WHITE_PAPER.md) | what RegNetLab is, what it does, what has been measured, and where it is limited, for a reader who decides whether to use it |
+| [Manuscript](https://github.com/jwildenhain/RegNetLab/blob/main/docs/papers/MANUSCRIPT.md) | the same material as a paper: introduction, methods, results, discussion, with every number traced to a file in the repository |
 | [Documentation index](Documentation-Index) | every result table, benchmark and analysis in `docs/`, with what it shows |
 
 ## For developers
 
 [[Repository-Structure]] · [[Python-API-and-CLI]] · [[Testing-and-Verification]] · [[Workflow-and-Audit]] ·
-[Architecture](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/ARCHITECTURE.md) ·
-[Specification (equations)](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/SPECIFICATION.md) ·
-[Container qualification](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/qualification/README.md) ·
-[Changelog](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/CHANGELOG.md)
+[Architecture](https://github.com/jwildenhain/RegNetLab/blob/main/docs/ARCHITECTURE.md) ·
+[Specification (equations)](https://github.com/jwildenhain/RegNetLab/blob/main/SPECIFICATION.md) ·
+[Container qualification](https://github.com/jwildenhain/RegNetLab/blob/main/docs/qualification/README.md) ·
+[Changelog](https://github.com/jwildenhain/RegNetLab/blob/main/CHANGELOG.md)
 
 ## Cite
 

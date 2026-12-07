@@ -16,17 +16,17 @@ We benchmarked the modernized `phpIoRN` mechanistic simulator against the contem
 
 ##### Scoring with the challenge's own metrics
 Tab 4 also scores its simulations the way the 2026 leaderboard does: a port of cell-eval2's `vcc2026` profile
-([`src/grn_sim/evaluation/vcc2026.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/evaluation/vcc2026.py), documented in
-[`docs/VCC2026_SCORING.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/VCC2026_SCORING.md)) computes perturbation discrimination, the sampling-corrected
+([`src/grn_sim/evaluation/vcc2026.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/evaluation/vcc2026.py), documented in
+[`docs/VCC2026_SCORING.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/VCC2026_SCORING.md)) computes perturbation discrimination, the sampling-corrected
 expression error, Jaccard, NMAE, direction fidelity and direction reach, each placed between the context-mean baseline (0)
 and a replicate experiment (1) measured on the same cells. The cross-atlas comparison scores every held-out prediction of
 Table 2 on virtual cells (Table 2b); "Simulate once" scores every network-inference algorithm as a predictor of held-out
 knockdowns (structure + linear refit) next to oracle and prior rows. Tested in
-[`tests/test_vcc2026_scorer.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/tests/test_vcc2026_scorer.py) (bit-identical Wilcoxon p-values to scanpy, BH to scipy, the
-specification's fixed points) and [`tests/test_vcc2026_integration.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/tests/test_vcc2026_integration.py).
+[`tests/test_vcc2026_scorer.py`](https://github.com/jwildenhain/RegNetLab/blob/main/tests/test_vcc2026_scorer.py) (bit-identical Wilcoxon p-values to scanpy, BH to scipy, the
+specification's fixed points) and [`tests/test_vcc2026_integration.py`](https://github.com/jwildenhain/RegNetLab/blob/main/tests/test_vcc2026_integration.py).
 
 ##### Automated Test Verification Matrix
-Tested in [`tests/test_atlasshift_and_perturbseq.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/tests/test_atlasshift_and_perturbseq.py) and [`tests/test_web_and_visualization.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/tests/test_web_and_visualization.py):
+Tested in [`tests/test_atlasshift_and_perturbseq.py`](https://github.com/jwildenhain/RegNetLab/blob/main/tests/test_atlasshift_and_perturbseq.py) and [`tests/test_web_and_visualization.py`](https://github.com/jwildenhain/RegNetLab/blob/main/tests/test_web_and_visualization.py):
 - `test_atlas_shift_basic_fit`: Verifies AtlasShift model fitting and absence of spurious self-loops.
 - `test_fuse_source_effects`: Verifies weighted multi-source effect tensor combination.
 - `test_desired_mean_log2fc`: Validates log2 fold-change desired mean scaling and probability normalization.
@@ -35,8 +35,8 @@ Tested in [`tests/test_atlasshift_and_perturbseq.py`](https://github.com/jwilden
 - `test_create_and_export_anndata`: Validates AnnData creation, layer preservation, and HDF5 `.h5ad` export.
 - `test_profile_similarity`: Verifies metric computation (Pearson $r$, Cosine Sim, RMSE).
 - `test_run_vcc_benchmark`: Validates end-to-end multi-context comparative benchmark pipeline.
-- [`tests/test_cross_context.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/tests/test_cross_context.py), [`tests/test_hill_response.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/tests/test_hill_response.py), [`tests/test_knockdown_mode.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/tests/test_knockdown_mode.py), [`tests/test_holdout_study_script.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/tests/test_holdout_study_script.py): the Hill refit (held-out columns never used for fitting, oracle vs null), the CRISPRi knockdown generator, the off-target score and the reproducible paired study.
-- [`tests/test_vcc_benchmark_fixes.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/tests/test_vcc_benchmark_fixes.py): per-algorithm response signs, unavailable models are reported instead of substituted, the held-out refit never sees the unseen experiments, rewired edges keep their kinetics, the epistasis screen matches an independent double-perturbation simulation, input validation and the bounded cache.
+- [`tests/test_cross_context.py`](https://github.com/jwildenhain/RegNetLab/blob/main/tests/test_cross_context.py), [`tests/test_hill_response.py`](https://github.com/jwildenhain/RegNetLab/blob/main/tests/test_hill_response.py), [`tests/test_knockdown_mode.py`](https://github.com/jwildenhain/RegNetLab/blob/main/tests/test_knockdown_mode.py), [`tests/test_holdout_study_script.py`](https://github.com/jwildenhain/RegNetLab/blob/main/tests/test_holdout_study_script.py): the Hill refit (held-out columns never used for fitting, oracle vs null), the CRISPRi knockdown generator, the off-target score and the reproducible paired study.
+- [`tests/test_vcc_benchmark_fixes.py`](https://github.com/jwildenhain/RegNetLab/blob/main/tests/test_vcc_benchmark_fixes.py): per-algorithm response signs, unavailable models are reported instead of substituted, the held-out refit never sees the unseen experiments, rewired edges keep their kinetics, the epistasis screen matches an independent double-perturbation simulation, input validation and the bounded cache.
 
 ##### Benchmark Results: Multi-Context Scale-Free Network ($N=16$, $k_{\text{av}}=1.8$, 3 Source Atlases, 15% target rewiring, seed 2026)
 
@@ -78,7 +78,7 @@ Mean Pearson $r$ per mechanistic model (`CPA-Lite` is not applicable: its $\math
 The exact zero is a property of the *linear Jacobian* predictor, not of held-out prediction in general. The tab therefore scores **two response methods for every algorithm**, both refit without the held-out experiments:
 
 * **Linear Jacobian** — $\hat{\mathbf{X}}_{:,j} = \pm\mathbf{A}_{\text{est}}^{+}\mathbf{u}_j$ (above): exactly 0 for a held-out gene.
-* **Hill refit** — keep the algorithm's top-2 regulators per target (orientation and signs chosen on the *training* data), refit Hill kinetics $x_k = c_k\prod_l h(x_l + u_l; K_l, m_l)$ on the seen experiments only, and solve for the steady state ([`hill_response.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/benchmarks/hill_response.py)). Reference rows: a **mean-profile null** (no structure), the **true structure** (oracle upper bound) and a **Hill forward search** that selects regulators with the same model class.
+* **Hill refit** — keep the algorithm's top-2 regulators per target (orientation and signs chosen on the *training* data), refit Hill kinetics $x_k = c_k\prod_l h(x_l + u_l; K_l, m_l)$ on the seen experiments only, and solve for the steady state ([`hill_response.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/benchmarks/hill_response.py)). Reference rows: a **mean-profile null** (no structure), the **true structure** (oracle upper bound) and a **Hill forward search** that selects regulators with the same model class.
 
 Because one simulated network with 4 held-out genes is very noisy (the null alone ranges from 0 to 0.4 between networks), the conclusions rest on a **paired study over 24 random networks** (`python scripts/holdout_study.py`, $N=16$, 4 held out, 1% noise; held-out Pearson $r$, difference to the null $\pm$ s.e.):
 
@@ -90,7 +90,7 @@ Because one simulated network with 4 held-out genes is very noisy (the null alon
 | Hill forward search | +0.167 (+0.151 $\pm$ 0.072, 17/24 wins) | +0.724 | +0.160 (+0.113 $\pm$ 0.069, 16/24 wins) |
 | G2S / NIR / Vote structure + Hill | +0.054 / +0.047 / +0.041 | +0.682 / +0.680 / +0.679 | +0.039 / +0.073 / +0.035 (within 0.03 of the null) |
 
-*Takeaways*: (1) with the **true** structure the response to an unseen perturbation *is* predictable ($r \approx 0.48$ at 1% noise, $0.89$ without noise); (2) the structures **inferred by the existing algorithms are the bottleneck** — across all 17 algorithms the Hill refit is not distinguishable from one that uses a *random* structure (`by_chance`, +0.074 $\pm$ 0.052 over the null); only NOTEARS is nominally above the null (+0.106 $\pm$ 0.044, one of 17 comparisons) (measured with the pre-1.0.3 NOTEARS, not re-measured since its penalty changed); (3) searching regulators with the same model class that is refit (Hill forward selection) is the only approach that beats the null clearly, but it recovers only about half of the true edges; (4) the simulator's default perturbation adds $+1$ to the regulator input, so the perturbed gene's *own* transcript barely changes, unlike CRISPRi. With the new **CRISPRi knockdown** generator (`perturbation=knockdown`: the gene's production is cut by 80%) the target's own drop is ~77% of every profile, so **all-gene $r$ is inflated**: a baseline that knows only *which* gene was hit scores $r = 0.79$, higher than every algorithm. Judge knockdown results on the **off-target** column. Details, negative results and caveats: [`docs/HOLDOUT_RESEARCH.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/HOLDOUT_RESEARCH.md).
+*Takeaways*: (1) with the **true** structure the response to an unseen perturbation *is* predictable ($r \approx 0.48$ at 1% noise, $0.89$ without noise); (2) the structures **inferred by the existing algorithms are the bottleneck** — across all 17 algorithms the Hill refit is not distinguishable from one that uses a *random* structure (`by_chance`, +0.074 $\pm$ 0.052 over the null); only NOTEARS is nominally above the null (+0.106 $\pm$ 0.044, one of 17 comparisons) (measured with the pre-1.0.3 NOTEARS, not re-measured since its penalty changed); (3) searching regulators with the same model class that is refit (Hill forward selection) is the only approach that beats the null clearly, but it recovers only about half of the true edges; (4) the simulator's default perturbation adds $+1$ to the regulator input, so the perturbed gene's *own* transcript barely changes, unlike CRISPRi. With the new **CRISPRi knockdown** generator (`perturbation=knockdown`: the gene's production is cut by 80%) the target's own drop is ~77% of every profile, so **all-gene $r$ is inflated**: a baseline that knows only *which* gene was hit scores $r = 0.79$, higher than every algorithm. Judge knockdown results on the **off-target** column. Details, negative results and caveats: [`docs/HOLDOUT_RESEARCH.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/HOLDOUT_RESEARCH.md).
 
 ###### 2c. Cross-context transfer predictors (lightweight, leaderboard-inspired)
 A third response method, **Cross-context transfer**, predicts the target context from the three source atlases and calibrates on the
@@ -100,7 +100,7 @@ atlases + per-gene scale), **TransPert-style** (cross-source consensus gate + on
 engineered features). Paired study over 24 networks (`python scripts/transfer_study.py`): the plain average already reaches held-out
 $r \approx 0.49$ (activation) / $0.90$ (knockdown, all genes), **none of the three beats it** (every paired difference within $\pm 0.02$,
 s.e. 0.01-0.03), and at 30% rewiring the true-structure oracle is ahead by $+0.17 \pm 0.05$. The AtlasShift row's 0 for held-out genes is a
-convention of the benchmark (no atlas observation), not a result. Details: [`docs/CROSS_CONTEXT_TRANSFER.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/CROSS_CONTEXT_TRANSFER.md).
+convention of the benchmark (no atlas observation), not a result. Details: [`docs/CROSS_CONTEXT_TRANSFER.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/CROSS_CONTEXT_TRANSFER.md).
 
 ###### 3. Destination Context Rewiring Sensitivity Sweep
 Models fitted on the 15%-rewired target context are applied to contexts that diverge from the source atlases by $\rho = 0\% \to 50\%$ edge rewiring (new edges are moved together with their kinetic parameters):

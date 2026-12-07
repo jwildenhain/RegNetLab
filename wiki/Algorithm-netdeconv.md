@@ -19,12 +19,12 @@ Applies G_dir = G_obs (I + G_obs)^-1 to the observed dependency matrix.
 
 Partial (adapted): 0.14 / 0.007 at 30 perturbed, so it scores only edges among perturbed genes.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - Feizi et al., Nat. Biotechnol. 2013
-- Code: [`src/grn_sim/inference/network_deconv.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/network_deconv.py)
+- Code: [`src/grn_sim/inference/network_deconv.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/network_deconv.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

@@ -19,7 +19,7 @@ Then open <http://localhost:8085>. Build the image first with `docker build -t g
 **Without Docker.**
 
 ```bash
-pip install "git+https://github.com/jwildenhain/gene-network-sim-inference.git"
+pip install "git+https://github.com/jwildenhain/RegNetLab.git"
 grn-sim web --port 8085
 ```
 
@@ -91,7 +91,7 @@ In the qualification sweep (4 simulators x 8 topologies and 8 further dynamics o
 **0.04 to 0.85** (median over the 8 topologies: 0.58 Hill ODE, 0.57 Perturb-seq counts, 0.54 linear system, 0.23 CellBox neural ODE) against **0.03 to 0.15** for a random ranking.
 Eight different algorithms won at least one run, so there is no best algorithm. The *flat* dynamics category barely moves the genes by design and is the hard case. On a 50-gene network
 all 25 algorithms take 14 to 120 s (median about 30 s), and the studio needs about 1.8 GB of memory. On measured data the same algorithms are only a little above chance
-(see [[Virtual-Cell-Challenge-Benchmark]] and the [CellGemma pathway findings](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/results/CELLGEMMA_PATHWAYS_FINDINGS.md)).
+(see [[Virtual-Cell-Challenge-Benchmark]] and the [CellGemma pathway findings](https://github.com/jwildenhain/RegNetLab/blob/main/docs/results/CELLGEMMA_PATHWAYS_FINDINGS.md)).
 
 ## 7. From Python and from the command line
 

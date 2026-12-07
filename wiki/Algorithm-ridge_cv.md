@@ -19,12 +19,12 @@ Follows the Kaggle NeurIPS 2023 single-cell perturbation baseline. In additive f
 
 100-gene screens: direct AUPR 0.27 with the own-gene term, 0.03 without. Partial (adapted): 0.36 / 0.20 at 30 perturbed.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - Kouagou (NeurIPS 2023 Open Problems, perturbation prediction)
-- Code: [`src/grn_sim/inference/ridge_cv.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/ridge_cv.py)
+- Code: [`src/grn_sim/inference/ridge_cv.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/ridge_cv.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

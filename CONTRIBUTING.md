@@ -6,8 +6,8 @@ How the code is organised: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 ## Set-up
 
 ```bash
-git clone https://github.com/jwildenhain/gene-network-sim-inference.git
-cd gene-network-sim-inference
+git clone https://github.com/jwildenhain/RegNetLab.git
+cd RegNetLab
 python3 -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"                                    # add ",browser" for the Playwright tests, ",torch" for PyTorch
 ```

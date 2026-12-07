@@ -19,12 +19,12 @@ Row-wise regression of A X = -U with the full basis, removing the column whose r
 
 100-gene screens, 40 cells: direct AUPR 0.08 with the leave-one-out shortcut (the weakest regression variant). Partial (adapted): 0.26 / 0.19 at 30 perturbed, 0.08 / 0.14 at 100.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - Crampin et al.; Wildenhain thesis ch. 3 (gen2spec.m, g2s.m)
-- Code: [`src/grn_sim/inference/g2s.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/g2s.py)
+- Code: [`src/grn_sim/inference/g2s.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/g2s.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

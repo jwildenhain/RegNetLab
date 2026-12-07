@@ -24,22 +24,22 @@ Then open **http://localhost:8085** in your browser.
 
 ```bash
 # as a library + command line + web studio, no clone needed
-pip install "git+https://github.com/jwildenhain/gene-network-sim-inference.git"
+pip install "git+https://github.com/jwildenhain/RegNetLab.git"
 grn-sim web --port 8085            # the studio at http://127.0.0.1:8085   (also: python -m grn_sim.web.server 8085)
 grn-sim sos-benchmark              # replicate the 9-gene E. coli SOS benchmark (thesis Table 4.1)
 ```
-Extras: `pip install "grn-sim[torch]"` adds the PyTorch backend of CellBox / CPA-Lite, `"grn-sim[browser]"` Playwright for the
-browser tests, `"grn-sim[dev]"` pytest, ruff, mypy, build and twine.
+Extras: `pip install "regnetlab[torch]"` adds the PyTorch backend of CellBox / CPA-Lite, `"regnetlab[browser]"` Playwright for the
+browser tests, `"regnetlab[dev]"` pytest, ruff, mypy, build and twine.
 
 **From a clone** (to work on the code or the tests):
 ```bash
-git clone https://github.com/jwildenhain/gene-network-sim-inference.git
-cd gene-network-sim-inference
+git clone https://github.com/jwildenhain/RegNetLab.git
+cd RegNetLab
 python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 ```
 (With [uv](https://docs.astral.sh/uv/): `uv sync --extra dev` installs exactly what `uv.lock` pins.) Contributor guide:
-[`CONTRIBUTING.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/CONTRIBUTING.md); code map: [`docs/ARCHITECTURE.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/ARCHITECTURE.md).
+[`CONTRIBUTING.md`](https://github.com/jwildenhain/RegNetLab/blob/main/CONTRIBUTING.md); code map: [`docs/ARCHITECTURE.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/ARCHITECTURE.md).
 
 ### Optional components
 None of these is required; the web studio works without them.

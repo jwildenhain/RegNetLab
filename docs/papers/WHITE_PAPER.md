@@ -112,7 +112,7 @@ A 24-check installation, operation and performance qualification of the containe
 | every simulation option | `docs/SIMULATION_OPTIONS.md` (wiki: *Simulation-Options*) |
 | what each algorithm does and where it fails | wiki page *Algorithms* and `docs/algorithms/` |
 | the evidence in full | [`MANUSCRIPT.md`](MANUSCRIPT.md) and `docs/results/` |
-| the code | <https://github.com/jwildenhain/gene-network-sim-inference> (MIT licence) |
+| the code | <https://github.com/jwildenhain/RegNetLab> (MIT licence) |
 
 ## About the name
 

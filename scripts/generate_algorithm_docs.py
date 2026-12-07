@@ -22,7 +22,7 @@ from grn_sim.inference.descriptions import D, FAMILIES, AlgorithmDescription
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "algorithms"
 WIKI = ROOT / "wiki"
-BASE = "https://github.com/jwildenhain/gene-network-sim-inference"
+BASE = "https://github.com/jwildenhain/RegNetLab"
 STATUS = {"core": "core (thesis)", "extended": "extended", "baseline": "baseline / control", "null": "null model",
           "experimental": "experimental (not in the registry)"}
 PARTIAL = {"native": "runs on a partial screen as it is", "adapter": "needs `PartialAdapter` (`registry.build_partial`)"}

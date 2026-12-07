@@ -19,12 +19,12 @@ A0 = (X - U) V S^-1 U^T, then the top-K entries per row are refitted by least sq
 
 Hill screens, 50 / 100 genes: F1 0.35 / 0.28 with the MATLAB ranking, 0.45 / 0.35 without the identity (NIR 0.45 / 0.37); on the linear engine it stays weak (0.16 / 0.05; NIR 0.27 / 0.15), see results/fast_diagnosis.md. Natively scores only the perturbed genes on partial screens (balanced 0.10-0.25, chance for unperturbed genes); adapted 0.06-0.22.
 
-Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/gene-network-sim-inference/tree/main/docs/results).
+Simulator results, 3-4 seeds, wide spreads: orders of magnitude, not rankings. Sources: [`docs/INFERENCE_GAP_ANALYSIS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/INFERENCE_GAP_ANALYSIS.md), [`docs/results/`](https://github.com/jwildenhain/RegNetLab/tree/main/docs/results).
 
 ## Reference and code
 
 - Farina et al. (fast.m, fast_modified.m)
-- Code: [`src/grn_sim/inference/fast_svd.py`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/src/grn_sim/inference/fast_svd.py)
+- Code: [`src/grn_sim/inference/fast_svd.py`](https://github.com/jwildenhain/RegNetLab/blob/main/src/grn_sim/inference/fast_svd.py)
 
 ---
 _Generated from `src/grn_sim/inference/descriptions.py` and the registry by `scripts/generate_algorithm_docs.py`; edit the descriptions, not this page._

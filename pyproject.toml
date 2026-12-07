@@ -3,7 +3,7 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "grn-sim"
+name = "regnetlab"
 dynamic = ["version"]
 description = "Gene regulatory network perturbation simulator and reverse-engineering inference suite, with a web studio"
 readme = "README.md"
@@ -50,12 +50,13 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/jwildenhain/gene-network-sim-inference"
-Issues = "https://github.com/jwildenhain/gene-network-sim-inference/issues"
-Documentation = "https://github.com/jwildenhain/gene-network-sim-inference/blob/main/SPECIFICATION.md"
+Homepage = "https://github.com/jwildenhain/RegNetLab"
+Issues = "https://github.com/jwildenhain/RegNetLab/issues"
+Documentation = "https://github.com/jwildenhain/RegNetLab/blob/main/SPECIFICATION.md"
 
 [project.scripts]
 grn-sim = "grn_sim.cli:main"
+regnetlab = "grn_sim.cli:main"
 
 [tool.setuptools.dynamic]
 version = { attr = "grn_sim.__version__" }

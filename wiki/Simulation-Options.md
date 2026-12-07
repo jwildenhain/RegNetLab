@@ -1,10 +1,10 @@
 # Simulation options
 
-> Copy of [`docs/SIMULATION_OPTIONS.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/SIMULATION_OPTIONS.md) for the wiki (2026-12-06); the repository file is the one that is tested.
+> Copy of [`docs/SIMULATION_OPTIONS.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/SIMULATION_OPTIONS.md) for the wiki (2026-12-06); the repository file is the one that is tested.
 
 Every way GRN-Sim can generate perturbation data, and which option belongs to which part of the studio. For the
-mathematics behind the kinetics see [`SPECIFICATION.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/SPECIFICATION.md) §1-4; for the Perturb-seq stages see
-[`PERTURBSEQ.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/PERTURBSEQ.md); for the visual overview see [`slides/index.html`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/slides/index.html).
+mathematics behind the kinetics see [`SPECIFICATION.md`](https://github.com/jwildenhain/RegNetLab/blob/main/SPECIFICATION.md) §1-4; for the Perturb-seq stages see
+[`PERTURBSEQ.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/PERTURBSEQ.md); for the visual overview see [`slides/index.html`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/slides/index.html).
 
 ## The two simulators at a glance
 
@@ -117,7 +117,7 @@ same degree-preferential rule (`_top_up_edges`), so smaller networks are unchang
 - `biophysical_fit`: Hill parameters (v, b, K_A, K_I, m = 2) are estimated from the measurements and the network is
   re-simulated.
 
-See [`REAL_WORLD_BENCHMARK_PROVENANCE_AND_USAGE.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/REAL_WORLD_BENCHMARK_PROVENANCE_AND_USAGE.md).
+See [`REAL_WORLD_BENCHMARK_PROVENANCE_AND_USAGE.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/REAL_WORLD_BENCHMARK_PROVENANCE_AND_USAGE.md).
 
 ## Part 3: Virtual Cell Challenge options (tab 4)
 
@@ -129,7 +129,7 @@ See [`REAL_WORLD_BENCHMARK_PROVENANCE_AND_USAGE.md`](https://github.com/jwildenh
 | Perturbation | `perturbation` | `input`, `knockdown` | See perturbation modes |
 | Seed | `seed` | default 2026 | Source atlases use `seed`, `seed+10`, `seed+20`; the target uses `seed+999` |
 | Re-simulate | `refresh` | | Bypasses the cache (results are cached per parameter set) |
-| VCC bystander genes | `bystanders` | 0 (default) or up to 5000 (menu: none, 1,000) | Unregulated genes added to the panel that Table 2b scores with the Virtual Cell Challenge metrics, so a knockdown is a small share of the library as on a real panel; see [`VCC2026_SCORING.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/VCC2026_SCORING.md) |
+| VCC bystander genes | `bystanders` | 0 (default) or up to 5000 (menu: none, 1,000) | Unregulated genes added to the panel that Table 2b scores with the Virtual Cell Challenge metrics, so a knockdown is a small share of the library as on a real panel; see [`VCC2026_SCORING.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/VCC2026_SCORING.md) |
 
 What the benchmark builds, in order:
 
@@ -140,12 +140,12 @@ What the benchmark builds, in order:
 4. **In- versus out-of-distribution response prediction**: 75% of perturbations seen, the last 25% (at least 2)
    held out; every model is refit without the held-out experiments. Predictors per algorithm: the linear Jacobian
    `R = sign * pinv(A_est)` (exactly 0 for held-out genes) and the structure -> Hill refit (top-2 regulators per
-   target, see [`HOLDOUT_RESEARCH.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/HOLDOUT_RESEARCH.md)). References: mean-profile null, true-structure oracle,
+   target, see [`HOLDOUT_RESEARCH.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/HOLDOUT_RESEARCH.md)). References: mean-profile null, true-structure oracle,
    target-gene prior (knockdown only), and the cross-context transfer predictors
-   ([`CROSS_CONTEXT_TRANSFER.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/CROSS_CONTEXT_TRANSFER.md)).
+   ([`CROSS_CONTEXT_TRANSFER.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/CROSS_CONTEXT_TRANSFER.md)).
    4b. **Virtual Cell Challenge scale** (Table 2b): the held-out perturbations as 400 virtual cells each, every predictor
    above emitted as cells and scored with the six leaderboard metrics against the context-mean baseline and a replicate
-   anchor measured on the same cells ([`VCC2026_SCORING.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/VCC2026_SCORING.md)).
+   anchor measured on the same cells ([`VCC2026_SCORING.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/VCC2026_SCORING.md)).
 5. **Epistasis screen**: every pair is simulated on the true network without measurement noise;
    `eps_ij = ||L_ij - (L_i + L_j)||` with `L = log2(x_perturbed / x_basal)`. Above 0.45 is "Synergistic / Synthetic
    Lethal", above 0.25 intermediate, the rest additive.
@@ -155,7 +155,7 @@ What the benchmark builds, in order:
 ## Part 4: Single-cell Perturb-seq options
 
 The Perturb-seq panel of tab 4, `grn-sim perturbseq`, and `grn_sim.perturbseq.pipeline.run_screen`. The stages are in
-[`PERTURBSEQ.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/PERTURBSEQ.md); this table lists the options.
+[`PERTURBSEQ.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/PERTURBSEQ.md); this table lists the options.
 
 ### Screen design
 
@@ -205,7 +205,7 @@ off; the truth is stored next to every observation either way.
 | `replogle_like` | modular, 5-10 modules, `p_within` 0.85 | 2.5 | 0.8 | anchored: every half-saturation constant tied to its regulator's steady-state level (`K = x_ss * f`, `f ~ LogNormal(0, 0.5)`, Hill coefficient 1-3), so knockdowns propagate; silent edges fall to 0-1% for 200-500 genes |
 
 Against the seven genome-scale realism targets `replogle_like` meets six at 500 genes; see
-[`PERTURBSEQ.md`](https://github.com/jwildenhain/gene-network-sim-inference/blob/main/docs/PERTURBSEQ.md) for the numbers and the one it misses.
+[`PERTURBSEQ.md`](https://github.com/jwildenhain/RegNetLab/blob/main/docs/PERTURBSEQ.md) for the numbers and the one it misses.
 
 ## Which option for which question?
 
