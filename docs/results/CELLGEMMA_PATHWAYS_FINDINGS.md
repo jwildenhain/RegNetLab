@@ -84,6 +84,17 @@ tRNA 5.7 x (15.0) against 0.95 x against 1.01 x; DDR 4.1 x (6.9) against 1.06 x 
 - **Limits.** Generic kinetics, 100 cells per knockdown and the simulator's knockdown efficiency, not those of the measured screen; edges without a recorded sign simulated as activating; signalling edges (protein-level) simulated as transcriptional regulation, which is the most generous reading of them.
   The simulation separates the topology from the data; it does not separate the data from the reference edges (a poor match between OmniPath and what moves transcripts looks the same as poor predictions).
 
+9. **Stress-response regulators and their targets (regulon-style test, 2026-12-07): no recovery, CellGemma at chance.** Design, selection rule and decision rule were written down before the generation (`docs/TODO.md`, `examples/cellgemma_stress_regulators/`).
+   Nine regulators (ATF4, DDIT3, ATF3, ATF6, XBP1, TP53, NFE2L2, FOXO3, CEBPB; HSF1 dropped, not in CellGemma's K562 panel) were knocked down in the K562 decoder, 3 control cells each, with the knowledge-graph prompt, the bare symbol and shuffled partners (81 generations, 2 h 50 min on the RTX 5080);
+   150 of their OmniPath targets were only read, and the 25 algorithms were scored on the 9 x 150 regulator-to-target pairs (327 signed edges, 24 % of pairs, best possible lift 4.1; `docs/results/cellgemma_stress_regulons.md`).
+   - **Median lift of the 22 algorithms: 1.04 x on the knowledge-graph prompt (AUROC 0.51), 1.03 x on the bare symbol, 1.02 x on shuffled partners; chance 1.00 x.** The best algorithm reaches 1.13 x (`nir`), as much as a random ranking can by luck (`by_chance`: 1.11 x, p 0.03). 2 of 22 algorithms have p < 0.05 on the knowledge-graph prompt, 0 on the symbol, 4 on shuffled partners.
+   - **The prompt adds nothing:** paired over the 22 algorithms, knowledge-graph minus symbol is +0.012 lift units (p 0.12), minus shuffled partners +0.006 (p 0.30).
+   - **Removing the shared response does not rescue it:** with the mean over the nine knockdowns removed the median is 1.07 x, with the first principal component removed 1.04 x. One of the six paired comparisons is below 0.05 (centred, against the symbol: +0.040, p 0.0006), a difference of 0.04 lift units, and the knowledge-graph prompt is not above shuffled partners in the same variant (p 0.18); not corrected for six comparisons.
+   - **The graph itself is recoverable:** the same 327-edge graph simulated as a partial screen gives a median of 3.1 x (best 3.7 x), as the matched simulations of tRNA and DDR did (result 8). The failure is in CellGemma's predictions, not in the algorithms or the reference.
+   - **Decision rule: no recovery** (success needed a median of 3 x and a paired p < 0.05 above both controls; the partial outcome needed CellGemma between 1.5 x and 3 x).
+   - **Limits.** The regulators' own knockdown is mostly absent from the predictions: the model listed the regulator as lowered in 1 of 27 knowledge-graph generations (4 and 6 of 27 for the controls), the predicted own response was negative in 4, 7 and 5 of 27, so the own entry was set to the typical response of the regulators it did lower in 7, 6 and 7 of 9 (the rule written beforehand);
+     13, 15 and 10 of 27 generations hit the 8,192-token limit; only 3 cells per regulator, averaged; one reference (OmniPath TF-target edges, signed, not cell-type specific); K562 without stress, so the regulators may not be active. The test cannot say that CellGemma knows nothing about stress regulators, only that the edges recovered from 3 averaged cells are at chance.
+
 ## Limits
 
 - One cell per prompt; 37 to 49 % of the knockdown generations and 26 to 38 % of the drug generations hit the 8,192-token limit; the CRISPRi decoder is not the recommended decoder for drugs (the SciPlex decoder run has finished, 39 drugs, 11 at the token limit, but is not analysed here).
@@ -105,6 +116,9 @@ python scripts/cellgemma_triggered_genes.py ...        # which knockdowns are tr
 python scripts/consolidate_cellgemma_data.py ...       # one dataset: perturbations.tsv + profiles.npz
 python scripts/cellgemma_gene_selection.py --consolidated docs/results/cellgemma_consolidated --triggered docs/results/cellgemma_triggered_genes.json
 python scripts/build_cellgemma_pathways_page.py        # docs/results/cellgemma_pathways.html
+python scripts/cellgemma_stress_regulators_select.py --model <model dir> --omnipath <omnipath dir> --out examples/cellgemma_stress_regulators   # fixes the regulators, readouts and edges (result 9)
+examples/cellgemma_stress_regulators/queue_stress.sh          # the 81 generations (about 3 h on a 16 GB GPU)
+python scripts/cellgemma_stress_regulons.py --pilot <runs> --selection examples/cellgemma_stress_regulators --out docs/results/cellgemma_stress_regulons   # result 9; about 25 min on the CPU
 python scripts/cellgemma_cart_gpnmb.py --pilot <runs> --omnipath <omnipath dir> --cases docs/results/cellgemma_cases.json --out docs/results/cellgemma_cart_gpnmb   # result 7; deterministic, about 2 min on the CPU
 ```
 
