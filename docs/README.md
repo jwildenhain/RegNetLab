@@ -10,6 +10,7 @@
 | [`slides/index.html`](slides/index.html) | Illustrated slide deck: the tool, the simulators and what is distinct about each algorithm (open in a browser, arrow keys to move) |
 | [`PERTURBSEQ.md`](PERTURBSEQ.md) | Perturb-seq screen simulation: stages, partial screens, realism targets, API |
 | [`SCALE_BENCHMARK.md`](SCALE_BENCHMARK.md) | The 500-2000 gene benchmark: same mechanistic simulation, calibrated kinetics, scores against thesis scale, edge counts given to algorithms |
+| [`HARDWARE.md`](HARDWARE.md) | What hardware RegNetLab needs at three levels (studio, 500-2000 gene screens, CellGemma), measured run times, what was not measured, where to keep the data |
 | [`results/mechanistic_vs_statistical_top5.md`](results/mechanistic_vs_statistical_top5.md) | Top 5 algorithms on mechanistic and on statistical screens (rendered from the corpus, tested) |
 | [`results/heldout_screen_findings.md`](results/heldout_screen_findings.md) | Held-out-perturbation prediction (training mean, random, co-expression, linear baselines) on the statistical generators and on Norman 2019 real data; tables in `heldout_screen_benchmark.md` and `real_data_heldout.md` (`scripts/heldout_screen_benchmark.py`, `scripts/real_data_heldout.py`) |
 | [`results/archive_leaderboard.md`](results/archive_leaderboard.md) | Every algorithm on the cleaned simulation archive, by network size (rendered from a snapshot, tested) |

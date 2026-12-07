@@ -1,7 +1,7 @@
 #!/bin/bash
 # Regulon-style CellGemma test (docs/TODO.md): 9 stress-response regulators x 3 conditions (links, symbol, shuffled) x 3 K562 control cells = 81 generations, K562 decoder, 4 bit.
 # Waits until the GPU is free (other processes use < 4 GB), then runs; resumable (pilot.py skips what is in the .jsonl). Stop: touch STOP_STRESS and stop the pilot.py PID (do not pkill -f in your own command).
-REPO=/home/jw/Documents/antigravity/peaceful-planck/gene_network_sim_inference
+REPO=/home/jw/Source/RegNetLab
 E=$REPO/examples/cellgemma_stress_regulators
 D=$REPO/data/downloads/cellgemma
 M=$D/model; O=$D/pilot; S=$O/stress_regulons

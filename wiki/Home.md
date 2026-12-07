@@ -12,6 +12,7 @@ It also runs the same algorithms on published perturbation data with known inter
 |---|---|
 | **use the studio** (first run in five minutes, the six tabs, how to read the result) | [[How-to-use-RegNetLab]] |
 | **install it** (Docker, pip, from a clone, optional components, troubleshooting) | [[Installation-and-Docker]] |
+| **size a machine** (CPU, RAM, GPU, disk for three levels of use) | [[Hardware-Requirements]] |
 | see **every simulation option** with range and default | [[Simulation-Options]] |
 | see **what each algorithm does** | [[Algorithms]] (one page per algorithm) |
 | understand **how the simulator works** | [[Simulator-Model]] |
