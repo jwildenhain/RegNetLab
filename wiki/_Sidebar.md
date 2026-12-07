@@ -3,6 +3,7 @@
 - [[Home]]
 - [[How-to-use-RegNetLab]]
 - [[Installation-and-Docker]]
+- [[Hardware-Requirements]]
 
 **Simulate**
 - [[Simulation-Options]]
