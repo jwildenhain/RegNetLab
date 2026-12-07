@@ -102,7 +102,7 @@
      "seconds": 1.318
     },
     "g2s": {
-     "aupr": 0.068,
+     "aupr": 0.119,
      "aupr_runs": 1,
      "errors": 3805.0,
      "f1": 0.161,
@@ -110,7 +110,7 @@
      "precision": 0.183,
      "recall": 0.144,
      "runs": 1,
-     "seconds": 144.407
+     "seconds": 268.959
     },
     "gene_features": {
      "aupr": 0.007,
@@ -234,7 +234,7 @@
      "seconds": 9.449
     },
     "s2g": {
-     "aupr": 0.11,
+     "aupr": 0.143,
      "aupr_runs": 1,
      "errors": 4322.0,
      "f1": 0.219,
@@ -242,18 +242,18 @@
      "precision": 0.202,
      "recall": 0.239,
      "runs": 1,
-     "seconds": 3.379
+     "seconds": 7.323
     },
     "score_vote": {
-     "aupr": 0.104,
+     "aupr": 0.097,
      "aupr_runs": 1,
-     "errors": 4164.0,
-     "f1": 0.248,
+     "errors": 4188.0,
+     "f1": 0.243,
      "f1_sd": 0.0,
-     "precision": 0.229,
-     "recall": 0.271,
+     "precision": 0.225,
+     "recall": 0.266,
      "runs": 1,
-     "seconds": 293.984
+     "seconds": 523.631
     },
     "sfinn": {
      "aupr": 0.179,
@@ -383,7 +383,7 @@
      "seconds": 0.289
     },
     "g2s": {
-     "aupr": 0.06,
+     "aupr": 0.112,
      "aupr_runs": 13,
      "errors": 1917.4,
      "f1": 0.146,
@@ -391,7 +391,7 @@
      "precision": 0.164,
      "recall": 0.132,
      "runs": 13,
-     "seconds": 5.56
+     "seconds": 9.903
     },
     "gene_features": {
      "aupr": 0.011,
@@ -515,7 +515,7 @@
      "seconds": 1.415
     },
     "s2g": {
-     "aupr": 0.107,
+     "aupr": 0.149,
      "aupr_runs": 13,
      "errors": 2171.0,
      "f1": 0.21,
@@ -523,18 +523,18 @@
      "precision": 0.192,
      "recall": 0.231,
      "runs": 13,
-     "seconds": 1.206
+     "seconds": 1.057
     },
     "score_vote": {
-     "aupr": 0.121,
+     "aupr": 0.116,
      "aupr_runs": 13,
-     "errors": 2042.6,
-     "f1": 0.256,
-     "f1_sd": 0.016,
-     "precision": 0.235,
-     "recall": 0.283,
+     "errors": 2060.9,
+     "f1": 0.25,
+     "f1_sd": 0.017,
+     "precision": 0.228,
+     "recall": 0.276,
      "runs": 13,
-     "seconds": 27.859
+     "seconds": 41.027
     },
     "sfinn": {
      "aupr": 0.166,
@@ -664,15 +664,15 @@
      "seconds": 0.007
     },
     "g2s": {
-     "aupr": 0.257,
+     "aupr": 0.337,
      "aupr_runs": 31,
-     "errors": 140.1,
-     "f1": 0.413,
+     "errors": 140.4,
+     "f1": 0.412,
      "f1_sd": 0.132,
-     "precision": 0.388,
-     "recall": 0.447,
+     "precision": 0.387,
+     "recall": 0.448,
      "runs": 31,
-     "seconds": 0.511
+     "seconds": 0.752
     },
     "gene_features": {
      "aupr": 0.146,
@@ -796,26 +796,26 @@
      "seconds": 0.006
     },
     "s2g": {
-     "aupr": 0.314,
+     "aupr": 0.461,
      "aupr_runs": 31,
-     "errors": 129.7,
-     "f1": 0.469,
-     "f1_sd": 0.169,
-     "precision": 0.484,
-     "recall": 0.458,
+     "errors": 115.1,
+     "f1": 0.531,
+     "f1_sd": 0.216,
+     "precision": 0.704,
+     "recall": 0.432,
      "runs": 31,
-     "seconds": 0.014
+     "seconds": 0.011
     },
     "score_vote": {
-     "aupr": 0.426,
+     "aupr": 0.446,
      "aupr_runs": 31,
-     "errors": 127.1,
-     "f1": 0.528,
-     "f1_sd": 0.135,
-     "precision": 0.484,
-     "recall": 0.584,
+     "errors": 125.9,
+     "f1": 0.538,
+     "f1_sd": 0.139,
+     "precision": 0.494,
+     "recall": 0.595,
      "runs": 31,
-     "seconds": 0.692
+     "seconds": 1.22
     },
     "sfinn": {
      "aupr": 0.465,
@@ -945,15 +945,15 @@
      "seconds": 0.002
     },
     "g2s": {
-     "aupr": 0.273,
+     "aupr": 0.316,
      "aupr_runs": 471,
-     "errors": 34.5,
-     "f1": 0.297,
+     "errors": 35.9,
+     "f1": 0.293,
      "f1_sd": 0.175,
-     "precision": 0.285,
-     "recall": 0.333,
+     "precision": 0.279,
+     "recall": 0.335,
      "runs": 471,
-     "seconds": 0.092
+     "seconds": 0.025
     },
     "gene_features": {
      "aupr": 0.326,
@@ -1077,26 +1077,26 @@
      "seconds": 0.004
     },
     "s2g": {
-     "aupr": 0.322,
+     "aupr": 0.371,
      "aupr_runs": 471,
-     "errors": 37.8,
-     "f1": 0.35,
-     "f1_sd": 0.203,
-     "precision": 0.361,
-     "recall": 0.396,
+     "errors": 34.9,
+     "f1": 0.336,
+     "f1_sd": 0.224,
+     "precision": 0.418,
+     "recall": 0.35,
      "runs": 471,
-     "seconds": 0.005
+     "seconds": 0.006
     },
     "score_vote": {
-     "aupr": 0.352,
+     "aupr": 0.366,
      "aupr_runs": 471,
-     "errors": 30.7,
-     "f1": 0.393,
-     "f1_sd": 0.244,
-     "precision": 0.378,
-     "recall": 0.42,
+     "errors": 30.2,
+     "f1": 0.402,
+     "f1_sd": 0.25,
+     "precision": 0.388,
+     "recall": 0.43,
      "runs": 471,
-     "seconds": 0.171
+     "seconds": 0.102
     },
     "sfinn": {
      "aupr": 0.503,
