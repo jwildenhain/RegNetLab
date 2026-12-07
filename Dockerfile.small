@@ -1,0 +1,35 @@
+# RegNetLab small: the studio for a shared host. Networks of at most 30 genes, the 25 algorithms that finish in seconds at that size,
+# no real-data downloads or single-cell screens. Sized for 2 CPU cores and 2 GB of memory (see docker-compose.small.yml).
+FROM python:3.11-slim
+
+LABEL maintainer="Jan Wildenhain <jan.wildenhain@gmail.com>"
+LABEL description="RegNetLab small: simulate, infer, score gene regulatory networks (up to 30 genes), for 2 cores and 2 GB"
+
+RUN apt-get update && apt-get install -y --no-install-recommends graphviz curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+ENV OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+
+# No PyTorch (CellBox and CPA-Lite use their SciPy optimiser), no numba, no test tools: a smaller image and less memory.
+COPY pyproject.toml README.md SPECIFICATION.md ./
+COPY src/ ./src/
+RUN pip install --no-cache-dir .
+
+# A short smoke test of the edition in the build, against the installed package.
+COPY scripts/smoke_small.py ./scripts/smoke_small.py
+RUN REGNETLAB_EDITION=small python scripts/smoke_small.py
+
+ENV REGNETLAB_EDITION=small \
+    REGNETLAB_MAX_GENES=30 \
+    GRN_SIM_HOME=/app/data \
+    GRN_SIM_RUN_STORE_GB=0.3 \
+    HOST=0.0.0.0 \
+    PORT=8080
+VOLUME ["/app/data"]
+EXPOSE 8080
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
+    CMD curl -f http://localhost:8080/api/status || exit 1
+
+CMD ["python", "-m", "grn_sim.web.server", "8080"]

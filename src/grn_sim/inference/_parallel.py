@@ -23,6 +23,9 @@ def default_n_jobs(cap: int = 6) -> int:
         cpus = len(os.sched_getaffinity(0))
     except AttributeError:  # pragma: no cover - non-Linux
         cpus = os.cpu_count() or 1
+    from grn_sim import edition
+    if edition.SMALL:                      # the small edition is sized for 2 cores whatever the host reports
+        return edition.MAX_WORKERS
     return max(1, min(cap, cpus // 2))
 
 
