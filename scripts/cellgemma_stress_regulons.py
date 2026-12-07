@@ -55,7 +55,7 @@ def load(pilot: Path, sel: Path) -> Dict[str, Any]:
     regs = [r["gene"] for r in s["regulators"]]
     readouts = list(s["readouts"])
     genes = regs + readouts
-    ref = [l.split("\t") for l in open(sel / "reference_edges.tsv").read().split("\n")[1:] if l]
+    ref = [ln.split("\t") for ln in open(sel / "reference_edges.tsv").read().split("\n")[1:] if ln]
     T = np.zeros((len(regs), len(readouts)), dtype=bool)
     sign = np.zeros((len(regs), len(readouts)))
     for g, t, sg in ref:

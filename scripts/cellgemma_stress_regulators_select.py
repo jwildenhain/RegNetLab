@@ -48,7 +48,7 @@ def main() -> None:
     for branch, regs in CANDIDATES.items():
         for g in regs:
             n = len(edges.get(g, {}))
-            why = "" if g in panel and g in kg and n >= MIN_TARGETS else (f"not in the K562 panel" if g not in panel else "not in the knowledge graph" if g not in kg else f"only {n} signed targets")
+            why = "" if g in panel and g in kg and n >= MIN_TARGETS else ("not in the K562 panel" if g not in panel else "not in the knowledge graph" if g not in kg else f"only {n} signed targets")
             (dropped if why else kept).append({"gene": g, "branch": branch, "signed_targets_in_panel": n} | ({"reason": why} if why else {}))
     regs = [k["gene"] for k in kept]
     ranked = {g: sorted((t for t in edges[g] if t not in regs), key=lambda t: (-edges[g][t][1], t)) for g in regs}

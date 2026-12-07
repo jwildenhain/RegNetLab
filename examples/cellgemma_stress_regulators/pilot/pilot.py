@@ -12,7 +12,6 @@ import argparse
 import json
 import os
 import random
-import sys
 import time
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")

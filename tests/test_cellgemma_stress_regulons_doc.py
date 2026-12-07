@@ -31,7 +31,7 @@ def test_the_design_files_agree_with_each_other_and_with_the_result():
     regs = [r["gene"] for r in sel["regulators"]]
     res = json.loads(RESULT.read_text())
     assert res["regulators"] == regs and res["readouts"] == len(sel["readouts"]) == 150
-    edges = [l.split("\t") for l in (SEL / "reference_edges.tsv").read_text().split("\n")[1:] if l]
+    edges = [ln.split("\t") for ln in (SEL / "reference_edges.tsv").read_text().split("\n")[1:] if ln]
     assert len(edges) == sel["reference_edges"] == res["edges"]
     assert {e[0] for e in edges} <= set(regs) and {e[1] for e in edges} <= set(sel["readouts"]) and not set(regs) & set(sel["readouts"])
     assert [d["gene"] for d in sel["dropped"]] == ["HSF1"]                  # the rule dropped one candidate, none was added afterwards
